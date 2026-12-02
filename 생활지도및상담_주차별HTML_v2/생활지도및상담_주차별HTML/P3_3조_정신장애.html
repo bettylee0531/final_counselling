@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>생활지도 및 상담 · P3 발표 3조 청소년기 정신장애: ADHD · 품행문제 · 우울 및 불안</title>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#1c2330; --muted:#5a6270; --line:#e2dacd;
+  --green:#1a5c44; --green2:#247556; --green-soft:#e8f4ee;
+  --navy:#1f3a68; --navy-soft:#eef3fa;
+  --gold:#8a6a12; --gold-bg:#fff6d4; --coral:#a32018; --coral-bg:#fff1ee;
+  --good:#1d7a43; --bad:#c0392b;
+  --shadow:0 1px 2px rgba(28,35,48,.06),0 8px 24px rgba(28,35,48,.06);
+  --radius:14px; --topbar-h:56px;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.72;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(ellipse at top,rgba(36,117,86,.06),transparent 50%),linear-gradient(180deg,#f7f3eb 0%,var(--bg) 200px);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green)}
+button{font-family:inherit}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:100}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:14.5px;color:var(--green);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeknav{display:none;gap:3px;align-items:center;flex-wrap:nowrap;flex:none}
+.weeknav a{text-decoration:none;font-weight:700;font-size:12.5px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.weeknav .grp{font-size:11px;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
+.weeknav a.pr{background:var(--navy-soft);border-color:#cfd8ea}
+.weeknav a:hover{background:var(--green-soft)}
+.weeknav a.cur{background:var(--green);color:#fff;border-color:var(--green)}
+.weeknav a.qlink{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:4px}
+.tbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.tbtn[aria-expanded="true"]{background:var(--green-soft);border-color:#b7d8c8}
+.layout{display:block;max-width:1160px;margin:0 auto}
+.toc{display:none;position:fixed;top:var(--topbar-h);left:0;right:0;z-index:35;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--topbar-h));overflow:auto;padding:10px 14px 16px;box-shadow:var(--shadow)}
+.toc.open{display:block}
+.toc h2{margin:10px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--green-soft)}
+.toc a.active{background:var(--green);color:#fff;font-weight:700}
+.toc ol.wk a.cur{background:var(--navy-soft);font-weight:700;color:var(--navy)}
+.toc ol.wk b{color:var(--green)}
+.toc a.qa{margin-top:6px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
+main{min-width:0;padding:18px 14px 80px;max-width:860px;margin:0 auto}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .eyebrow{color:var(--green);font-weight:700;font-size:13px;margin:0 0 4px}
+.hero h1{margin:0 0 12px;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.ov p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;word-break:keep-all}
+.chip.star{border-color:#f0c0ba;background:var(--coral-bg);color:var(--coral);font-weight:700}
+.chip.ci2{border-color:#cfd8ea;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.chip.tip{border-color:#e4d08a;background:var(--gold-bg);color:var(--gold);font-weight:700}
+.chip.exm{border-color:#b7d8c8;background:var(--green-soft);color:var(--green);font-weight:700}
+.chip.warn{border-color:#f0c0ba;background:#fff;color:var(--bad)}
+.chip.q{border-color:#c5c9d1;background:#f3f4f6;color:#444}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 4px}
+.flow span{background:var(--navy-soft);border:1px solid #c9d6ea;padding:5px 11px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);text-align:center}
+.flow .arr{background:none;border:0;color:var(--green);padding:0 1px}
+.flow.cards span{border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.6px;line-height:1.45;flex:1 1 92px}
+.flow.cards span b+br{display:none}
+.flow.cards span b{display:block;color:var(--green);font-size:14.5px}
+.flow.cards .arr{flex:0 0 auto}
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+section.topic>h2{margin:0 -20px 12px;padding:12px 20px;background:var(--green);color:#fff;font-size:1.13rem;line-height:1.4;letter-spacing:-.02em;border-radius:13px 13px 0 0}
+section.topic>h2 .num{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:0 9px;margin-right:6px;font-size:.9em}
+section.cmp>h2{background:var(--navy)}
+section.warn>h2{background:#a8541a}
+section.recap>h2{background:var(--gold);}
+section.memo{padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);background:#f3efe5;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.summary{background:var(--gold-bg);border-left:5px solid #d4a017;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+.summary .lbl{font-weight:800;color:var(--gold);margin-right:8px}
+.summary.mini{padding:7px 12px;margin:0 0 10px;font-size:15px}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px;line-height:1.45}
+h3 .chip{margin-left:6px;vertical-align:2px}
+h4{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+strong{color:#14304f}
+.st{color:var(--coral);font-weight:800}.ci{color:var(--navy);font-weight:800}
+.cite{font-size:12.5px;color:#8b93a1;white-space:nowrap}
+.cite.long{white-space:normal}
+body.nocite .cite{display:none}
+.ex,.tipbox,.analogy,.unclear,.warnbox{border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--green-soft);border-left:5px solid var(--green2)}
+.ex .lbl,.tipbox .lbl,.analogy .lbl,.warnbox .lbl{font-weight:800;margin-right:6px;display:inline-block}
+.ex .lbl{color:var(--green)}
+.tipbox{background:var(--navy-soft);border-left:5px solid var(--navy)}
+.tipbox .lbl{color:var(--navy)}
+.analogy{background:var(--gold-bg);border:1.5px dashed #d4a017}
+.analogy .lbl{color:var(--gold)}
+.analogy.sup{background:#fdf6ff;border-color:#b58ad0}
+.analogy.sup .lbl{color:#6b3a8a}
+.warnbox{background:#fff6f0;border-left:5px solid #d97706}
+.unclear{background:#f4f4f5;border:1.5px dashed #9aa0a8;font-size:14.8px}
+.unclear .lbl{font-weight:800;margin-right:6px;color:#555}
+.table-wrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.8px;min-width:300px}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:center;font-weight:700}
+td{border:1px solid #d5dbe6;padding:7px 9px;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#f6f8fb}
+td:first-child{min-width:5.5em}
+section.cmp td:first-child,td:first-child strong{color:var(--navy)}
+.warnlist ul{list-style:none;padding:0;margin:0}
+.warnlist li{background:#fff6f0;border-left:5px solid #d97706;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0}
+.recap ul{padding-left:1.1em}
+.recap li::marker{color:var(--gold)}
+details.more{margin:0;border-radius:var(--radius);background:#fbfaf6;border:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 18px;color:var(--navy);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--green)}
+details.more[open]>summary::before{content:"▾ "}
+details.more .inner{padding:0 18px 12px;font-size:15px;color:#3a4352}
+.fig{margin:12px 0 6px;padding:10px 6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig figcaption,.cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 8px 8px}
+svg text{font-family:var(--font);fill:#1c2330}
+svg .tw{fill:#fff}.tb{font-weight:700}.ts{font-size:12px;fill:#5a6270}.tn{fill:#1f3a68}.tg{fill:#1a5c44}.tr{fill:#a32018}
+svg .bn{fill:#eef3fa;stroke:#9db4d8;stroke-width:1.5}
+svg .bg{fill:#e8f4ee;stroke:#7fb89c;stroke-width:1.5}
+svg .by{fill:#fff6d4;stroke:#d4a017;stroke-width:1.5}
+svg .br{fill:#fff1ee;stroke:#e29b93;stroke-width:1.5}
+svg .bw{fill:#fff;stroke:#c3cfe0;stroke-width:1.5}
+svg .bdn{fill:#1f3a68;stroke:none}svg .bdg{fill:#1a5c44;stroke:none}svg .bdr{fill:#a32018;stroke:none}svg .bdy{fill:#8a6a12;stroke:none}
+svg .ln{stroke:#1f3a68;stroke-width:2;fill:none}svg .lg{stroke:#1a5c44;stroke-width:2;fill:none}svg .lr{stroke:#a32018;stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:6 5}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:var(--navy-soft);border:1px solid #d4deee;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.card b.t{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;margin:-2px -2px 8px;font-size:14.5px}
+.card.g{background:var(--green-soft);border-color:#b7d8c8}.card.g b.t{background:var(--green)}
+.card.y{background:var(--gold-bg);border-color:#e4d08a}.card.y b.t{background:var(--gold)}
+.card.r{background:var(--coral-bg);border-color:#f0c0ba}.card.r b.t{background:var(--coral)}
+.grid22{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font-size:14.3px}
+.grid22 .hd{background:var(--navy);color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.grid22 .lab{background:#e9eef6;padding:8px;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid22 .cell{padding:10px;border-radius:8px;border:1px solid var(--line)}
+.grid22 .cell b{display:block;margin-bottom:2px}
+.grid22 .c1{background:#eaf7ef;border-color:#b7e0c4}.grid22 .c2{background:#fdeeee;border-color:#f0c0ba}
+.grid22 .c3{background:#eef3fa;border-color:#c9d6ea}.grid22 .c4{background:#fff6d4;border-color:#e4d08a}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.eg div{border:1px solid #d4deee;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:13.8px;line-height:1.5}
+.eg div b.l{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;background:var(--green);color:#fff;border-radius:50%;margin-right:5px;font-size:.95em}
+.eg div b.n{display:block;margin:2px 0 2px;color:var(--navy)}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:26px 0 12px;flex-wrap:wrap}
+.pn{flex:1 1 180px;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;color:var(--navy);box-shadow:var(--shadow)}
+.pn.r{text-align:right}.pn.mid{text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn:hover{filter:brightness(.97)}
+.foot{font-size:12.8px;color:var(--muted);text-align:center;margin:10px 6px}
+@media (min-width:1100px){.weeknav{display:flex}}
+@media (min-width:1100px){
+  .layout{display:flex;align-items:flex-start;gap:8px}
+  .toc{display:block;position:sticky;top:calc(var(--topbar-h) + 12px);left:auto;right:auto;flex:0 0 250px;width:250px;max-height:calc(100vh - var(--topbar-h) - 24px);margin:12px 0 0 6px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;z-index:1}
+  .tocbtn{display:none}
+  main{flex:1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .hero{padding:18px 16px 14px}.hero h1{font-size:1.35rem}
+  section.topic{padding:6px 14px 16px}section.topic>h2{margin:0 -14px 10px;padding:10px 14px;font-size:1.05rem}
+  .cards2,.cards3{grid-template-columns:1fr}
+  .grid22{font-size:13.2px}
+  .tbtn{padding:6px 9px}
+}
+@media print{.topbar,.toc,.pager{display:none}body{background:#fff}}
+
+.toc ol.wk + h2{margin-top:14px}
+.toc ol.wk + ol.wk{margin-top:8px}
+.toc a.home{margin-top:6px;border:1px solid var(--line);text-align:center;color:var(--navy);font-weight:700}
+.tipbox .lbl{font-weight:700}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a68"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a5c44"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a32018"/></marker>
+</defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="brand"><b>생활지도 및 상담 · P3 발표 정리 (3조)</b><span>청소년기 정신장애: ADHD · 품행문제 · 우울 및 불안</span></div>
+  <nav class="weeknav" aria-label="페이지 이동"><span class="grp">주차</span><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html" title="학교상담·생활지도의 이해">W2</a><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html" title="교사의 역할 · 정신분석(1)">W3</a><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html" title="정신분석(2) · 인간중심">W4</a><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html" title="인지주의(엘리스·벡)">W5</a><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html" title="행동주의 치료">W6</a><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html" title="생활지도 및 상담기술">W7</a><span class="grp">발표</span><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html" class="pr" title="발표 1조 · 학업 부적응의 심층이해">P1</a><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html" class="pr" title="발표 2조 · 청소년기 진로문제">P2</a><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html" class="cur" aria-current="page" title="발표 3조 · 청소년기 정신장애">P3</a><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html" class="pr" title="발표 4조 · 학교폭력">P4</a><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html" class="pr" title="발표 5조 · 청소년기 자살과 자해">P5</a><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html" class="pr" title="발표 6조 · 청소년의 중독">P6</a><a class="qlink" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">문제 풀기</a></nav>
+  <button type="button" class="tbtn" id="citeToggle" aria-pressed="false" title="본문 속 (발표 p.12) 같은 슬라이드 쪽수 표시를 켜고 끕니다">출처 숨기기</button>
+  <button type="button" class="tbtn tocbtn" id="tocToggle" aria-expanded="false" aria-controls="toc">목차</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="목차">
+  <h2>이 발표 목차</h2>
+  <ol><li><a href="#overview">한눈에 보기</a></li><li><a href="#s1">1. ADHD · 품행문제</a></li><li><a href="#s11">2. 청소년기 우울 및 불안</a></li><li><a href="#s18">3. 사례분석 ① ADHD — 영화 〈업〉의 러셀</a></li><li><a href="#s23">4. 사례분석 ② 우울 및 불안 — 영화 〈인사이드 아웃 2〉의 라일리</a></li><li><a href="#s27">5. 사례분석 ③ 품행문제 — 〈이태원 클라쓰〉 장근원 · 〈더 글로리〉 박연진</a></li><li><a href="#s37">비교 · ADHD · ODD · 품행장애 · 우울 · 불안</a></li><li><a href="#s38">헷갈리는 점</a></li><li><a href="#s39">한눈에 정리</a></li></ol>
+  <h2>주차별 정리 (W2~W7)</h2>
+  <ol class="wk"><li><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html"><b>W2</b> 학교상담·생활지도의 이해</a></li><li><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html"><b>W3</b> 교사의 역할 · 정신분석(1)</a></li><li><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html"><b>W4</b> 정신분석(2) · 인간중심</a></li><li><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html"><b>W5</b> 인지주의(엘리스·벡)</a></li><li><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html"><b>W6</b> 행동주의 치료</a></li><li><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html"><b>W7</b> 생활지도 및 상담기술</a></li></ol>
+  <h2>조별 발표 정리 (P1~P6)</h2>
+  <ol class="wk"><li><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html"><b>P1</b> 1조 · 학업 부적응의 심층이해</a></li><li><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html"><b>P2</b> 2조 · 청소년기 진로문제</a></li><li><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html" class="cur"><b>P3</b> 3조 · 청소년기 정신장애</a></li><li><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html"><b>P4</b> 4조 · 학교폭력</a></li><li><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html"><b>P5</b> 5조 · 청소년기 자살과 자해</a></li><li><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html"><b>P6</b> 6조 · 청소년의 중독</a></li></ol>
+  <ol class="wk"><li><a class="qa" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음 (강의 + 발표)</a></li><li><a href="../index.html" class="home">🏠 처음 화면</a></li></ol>
+</nav>
+<main id="content">
+<div class="hero" id="overview">
+  <p class="eyebrow">건국대학교 사범대 · 교직과목 생활지도 및 상담 · 2026-2학기 · 조별 발표 3조 · 2026/11/11</p>
+  <h1>청소년기 정신장애: ADHD · 품행문제 · 우울 및 불안</h1>
+  <div class="ov"><p><strong>3조 발표 「청소년기 정신장애」</strong>입니다(생활지도 및 상담 3조, 발표일 <strong>2026/11/11</strong>, 슬라이드 87쪽). 슬라이드 맨 앞 표지는 "학교상담 및 생활지도영역 — 청소년기 정신장애"입니다. 목차는 다섯 덩어리입니다.</p>
+<p><strong>01 ADHD, 품행문제 → 02 청소년기 우울 및 불안 → 03 사례분석 — ADHD → 04 사례분석 — 우울 및 불안 → 05 사례분석 — 품행문제.</strong></p>
+<p>발표의 출발 질문은 <strong>"보이는 행동만으로 학생을 판단할 수 있을까?"</strong>입니다. "집중을 안 한다", "좀만 더 노력하지", "말을 안 듣는다", "문제아다" 같은 말 뒤에는 ADHD, 반항, 품행문제, 우울, 불안이 있을 수 있고, <strong>같은 행동도 그 원인은 다를 수 있다</strong>는 것이 발표 전체의 전제입니다.</p>
+<p>이 발표는 질환별로 <strong>정의·진단 기준 → 원인 → 치료 → 학교에서의 상담·지원</strong>을 설명한 뒤, 영화·드라마 속 인물로 <strong>사례를 이론(인지행동·인간중심·행동치료·정신분석)과 상담 개입으로 분석</strong>하는 구조입니다. 슬라이드의 문구는 띄어쓰기 없이 짧은 키워드 위주여서, 아래에서는 그 문구를 살려 문장으로 풀어 썼고, 발표자료에 없는 설명은 <strong>보충</strong> 상자로 따로 두었습니다.</p></div>
+  <div class="flow"><span>ADHD·품행</span><span class="arr">→</span><span>우울·불안</span><span class="arr">→</span><span>사례: 〈업〉 러셀</span><span class="arr">→</span><span>사례: 〈인사이드 아웃 2〉 라일리</span><span class="arr">→</span><span>사례: 〈이태원 클라쓰〉·〈더 글로리〉</span></div>
+  <div class="legend"><span class="chip tip">💡 보충 · 발표자료에 없는 설명</span><span class="chip warn">⚠️ 헷갈리는 포인트</span><span class="chip exm">📄 (발표 p.N) = 슬라이드 쪽수</span><span class="chip q">❓ 슬라이드가 불분명한 부분</span></div>
+</div>
+<section class="topic" id="s1"><h2><span class="num">1</span> ADHD · 품행문제</h2><div class="meta"><span class="tag">[발표 p.3~14]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>ADHD·반항성 장애·품행장애를 진단 기준, 원인, 치료, 학교 지원까지 설명한다.</div><h3 id="s2">ADHD는 어떤 장애인가<span class="tag">[발표 p.4]</span></h3><p><strong>ADHD(Attention-Deficit/Hyperactivity Disorder, 주의력결핍 과잉행동장애)</strong>는 <strong>신경발달장애</strong>이고, <strong>주의조절과 행동조절의 지속적인 어려움</strong>이 핵심입니다. 슬라이드는 세 가지 영역을 제시합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>영역</th>
+<th>슬라이드 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>부주의</strong></td>
+<td>주의지속, 과제조직, 마무리의 어려움</td>
+</tr>
+<tr>
+<td><strong>과잉행동</strong></td>
+<td>지나친 움직임, 안절부절 활동, 조절의 어려움</td>
+</tr>
+<tr>
+<td><strong>충동성</strong></td>
+<td>차례 기다리기 어려움, 생각보다 행동이 먼저, 다른 사람 말 끊기</td>
+</tr>
+</tbody>
+</table></div><h3 id="s3">ADHD 진단: DSM-5-TR 핵심 기준<span class="tag">[발표 p.5]</span></h3><p>DSM-5-TR은 Diagnostic and Statistical Manual of Mental Disorders(정신질환의 진단 및 통계 편람)의 제5판 <strong>TR(Text Revision, 개정판)</strong>입니다. 진단 핵심은 다음과 같습니다.</p>
+<ul>
+<li>증상은 <strong>부주의 9개</strong>, <strong>과잉행동·충동성 9개</strong>로 구성됩니다.</li>
+<li>증상 개수 기준: <strong>16세 이하는 6개 이상, 17세 이상은 5개 이상</strong>.</li>
+<li><strong>6개월 이상 지속</strong>되어야 합니다.</li>
+<li><strong>일부 증상이 12세 이전</strong>부터 나타나야 합니다.</li>
+<li><strong>2개 이상의 환경</strong>(예: 학교와 가정)에서 나타나야 합니다.</li>
+<li><strong>실제 기능손상</strong>이 있어야 합니다.</li>
+<li><strong>다른 문제·동반질환 확인</strong>이 필요합니다.</li>
+</ul><h3 id="s4">청소년기 ADHD는 학교에서 어떻게 보일까?<span class="tag">[발표 p.6]</span></h3><ol>
+<li><strong>나이가 들면서 증상의 표현이 달라집니다.</strong></li>
+<li><strong>중·고등학교에서는 자기관리 요구가 늘어납니다.</strong></li>
+<li><strong>실제 학교생활에서는 학업, 관계, 정서까지 영향을 받습니다.</strong></li>
+</ol>
+<p>그리고 "<strong>알면서 왜 안 하지?</strong>"라는 교사의 의문에 대해, 무엇을 해야 하는지 알아도 <strong>시작하고 → 순서를 정하고 → 주의를 유지하고 → 끝까지 마무리하는 과정</strong>에서 어려움을 겪을 수 있다고 설명합니다.</p><h3 id="s5">품행장애의 문제 유형과 DSM-5-TR<span class="tag">[발표 p.7~8]</span></h3><p>반항·품행 문제는 세 층으로 나뉩니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정상적 반항</strong></td>
+<td>청소년기의 <strong>독립성 증가</strong> 과정에서 나타날 수 있음</td>
+</tr>
+<tr>
+<td><strong>반항성 장애(ODD)</strong></td>
+<td><strong>화나고 과민한 기분 · 논쟁적·반항적 행동 · 앙심을 품는 행동</strong></td>
+</tr>
+<tr>
+<td><strong>품행장애(CD)</strong></td>
+<td><strong>타인의 권리·사회규범을 반복적으로 침해</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>이 셋의 <strong>차이점</strong>은 <strong>지속성, 심각도, 기능손상, 타인의 권리와 안전 침해</strong>입니다.</p>
+<p><strong>품행장애의 주요 문제 유형</strong>은 <strong>사람·동물에 대한 공격성 / 재산 파괴 / 속임수, 절도 / 심각한 규칙 위반</strong>의 네 가지이고, <strong>진단 기준</strong>은 <strong>12개월 동안 3개 이상</strong>, 그중 <strong>적어도 하나는 최근 6개월 안에</strong> 나타나야 한다는 것입니다.</p><h3 id="s6">ADHD · ODD · 품행장애, 무엇이 다른가?<span class="tag">[발표 p.9]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ADHD</th>
+<th>반항성 장애(ODD)</th>
+<th>품행장애(CD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주의 · 충동 · 행동조절의 어려움</td>
+<td>과민성 · 반항 · 논쟁적 행동</td>
+<td>공격 · 파괴 · 절도 · 심각한 규칙위반</td>
+</tr>
+</tbody>
+</table></div>
+<p>세 가지는 <strong>서로 함께 나타날 수도 있으므로, 겉으로 보이는 행동만으로 단정하지 않습니다.</strong></p><h3 id="s7">ADHD와 품행문제의 원인과 학교생활 영향<span class="tag">[발표 p.10]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>ADHD</th>
+<th>품행문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>원인</strong></td>
+<td><strong>유전적 요인</strong>이 중요한 역할 · 생물학적·환경적 위험요인 · <strong>단순한 의지·양육 문제로 설명하지 않음(X)</strong></td>
+<td><strong>기질·발달적 취약성</strong> · <strong>가족 갈등·학대·방임</strong> · <strong>학교 실패·학습 문제</strong></td>
+</tr>
+<tr>
+<td><strong>학교생활 영향</strong></td>
+<td>주의·충동·행동조절의 어려움 → <strong>과제 누락, 시간관리 어려움, 또래 갈등</strong></td>
+<td><strong>규칙 위반, 교사·또래 갈등, 출결 문제</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s8">치료<span class="tag">[발표 p.11~12]</span></h3><ul>
+<li><strong>ADHD 치료</strong>는 <strong>01 약물 치료 · 02 행동 치료 · 03 조직화 기술훈련</strong>으로 이루어지며, 치료 효과는 <strong>"덜 산만한가"보다 실제 기능이 좋아졌는지</strong>를 확인합니다.</li>
+<li><strong>품행장애 치료</strong>는 <strong>01 부모관리훈련 · 02 문제해결기술·사회기술 · 03 환경·협력</strong>으로 이루어지며, 목표는 <strong>문제행동을 억누르는 것이 아니라 다른 방식으로 문제를 해결하도록 돕는 것</strong>입니다.</li>
+</ul><h3 id="s9">학교에서는 어떻게 상담하고 지원해야 할까?<span class="tag">[발표 p.13]</span></h3><p>교사의 역할은 <strong>발견 → 지원 → 연계</strong>로 정리됩니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>역할</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>발견</strong></td>
+<td>학생이 실제로 <strong>어디에서 어려움을 겪는지 확인</strong></td>
+</tr>
+<tr>
+<td><strong>지원</strong></td>
+<td>과제를 수행할 수 있도록 <strong>환경을 구조화</strong> · <strong>안전을 확보하고 대체행동을 가르치기</strong></td>
+</tr>
+<tr>
+<td><strong>연계</strong></td>
+<td>필요할 때 <strong>전문적인 도움으로 연결</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s10">ADHD · 품행문제와 연결되는 학교·지역사회 지원<span class="tag">[발표 p.14]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>학교에서 어려움을 조기에 발견</th>
+<th>학교 내 상담과 전문기관 연계</th>
+<th>학교 밖 지역사회 지원</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학생정서·행동특성검사, 마음EASY 검사</td>
+<td>전문상담교사, Wee센터</td>
+<td>청소년상담 1388, 청소년상담복지센터, 청소년동반자, 청소년안전망</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic" id="s11"><h2><span class="num">2</span> 청소년기 우울 및 불안</h2><div class="meta"><span class="tag">[발표 p.15~30]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>우울과 불안의 이해와 학교에서의 상담·지원.</div><p>세 가지 주제: <strong>01 청소년 우울·불안의 의미와 학교 현장 실태 → 02 DSM-5의 주요 우울장애와 불안장애 기준 → 03 치료 과정과 우리나라 학교 정신건강 지원 체계.</strong></p><h3 id="s12">감정과 장애를 구분하는 기준<span class="tag">[발표 p.17]</span></h3><ul>
+<li><strong>우울과 불안은 누구나 경험할 수 있는 정상적인 감정</strong>입니다.</li>
+<li>그러나 <strong>증상이 지속되고 학교생활이나 관계에 뚜렷한 어려움이 생기면 주의가 필요</strong>합니다. 구분의 핵심은 <strong>기간과 기능 손상</strong>입니다.</li>
+<li>청소년은 <strong>슬픔보다 짜증, 무기력, 회피, 신체 증상</strong>으로 표현할 수 있습니다.</li>
+</ul><h3 id="s13">실태<span class="tag">[발표 p.18~19]</span></h3><ul>
+<li><strong>청소년 우울감 경험률</strong>(2025년 청소년건강행태조사 중·고등학생): <strong>전체 25.7%, 여학생 29.9%, 남학생 21.7%</strong>.</li>
+<li>숫자가 보여 주는 변화와 주의점 세 가지: ① <strong>정신건강의학과 진료를 받은 0~19세</strong>가 2021년 약 27만 명에서 2025년 약 40만 명대로 증가했습니다. ② <strong>2025년 스스로 생을 마감한 초·중·고 학생은 244명</strong>으로 2020년 148명보다 증가했습니다. ③ 원인은 <strong>가정, 정신건강, 학업·진로, 대인관계</strong> 등 복합적으로 나타납니다.</li>
+</ul><h3 id="s14">DSM-5의 우울장애 유형<span class="tag">[발표 p.20~23]</span></h3><p>세 가지 유형이 제시됩니다. <strong>1. 주요우울장애 2. 지속성 우울장애 3. 파괴적 기분조절곤란장애(DMDD)</strong>.</p>
+<p><strong>주요우울장애: 진단의 핵심</strong> — <strong>2주 이상</strong> 지속되고, <strong>9가지 증상 중 5가지 이상</strong>이며, 그중 <strong>우울한 기분 또는 흥미·즐거움 상실 중 하나는 반드시 포함</strong>되어야 합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>9가지 증상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>기분·흥미</strong></td>
+<td>우울한 기분 · 흥미 또는 즐거움의 현저한 감소 · 무가치감 또는 지나치고 부적절한 죄책감</td>
+</tr>
+<tr>
+<td><strong>몸·행동</strong></td>
+<td>체중이나 식욕 변화 · 수면 변화(수면 장애) · 정신운동성 초조 또는 지체(초조 또는 행동 저하) · 피로 또는 에너지 상실</td>
+</tr>
+<tr>
+<td><strong>생각·안전</strong></td>
+<td>집중이나 결정의 어려움(집중력 저하 또는 우유부단함) · <strong>죽음에 대한 반복적 생각이나 자살 생각</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>지속성 우울장애와 DMDD</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>지속성 우울장애</th>
+<th>DMDD(파괴적 기분조절곤란장애)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>청소년은 <strong>1년 이상</strong> 우울하거나 <strong>과민한 기분</strong>이 이어질 수 있음 · 낮은 자존감, 피로, 집중 곤란 등이 동반</td>
+<td><strong>평균 주 3회 이상 심한 분노 폭발</strong>이 반복되고, 폭발 사이에도 <strong>거의 매일 과민하거나 화냄</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s15">DSM-5의 불안장애<span class="tag">[발표 p.24~26]</span></h3><p>공통 특징은 ① <strong>과도한 공포와 불안</strong>을 가지며 ② <strong>불안을 줄이기 위해 상황을 피하는 행동</strong>이 나타난다는 것입니다. 슬라이드에 소개된 유형과 기준은 다음과 같습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>사회불안장애</strong></td>
+<td>타인의 관찰이나 평가를 두려워하며 사회적 상황을 피하거나 큰 고통 속에 있음</td>
+</tr>
+<tr>
+<td><strong>분리불안장애</strong></td>
+<td>애착 대상과 떨어지는 데 과도한 공포. 아동·청소년은 <strong>4주 이상</strong> 이어질 수 있음</td>
+</tr>
+<tr>
+<td><strong>공황장애</strong></td>
+<td>예기치 않은 공황발작이 반복되고, 추가 발작에 대한 걱정이나 행동 변화가 나타남</td>
+</tr>
+<tr>
+<td><strong>범불안장애</strong></td>
+<td>여러 사건과 활동에 대한 과도한 걱정이 <strong>6개월 이상</strong> 이어지고 조절하기 어려움</td>
+</tr>
+<tr>
+<td><strong>선택적 함구증</strong></td>
+<td>말할 수 있는 상황에서도 특정 사회적 상황에서 지속적으로 말하지 못하며 <strong>1개월 이상</strong> 지속</td>
+</tr>
+<tr>
+<td><strong>특정공포증</strong></td>
+<td>특정 대상이나 상황을 두려워하고 피하는 상태가 보통 <strong>6개월 이상</strong> 지속</td>
+</tr>
+</tbody>
+</table></div><h3 id="s16">평가와 증상 수준에 따라 달라지는 치료<span class="tag">[발표 p.27]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 평가</strong></td>
+<td>청소년과 보호자 면담, 척도와 검사, <strong>신체적 원인과 동반 문제 및 안전 위험</strong>을 확인</td>
+</tr>
+<tr>
+<td><strong>2 심리치료</strong></td>
+<td><strong>우울</strong>에는 <strong>인지행동치료와 대인관계치료</strong>, <strong>불안</strong>에는 <strong>인지행동치료와 단계적 노출</strong>이 중심</td>
+</tr>
+<tr>
+<td><strong>3 약물치료</strong></td>
+<td><strong>중등도 이상</strong>이거나 심리치료만으로 충분하지 않을 때 <strong>전문의가 처방</strong>하고 경과를 확인</td>
+</tr>
+</tbody>
+</table></div><h3 id="s17">학교 정신건강 지원<span class="tag">[발표 p.28~30]</span></h3><p><strong>조기 발견에서 치료 연계까지 이어지는 체계가 중요</strong>하다고 정리합니다.</p>
+<ol>
+<li><strong>발견</strong>: 학생정서·행동특성검사와 필요 시 <strong>2차 심층평가</strong></li>
+<li><strong>상담</strong>: 학교와 교육지원청의 상담·치유 자원 연결</li>
+<li><strong>치료 연계</strong>: 정신건강의학과와 정신건강복지센터 등 전문기관 연결</li>
+</ol>
+<p><strong>WEE 프로젝트: 학교의 3단계 안전망</strong> (2025년 기준)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기관</th>
+<th>규모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1차</strong></td>
+<td><strong>Wee클래스</strong> (학교)</td>
+<td>9,407개</td>
+</tr>
+<tr>
+<td><strong>2차</strong></td>
+<td><strong>Wee센터</strong> (교육지원청)</td>
+<td>207곳 (병원형 Wee센터 17곳 운영)</td>
+</tr>
+<tr>
+<td><strong>3차</strong></td>
+<td><strong>Wee스쿨</strong></td>
+<td>16개교</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>지원체계의 확장과 과제</strong>: ① 전국 Wee클래스 상담은 2024년 한 해 약 <strong>368만 건</strong>이었습니다. ② 마음건강 지원을 강화하는 <strong>시범사업은 2026년 확대, 2027년 전면 시행</strong>을 계획하고 있습니다. ③ 시설 확대와 함께 <strong>전문상담인력, 조기 발견, 지역 연계</strong>를 강화해야 합니다. 연락처로는 <strong>청소년 상담 청소년전화 1388</strong>, <strong>자살 위기상담 자살예방상담전화 109</strong>가 소개됩니다.</p></section><section class="topic" id="s18"><h2><span class="num">3</span> 사례분석 ① ADHD — 영화 〈업〉의 러셀</h2><div class="meta"><span class="tag">[발표 p.31~42]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>영화 〈업〉의 러셀을 ADHD의 주요 증상, 실행기능, 개입 계획으로 분석한다.</div><h3 id="s19">러셀의 성격과 행동 특성, 주요 증상<span class="tag">[발표 p.33~36]</span></h3><ul>
+<li><strong>러셀의 성격과 행동 특성</strong>: <strong>높은 활동성과 적극성 · 많은 말과 표현 · 주의 전환</strong>.</li>
+<li><strong>ADHD의 주요 증상과 영화 속 사례</strong>: <strong>주의력 결핍 · 과잉행동 · 충동성</strong>(세 증상에 영화 장면을 연결).</li>
+</ul>
+<p><strong>주의력 조절의 어려움으로 인한 문제행동</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>문제행동</th>
+<th>영화 속 모습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>대화 중의 전환</strong></td>
+<td>(슬라이드에는 이 항목 이름과 장면 사진만 있음)</td>
+</tr>
+<tr>
+<td><strong>과도한 말하기</strong></td>
+<td>(슬라이드에는 이 항목 이름과 장면 사진만 있음)</td>
+</tr>
+<tr>
+<td><strong>즉각적인 자극에 반응</strong></td>
+<td><strong>더그(개)가 다람쥐를 발견하자 대화 도중 관심이 즉시 이동</strong></td>
+</tr>
+<tr>
+<td><strong>행동의 지속성 부족</strong></td>
+<td>기존 활동을 이어 가기보다 <strong>새로운 자극에 쉽게 관심</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>(앞의 두 항목은 문제행동 (1) 슬라이드의 제목이고, 아래 두 항목은 문제행동 (2) 슬라이드의 제목과 설명입니다.)</p><h3 id="s20">문제행동에 대한 이론적 이해: 실행기능<span class="tag">[발표 p.37]</span></h3><p>ADHD의 문제행동을 <strong>실행기능</strong>의 어려움으로 이해합니다. 세 가지는 <strong>주의조절의 어려움 · 행동 억제의 어려움 · 자기조절의 어려움</strong>입니다.</p><h3 id="s21">상담 개입 목표 및 계획<span class="tag">[발표 p.38~40]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>개입</th>
+<th>구체적 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(1) 관계 형성</strong></td>
+<td><strong>적극적인 경청과 공감</strong></td>
+<td>학생의 이야기를 끝까지 듣고 감정 수용하기 · 행동에 대한 비난보다 <strong>행동의 원인과 상황</strong> 이해하기</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>긍정적인 자기개념 형성</strong></td>
+<td>학생의 장점과 관심분야 발견하기 · <strong>작은 성공 경험</strong>을 통해 자신감 높이기</td>
+</tr>
+<tr>
+<td><strong>(2) 자기조절 훈련</strong></td>
+<td><strong>자기점검 훈련</strong></td>
+<td>자신의 집중 상태와 행동을 스스로 확인하기 · 활동 전 목표를 설정하고 활동 후 결과 돌아보기</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>충동조절 훈련</strong></td>
+<td>행동하기 전 잠시 멈추고 생각하기 · <strong>'멈추기 → 생각하기 → 행동하기'</strong> 연습</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>긍정적 강화</strong></td>
+<td>목표행동을 실천했을 때 즉각적으로 칭찬하기 · 작은 성취에도 구체적인 피드백 제공하기</td>
+</tr>
+<tr>
+<td><strong>(3) 환경적 개입</strong></td>
+<td><strong>교실환경 조성</strong></td>
+<td>산만한 자극을 최소화할 수 있는 자리 배치 · 짧고 명확한 지시 제공 · 과제를 작은 단위로 나누어 제시</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>가정과의 협력</strong></td>
+<td>부모와 교사 간 지속적인 정보 공유 · 일관된 생활습관과 행동관리 지원</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>전문가 지원</strong></td>
+<td>학교 상담교사와의 협력 · 필요시 <strong>전문 의료진의 평가 및 치료 연계</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s22">ADHD 청소년에 대한 교사의 이해와 역할<span class="tag">[발표 p.41~42]</span></h3><ol>
+<li>학생의 행동을 단순히 <strong>의지 부족이나 문제행동으로 판단하지 않기</strong></li>
+<li>학생마다 나타나는 ADHD 특성과 어려움의 <strong>차이를 이해하기</strong></li>
+<li>학생의 <strong>강점을 발견하고 긍정적인 피드백</strong> 제공하기</li>
+<li>학생이 스스로 행동을 조절할 수 있도록 <strong>지속적으로 지원</strong>하기</li>
+</ol>
+<p>결론 문장: <strong>"학생의 행동을 바꾸기 전에 그 행동이 나타나는 이유를 먼저 이해해야 한다."</strong></p></section><section class="topic" id="s23"><h2><span class="num">4</span> 사례분석 ② 우울 및 불안 — 영화 〈인사이드 아웃 2〉의 라일리</h2><div class="meta"><span class="tag">[발표 p.43~55]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>〈인사이드 아웃 2〉의 라일리를 우울·불안, 이론적 이해, 개입 계획으로 분석한다.</div><p>슬라이드마다 <strong>주요우울장애 진단 기준 박스(2주 이상 / 우울한 기분 또는 흥미·즐거움 상실 중 하나 포함 / 9가지 증상 중 5가지 이상)</strong>가 함께 제시됩니다. 라일리의 상황이 진단 기준과 연결됨을 보여 주려는 구성으로 읽힙니다(사례 전개: <strong>캠프에 참가하게 된 라일리 → '불안이'의 등장</strong>).</p><h3 id="s24">우울과 불안으로 인한 라일리의 문제행동<span class="tag">[발표 p.47~49]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>영역</th>
+<th>문제행동</th>
+<th>영화 속 모습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>관계</td>
+<td><strong>기존 교우관계의 단절</strong></td>
+<td>기존에 친하던 브리와 그레이스에게 짜증내는 라일리</td>
+</tr>
+<tr>
+<td>관계</td>
+<td><strong>거짓말</strong></td>
+<td>선배 무리에 끼기 위해 음악 취향까지 거짓말하는 라일리</td>
+</tr>
+<tr>
+<td>수면·행동</td>
+<td><strong>수면장애</strong></td>
+<td>불안과 망상으로 인한 수면장애</td>
+</tr>
+<tr>
+<td>수면·행동</td>
+<td><strong>강박적 행동</strong></td>
+<td>강박으로 인해 코치의 수첩도 훔쳐보는 라일리</td>
+</tr>
+<tr>
+<td>인지·신체</td>
+<td><strong>시야가 좁아짐</strong></td>
+<td>불안감으로 인한 무리한 반칙 → <strong>패널티박스</strong></td>
+</tr>
+<tr>
+<td>인지·신체</td>
+<td><strong>과호흡과 공황증세</strong></td>
+<td>심해진 불안감과 압박으로 인한 과호흡과 공황 증세</td>
+</tr>
+</tbody>
+</table></div><h3 id="s25">문제행동에 대한 이론적 이해<span class="tag">[발표 p.50~51]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>관점</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>인지행동치료(Ellis &amp; Beck) 관점</strong></td>
+<td>① <strong>비합리적 신념과 인지적 오류</strong>: "나는 하키팀에 선발되어야 가치 있는 사람이다" ② <strong>흑백논리</strong>: "하키 팀에 뽑히지 않으면 고등학교 생활은 끝이다" ③ <strong>과잉일반화</strong>: "나는 무능해, 모두가 날 비웃을 거야"</td>
+</tr>
+<tr>
+<td><strong>인간중심상담 관점(Rogers)</strong></td>
+<td>① <strong>가치조건 내면화</strong>: 무비판적으로 선배들과 코치의 가치조건을 내면화 ② <strong>자기 불일치</strong>: 진정한 자기와 외부의 잣대의 불일치 → 불일치 발생, <strong>마음의 병</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s26">상담 개입 목표 및 계획<span class="tag">[발표 p.52~54]</span></h3><ol>
+<li><strong>관계 형성 — 적극적 경청과 무조건적 수용</strong>: ① 있는 그대로 온전하게 수용하기 → <strong>라포 형성</strong> ② <strong>비언어적인 메시지까지</strong> 예민하게 경청 → 적극적 경청.</li>
+<li><strong>인지행동적 개입 — 질문하기와 인지적 개입</strong>: ① <strong>열린 질문</strong>하기 → 스스로 내면 탐색(<strong>인지 타당성 평가</strong>) ② <strong>흑백논리를 자각하도록 직면</strong> → <strong>합리적 신념과 새로운 감정</strong>을 형성.</li>
+<li><strong>환경적 개입 — 행동적 치료와 지원체계 연계</strong>: ① <strong>이완 기법과 심호흡 훈련</strong>(예: <strong>착지법</strong>) ② <strong>Wee센터나 지역건강증진센터</strong>와 연계.</li>
+</ol></section><section class="topic" id="s27"><h2><span class="num">5</span> 사례분석 ③ 품행문제 — 〈이태원 클라쓰〉 장근원 · 〈더 글로리〉 박연진</h2><div class="meta"><span class="tag">[발표 p.56~86]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>장근원·박연진의 품행 문제를 비교하고 네 가지 상담 접근으로 개입 계획을 세운다.</div><h3 id="s28">사례 선정 및 작품 소개<span class="tag">[발표 p.57~59]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>장근원(〈이태원 클라쓰〉)</th>
+<th>박연진(〈더 글로리〉)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>핵심 특성</strong></td>
+<td><strong>권력중심의 사고</strong> — ① 폭력 및 괴롭힘 ② 책임 회피</td>
+<td><strong>집단 괴롭힘</strong> — ① 공격적 행동 ② 책임 회피</td>
+</tr>
+<tr>
+<td><strong>인물 설명</strong></td>
+<td><strong>장가그룹 회장 장대희의 아들.</strong> 사회적 지위와 경제적 권력을 배경으로 성장. 자신의 지위와 힘을 이용한 괴롭힘 및 폭력. <strong>아버지의 권력을 이용한 책임 회피.</strong></td>
+<td>학창 시절 <strong>문동은</strong>에 대한 지속적인 괴롭힘 가해. 신체적 폭력, 모욕, 위협. <strong>또래 집단 내 주도적 위치.</strong> <strong>부모의 사회적 영향력을 통한 책임 회피.</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s29">문제 행동 분석과 관련 요인<span class="tag">[발표 p.60~65]</span></h3><ul>
+<li><strong>장근원의 문제 행동</strong>: 공격 및 폭력행동 / 타인의 고통에 대한 무시 / 자신의 행동에 대한 책임 회피 / <strong>지위와 권력을 이용한 타인 통제</strong>.</li>
+<li><strong>박연진의 문제 행동</strong>: 반복적인 신체적·정서적 폭력 / 피해자의 고통 무시 / <strong>또래 집단과 함께하는 집단 괴롭힘</strong> / <strong>부모의 영향력을 이용한 책임 회피</strong>.</li>
+<li><strong>두 사례의 문제행동 분석(공통)</strong>: ① 타인에 대한 공격 및 폭력행동 ② 타인의 고통에 대한 무시 ③ 자신의 행동에 대한 책임 회피 ④ <strong>주변 환경을 이용한 문제행동의 유지</strong>.</li>
+</ul>
+<p><strong>관련 요인</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>요인</th>
+<th>장근원(〈이태원 클라쓰〉 1화)</th>
+<th>박연진(〈더 글로리〉 파트1 중 1~2회)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>개인적 요인</strong></td>
+<td><strong>우월감</strong>, <strong>권력중심적 사고</strong>, <strong>비합리적 신념</strong></td>
+<td><strong>타인의 권리와 감정보다 자신의 욕구 우선</strong></td>
+</tr>
+<tr>
+<td><strong>가정 환경</strong></td>
+<td><strong>아버지의 권력중심적 가치관</strong>, 행동 모델링</td>
+<td><strong>부모의 사회적 지위와 영향력 행사</strong></td>
+</tr>
+<tr>
+<td><strong>학교 환경</strong></td>
+<td><strong>문제행동에 대한 조기 개입 부재</strong></td>
+<td><strong>부적절한 대응과 피해 학생 보호 실패</strong></td>
+</tr>
+<tr>
+<td><strong>또래 환경</strong></td>
+<td>—</td>
+<td><strong>집단 동조, 폭력 행동의 강화</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>두 사례의 공통점과 차이점</strong>: 공통점은 <strong>폭력, 괴롭힘, 책임회피</strong>입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>장근원</th>
+<th>박연진</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>행동 방식</strong></td>
+<td>지위와 권력으로 통제</td>
+<td>또래집단을 통한 괴롭힘</td>
+</tr>
+<tr>
+<td><strong>주요 환경</strong></td>
+<td>아버지의 권력 행사</td>
+<td>부모의 영향력, 또래 동조</td>
+</tr>
+<tr>
+<td><strong>핵심 개입</strong></td>
+<td><strong>권력중심 사고 수정</strong></td>
+<td><strong>집단동조와 공격 행동 변화</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s30">공통 상담 개입 목표와 개입 계획<span class="tag">[발표 p.66~67]</span></h3><p><strong>공통 상담 개입 목표 다섯 가지</strong>: ① 문제 행동에 대한 <strong>책임 인식 및 책임 수용</strong> ② 사고방식의 변화: <strong>비합리적 신념과 자동적 사고 수정</strong> ③ <strong>타인에 대한 태도 변화</strong> ④ <strong>바람직한 행동의 유지</strong> ⑤ <strong>구체적인 대안행동의 습득</strong>.</p>
+<p><strong>상담 개입 계획(순서)</strong>: 01 <strong>인간중심적 상담</strong> — 상담 관계 형성 → 02 <strong>인지행동치료</strong> — 인지적 오류 탐색 → 03 <strong>행동치료</strong> — 공격 행동 감소 및 대안행동 학습, 강화와 모델링 → 04 <strong>정신분석적 상담</strong> — 무의식적 갈등과 경험의 심리적 배경 탐색 → 05 <strong>가정 및 학교와의 연계</strong>.</p><h3 id="s31">4-1. 상담 초기: 상담 관계 형성(로저스)<span class="tag">[발표 p.68~69]</span></h3><ul>
+<li><strong>로저스의 인간중심적 상담이론</strong>: <strong>진실성, 공감적 이해, 무조건적 긍정적 존중</strong>의 태도를 유지하여 상담자와의 <strong>신뢰관계를 형성</strong>하고, 자신의 생각과 감정을 솔직하게 표현하도록 도와야 합니다.</li>
+<li>자신의 <strong>행동을 어떻게 인식하고 있는지 탐색</strong>하고, 자신의 <strong>행동을 방어하거나 정당화하는 태도에서 벗어나게</strong> 하며, <strong>문제행동의 잘못과 책임을 인식</strong>시켜야 합니다.</li>
+<li>두 사례에의 적용: 장근원 — 학생을 괴롭혔던 상황을 복기, 당시 느낀 감정과 행동의 이유. 박연진 — 괴롭혔던 상황에서 무엇을 얻으려고 했는지, 또래 친구들과 함께 행동할 때 어떤 생각을 했는지.</li>
+</ul><h3 id="s32">4-2. 인지행동치료<span class="tag">[발표 p.70~73]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>이론</th>
+<th>이론 설명</th>
+<th>장근원</th>
+<th>박연진</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>엘리스의 ABCDE 이론</strong></td>
+<td><strong>A</strong> 촉발 사건 → <strong>B</strong> 비합리적 신념 → <strong>C</strong> 부정적 결과, <strong>D</strong> 논박하기 → <strong>E</strong> 효과적 철학</td>
+<td>신념: <strong>"권력이 있으면 자신의 행동에 대한 책임을 피할 수 있다"</strong> → 이 신념이 정당한 이유가 될 수 없는 점을 논박</td>
+<td>신념: <strong>"나보다 약한 사람은 함부로 대해도 된다"</strong> → 질문을 통해 잘못된 신념 검토</td>
+</tr>
+<tr>
+<td><strong>벡의 인지치료</strong></td>
+<td><strong>자동적 사고와 역기능적 인지도식</strong>은 부정적인 사건을 해석하는 방식에 영향을 미침. <strong>상대방도 존중받아야 할 권리를 가진 사람</strong>이라는 점을 인식하도록 함</td>
+<td>자신에게 반대되는 상황에 대해 <strong>공격적으로 반응</strong>하는지? 상대의 행동을 <strong>다른 방식으로 이해할 수는 없는지?</strong></td>
+<td>문동은을 자신보다 <strong>낮은 위치에 있는 사람</strong>으로 보는지? 자신의 <strong>우월감과 집단 내 지위를 우선시</strong>하는 사고를 가지고 있는지?</td>
+</tr>
+</tbody>
+</table></div><h3 id="s33">4-3. 행동치료<span class="tag">[발표 p.74~79]</span></h3><ol>
+<li><strong>문제행동의 파악</strong> — "<strong>모든 행동은 학습되며, 경험과 연습을 통해 변화</strong>할 수 있다." 폭력 행동이 발생되는 <strong>상황과 주변 사람들의 반응을 관찰</strong>하고, 그 행동 이후에 학생이 <strong>무엇을 얻는지</strong> 살펴봅니다(김혜숙, 2023). 장근원: 자신의 지위와 힘을 이용해 상대방을 통제한 이후 <strong>원하는 결과를 얻었는지</strong>, 아버지의 개입으로 책임을 피할 수 있었는지. 박연진: 괴롭히는 과정에서 또래 친구들이 폭력에 <strong>가담/동조</strong>하는 모습을 관찰, 또래 집단으로 인해 폭력 행동이 <strong>강화</strong>되었는지.</li>
+<li><strong>대안행동의 직접적 지도</strong> — 갈등 상황에서 활용할 수 있는 적절한 행동을 가르치고, <strong>반복적으로 연습</strong>해 실제 상황에서 쓸 수 있게 합니다. 예: 자신의 감정을 <strong>공격적인 표현이 아닌 언어로 전달</strong>하기 · 상대방의 의견을 듣고 존중하기 · 갈등 상황에서 <strong>폭력 대신 대화로 해결</strong>하기 · 또래 집단의 부적절한 행동에 <strong>동조하지 않기</strong> · 문제 상황에서 교사나 상담자에게 <strong>도움 요청</strong>하기 · 자신의 행동으로 피해가 발생했을 때 <strong>책임을 인정</strong>하기.</li>
+<li><strong>강화와 모델링 활용</strong> — (1) <strong>강화</strong>: 구체적 칭찬과 긍정적 강화 제공, <strong>초기에는 지속적 강화, 안정되면 강화 간격을 늘려 감</strong>. (2) <strong>모델링(사회학습이론)</strong>: 타인을 존중하고 갈등을 평화적으로 해결하는 행동을 보여 주는 <strong>긍정적 모델 제공</strong>. 장근원: 지위나 힘이 아닌 대화로 갈등 해결, 자신의 잘못을 인정하고 책임지는 행동을 보였을 때 강화. 박연진: 또래 친구들의 폭력 행동에 동조되지 않는 상황, 타인을 존중하는 행동 시 강화.</li>
+</ol><h3 id="s34">4-4. 정신분석적 상담(프로이드)<span class="tag">[발표 p.80~81]</span></h3><p>인간의 행동은 <strong>무의식적 갈등과 경험의 영향</strong>을 받을 수 있습니다. <strong>자유연상과 해석</strong> 등의 방법으로 <strong>무의식적 갈등이나 방어기제를 탐색</strong>하되, 문제 행동의 배경을 이해하기 위한 <strong>보조적인 방법</strong>으로 활용해야 한다고 단서를 답니다. 장근원: <strong>아버지와의 관계</strong>를 중심으로 가정에서 경험한 가치관과 행동 방식 탐색, <strong>권력과 우월함을 중요하게 여기게 된 심리적 배경</strong> 이해. 박연진: 가정에서 경험한 가치관과 책임을 인식하는 방식 탐색, <strong>부모의 행동을 인식하는 태도</strong> 탐색.</p><h3 id="s35">5-1. 가정 및 학교와의 연계<span class="tag">[발표 p.82]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>가정과의 연계</th>
+<th>학교와의 연계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>부모의 권력 및 영향력을 이용한 <strong>문제 무마 방지</strong> · 자녀의 잘못에 대한 <strong>책임 지도</strong> · 부모의 바람직한 행동 모델링 · 가정 내 <strong>일관된 행동 지도</strong></td>
+<td>폭력 및 괴롭힘 행동의 <strong>조기 발견</strong> · 학생의 배경과 관계없는 <strong>공정한 규칙 적용</strong> · 가해 행동의 <strong>즉각적인 중단</strong> · 또래 집단의 동조와 방관 감소 · 안전하고 존중하는 <strong>학급 분위기 형성</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s36">상담 개입 계획 정리와 결론<span class="tag">[발표 p.83~86]</span></h3><p><strong>이론별 요점</strong>: 인간중심적 상담 = 상담 관계 형성, 폭력 행동을 정당화하는 태도 탐색 / 인지행동치료 = 우월감과 타인의 고통을 무시하는 사고 수정 / 행동치료 = 또래의 폭력에 동조하지 않기, 대안행동 연습 / 정신분석적 상담 = 부모와의 관계 및 책임 인식 방식 탐색.</p>
+<p><strong>피해 학생 보호와 가해 학생 상담의 분리</strong>: 피해 학생의 <strong>안전 최우선</strong> · 피해 학생에 대한 <strong>심리적 지원</strong> · 가해 학생의 <strong>책임 인식 및 재발 방지</strong> · <strong>피해 학생에게 화해와 용서 강요 금지</strong>. 곧 <strong>행동 변화와 피해자 보호를 함께 고려하는 통합적 개입</strong>입니다.</p>
+<p><strong>결론 — 품행문제 상담의 핵심 방향</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>장근원</th>
+<th>박연진</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>핵심 문제</td>
+<td>권력중심 사고 → 우월감과 책임 회피의 변화</td>
+<td>집단 동조 → 공격행동과 타인 무시의 변화</td>
+</tr>
+</tbody>
+</table></div>
+<p>공통 변화 네 가지: <strong>1. 사고의 변화</strong>(비합리적 신념과 자동적 사고 수정) · <strong>2. 행동의 변화</strong>(공격행동 감소 및 대안 행동 습득) · <strong>3. 책임의 변화</strong>(자신의 행동이 타인에게 미치는 영향 인식) · <strong>4. 환경의 변화</strong>(가정/학교/또래 집단의 협력).</p>
+<p><strong>마무리 — 통합적 개입</strong>: <strong>피해학생 보호</strong>(안전보장, 심리적 지원)와 <strong>가해 학생 상담</strong>(책임인식, 행동 변화, 재발 방지)을 함께 하며 <strong>화해와 용서를 강요하지 않습니다.</strong> <strong>궁극적인 목표는 "타인의 권리와 감정을 존중하는 학교"</strong>이며, <strong>학생 개인의 변화와 학교 환경의 개선이 함께 이루어져야 한다</strong>는 것이 결론입니다.</p></section><section class="topic cmp" id="s37"><h2><span class="num">≠</span> 비교 · ADHD · ODD · 품행장애 · 우울 · 불안</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>핵심 어려움</th>
+<th>진단·판단 단서(슬라이드)</th>
+<th>상담·지원의 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADHD</strong></td>
+<td>주의 · 충동 · 행동조절</td>
+<td>부주의 9 / 과잉행동·충동 9, 16세 이하 6개↑ · 17세 이상 5개↑, 6개월↑, 12세 이전 일부, 2개 이상 환경, 기능손상</td>
+<td>약물 · 행동치료 · 조직화 기술훈련, 환경 구조화, 자기조절 훈련</td>
+</tr>
+<tr>
+<td><strong>ODD</strong></td>
+<td>과민성 · 반항 · 논쟁적 행동 · 앙심</td>
+<td>정상적 반항과 지속성·심각도·기능손상으로 구분</td>
+<td>부모관리훈련 · 문제해결/사회기술 · 환경·협력</td>
+</tr>
+<tr>
+<td><strong>품행장애</strong></td>
+<td>공격 · 파괴 · 절도 · 심각한 규칙위반</td>
+<td>12개월 동안 3개 이상, 최근 6개월 안에 하나 이상</td>
+<td>〃, 책임 인식·대안행동 습득</td>
+</tr>
+<tr>
+<td><strong>주요우울장애</strong></td>
+<td>우울·흥미 상실</td>
+<td>2주 이상, 9증상 중 5개 이상(우울감/흥미상실 하나 포함)</td>
+<td>인지행동치료·대인관계치료, 필요 시 약물</td>
+</tr>
+<tr>
+<td><strong>불안장애</strong></td>
+<td>과도한 공포·불안, 회피</td>
+<td>유형별 기간(분리 4주 · 선택적 함구 1개월 · 범불안 6개월 · 특정공포 6개월)</td>
+<td>인지행동치료·단계적 노출, 필요 시 약물</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic warn" id="s38"><h2><span class="num">!</span> 헷갈리는 점</h2><div class="summary"><span class="lbl">한 줄 요약</span>비슷해서 헷갈리는 개념을 짝지어 한 번 더 구분해 두는 곳이야.</div><div class="warnlist"><ul>
+<li><strong>같은 행동, 다른 원인.</strong> "집중을 안 한다"가 ADHD일 수도, 우울·불안일 수도 있습니다. 겉으로 보이는 행동만으로 단정하지 않습니다.</li>
+<li><strong>ADHD는 의지·양육 문제로 설명하지 않습니다.</strong> 유전적 요인이 중요한 역할을 하는 신경발달장애입니다. "알면서 왜 안 하지?"는 시작·순서 정하기·주의 유지·마무리 과정의 어려움입니다.</li>
+<li><strong>ADHD 치료 효과 = '덜 산만한가'가 아니라 실제 기능이 좋아졌는가.</strong></li>
+<li><strong>정상적 반항 / 반항성 장애(ODD) / 품행장애(CD)는 지속성·심각도·기능손상·타인의 권리와 안전 침해 정도로 구분합니다.</strong> 품행장애는 12개월 동안 3개 이상(최근 6개월 안에 하나 이상).</li>
+<li><strong>ADHD 증상 개수 기준은 나이에 따라 다릅니다.</strong> 16세 이하 6개 이상, 17세 이상 5개 이상.</li>
+<li><strong>주요우울장애는 2주 이상, 9개 중 5개 이상 + (우울한 기분 또는 흥미·즐거움 상실) 하나는 필수.</strong></li>
+<li><strong>청소년 우울은 짜증·무기력·회피·신체 증상으로 나타날 수 있습니다.</strong> 슬픔만 찾지 않습니다.</li>
+<li><strong>지속성 우울장애 vs DMDD.</strong> 지속성 우울장애는 1년 이상의 우울·과민한 기분, DMDD는 평균 주 3회 이상의 심한 분노 폭발이 핵심입니다.</li>
+<li><strong>품행문제 상담에서는 피해 학생 보호와 가해 학생 상담을 분리</strong>하고, 피해 학생에게 <strong>화해와 용서를 강요하지 않습니다.</strong></li>
+<li><strong>정신분석적 상담은 보조적 방법</strong>입니다. 품행문제 배경 이해를 위해 쓰되 중심이 되지 않도록 한다고 슬라이드가 단서를 답니다.</li>
+</ul></div></section><section class="topic recap" id="s39"><h2><span class="num">✓</span> 한눈에 정리</h2><div class="summary"><span class="lbl">한 줄 요약</span>이번 주 내용을 시험 전에 훑어볼 수 있게 줄여 둔 목록이야.</div><div class="recap"><ul>
+<li>출발 질문: "보이는 행동만으로 학생을 판단할 수 있을까?" — 같은 행동도 원인은 다를 수 있다.</li>
+<li><strong>ADHD</strong>: 신경발달장애, 부주의·과잉행동·충동성. DSM-5-TR: 각 9개, 16세 이하 6↑/17세 이상 5↑, 6개월↑, 12세 이전, 2개 이상 환경, 기능손상. 치료: 약물·행동·조직화 기술훈련. 개입: 관계 형성 → 자기조절 훈련(자기점검·충동조절 '멈추기→생각하기→행동하기'·긍정적 강화) → 환경(교실·가정·전문가). 사례: 〈업〉 러셀.</li>
+<li><strong>품행문제</strong>: 정상적 반항 / ODD / CD. CD 유형: 사람·동물 공격성, 재산 파괴, 속임수·절도, 심각한 규칙 위반. 치료: 부모관리훈련, 문제해결·사회기술, 환경·협력. 사례: 장근원(권력중심 사고), 박연진(집단 동조).</li>
+<li><strong>우울·불안</strong>: 기간과 기능손상이 기준. 우울감 경험률 25.7%(여 29.9% · 남 21.7%). 우울장애 3유형(주요우울·지속성·DMDD), 불안장애(사회불안·분리불안·공황·범불안·선택적 함구·특정공포). 치료: 평가 → 심리치료(CBT·IPT / CBT·단계적 노출) → 약물. 학교: 발견(정서·행동특성검사) → 상담 → 치료 연계, Wee 3단계(클래스 9,407 / 센터 207 / 스쿨 16).</li>
+<li>사례 〈인사이드 아웃 2〉 라일리: Ellis·Beck(비합리적 신념·흑백논리·과잉일반화), Rogers(가치조건 내면화·자기 불일치), 개입(경청·수용, 열린 질문·직면, 이완·착지법, Wee센터 연계).</li>
+<li>품행 개입 순서: 인간중심(관계) → 인지행동(ABCDE·Beck) → 행동치료(문제행동 파악·대안행동 지도·강화/모델링) → 정신분석(배경 탐색) → 가정·학교 연계. 피해 학생 보호와 가해 학생 상담은 분리, 화해·용서 강요 금지.</li>
+<li>궁극 목표: 타인의 권리와 감정을 존중하는 학교 — 개인의 변화와 학교 환경 개선을 함께.</li>
+</ul></div></section>
+<nav class="pager" aria-label="이전·다음"><a class="pn" href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html">← P2 청소년기 진로문제</a><a class="pn mid" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음</a><a class="pn r" href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html">P4 학교폭력 →</a></nav>
+<p class="foot">근거: 조별 발표 슬라이드(PDF). 슬라이드의 용어와 문구를 살려 개념별로 풀어 썼고, 발표자료에 없는 설명은 <b>‘보충’</b> 상자로 따로 표시했습니다. 쪽수는 PDF 쪽 번호이며, 이미지로 된 슬라이드는 직접 보고 옮겼습니다.</p>
+</main>
+</div>
+<script>(function(){
+ var toc=document.getElementById('toc'), tb=document.getElementById('tocToggle');
+ if(tb){tb.addEventListener('click',function(){var o=toc.classList.toggle('open');tb.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1100){toc.classList.remove('open');tb.setAttribute('aria-expanded','false');}});}
+ var cb=document.getElementById('citeToggle');
+ try{if(localStorage.getItem('gjsd-nocite')==='1'){document.body.classList.add('nocite');}}catch(e){}
+ function syncCite(){var n=document.body.classList.contains('nocite');cb.textContent=n?'출처 보이기':'출처 숨기기';cb.setAttribute('aria-pressed',n?'true':'false');}
+ if(cb){syncCite();cb.addEventListener('click',function(){document.body.classList.toggle('nocite');try{localStorage.setItem('gjsd-nocite',document.body.classList.contains('nocite')?'1':'0');}catch(e){}syncCite();});}
+ var links=[].slice.call(document.querySelectorAll('.toc ol:not(.wk) a'));
+ var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+ var ids=Object.keys(map).map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function onScroll(){var cur=null,y=window.scrollY+90;ids.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)cur=el.id;});
+  links.forEach(function(a){a.classList.remove('active');});if(cur&&map[cur])map[cur].classList.add('active');}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>

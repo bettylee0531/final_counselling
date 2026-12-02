@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>생활지도 및 상담 · W4 정신분석적 상담이론(2)과 로저스의 인간중심적 상담이론</title>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#1c2330; --muted:#5a6270; --line:#e2dacd;
+  --green:#1a5c44; --green2:#247556; --green-soft:#e8f4ee;
+  --navy:#1f3a68; --navy-soft:#eef3fa;
+  --gold:#8a6a12; --gold-bg:#fff6d4; --coral:#a32018; --coral-bg:#fff1ee;
+  --good:#1d7a43; --bad:#c0392b;
+  --shadow:0 1px 2px rgba(28,35,48,.06),0 8px 24px rgba(28,35,48,.06);
+  --radius:14px; --topbar-h:56px;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.72;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(ellipse at top,rgba(36,117,86,.06),transparent 50%),linear-gradient(180deg,#f7f3eb 0%,var(--bg) 200px);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green)}
+button{font-family:inherit}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:100}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:14.5px;color:var(--green);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeknav{display:none;gap:3px;align-items:center;flex-wrap:nowrap;flex:none}
+.weeknav a{text-decoration:none;font-weight:700;font-size:12.5px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.weeknav .grp{font-size:11px;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
+.weeknav a.pr{background:var(--navy-soft);border-color:#cfd8ea}
+.weeknav a:hover{background:var(--green-soft)}
+.weeknav a.cur{background:var(--green);color:#fff;border-color:var(--green)}
+.weeknav a.qlink{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:4px}
+.tbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.tbtn[aria-expanded="true"]{background:var(--green-soft);border-color:#b7d8c8}
+.layout{display:block;max-width:1160px;margin:0 auto}
+.toc{display:none;position:fixed;top:var(--topbar-h);left:0;right:0;z-index:35;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--topbar-h));overflow:auto;padding:10px 14px 16px;box-shadow:var(--shadow)}
+.toc.open{display:block}
+.toc h2{margin:10px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--green-soft)}
+.toc a.active{background:var(--green);color:#fff;font-weight:700}
+.toc ol.wk a.cur{background:var(--navy-soft);font-weight:700;color:var(--navy)}
+.toc ol.wk b{color:var(--green)}
+.toc a.qa{margin-top:6px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
+main{min-width:0;padding:18px 14px 80px;max-width:860px;margin:0 auto}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .eyebrow{color:var(--green);font-weight:700;font-size:13px;margin:0 0 4px}
+.hero h1{margin:0 0 12px;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.ov p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;word-break:keep-all}
+.chip.star{border-color:#f0c0ba;background:var(--coral-bg);color:var(--coral);font-weight:700}
+.chip.ci2{border-color:#cfd8ea;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.chip.tip{border-color:#e4d08a;background:var(--gold-bg);color:var(--gold);font-weight:700}
+.chip.exm{border-color:#b7d8c8;background:var(--green-soft);color:var(--green);font-weight:700}
+.chip.warn{border-color:#f0c0ba;background:#fff;color:var(--bad)}
+.chip.q{border-color:#c5c9d1;background:#f3f4f6;color:#444}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 4px}
+.flow span{background:var(--navy-soft);border:1px solid #c9d6ea;padding:5px 11px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);text-align:center}
+.flow .arr{background:none;border:0;color:var(--green);padding:0 1px}
+.flow.cards span{border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.6px;line-height:1.45;flex:1 1 92px}
+.flow.cards span b+br{display:none}
+.flow.cards span b{display:block;color:var(--green);font-size:14.5px}
+.flow.cards .arr{flex:0 0 auto}
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+section.topic>h2{margin:0 -20px 12px;padding:12px 20px;background:var(--green);color:#fff;font-size:1.13rem;line-height:1.4;letter-spacing:-.02em;border-radius:13px 13px 0 0}
+section.topic>h2 .num{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:0 9px;margin-right:6px;font-size:.9em}
+section.cmp>h2{background:var(--navy)}
+section.warn>h2{background:#a8541a}
+section.recap>h2{background:var(--gold);}
+section.memo{padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);background:#f3efe5;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.summary{background:var(--gold-bg);border-left:5px solid #d4a017;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+.summary .lbl{font-weight:800;color:var(--gold);margin-right:8px}
+.summary.mini{padding:7px 12px;margin:0 0 10px;font-size:15px}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px;line-height:1.45}
+h3 .chip{margin-left:6px;vertical-align:2px}
+h4{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+strong{color:#14304f}
+.st{color:var(--coral);font-weight:800}.ci{color:var(--navy);font-weight:800}
+.cite{font-size:12.5px;color:#8b93a1;white-space:nowrap}
+.cite.long{white-space:normal}
+body.nocite .cite{display:none}
+.ex,.tipbox,.analogy,.unclear,.warnbox{border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--green-soft);border-left:5px solid var(--green2)}
+.ex .lbl,.tipbox .lbl,.analogy .lbl,.warnbox .lbl{font-weight:800;margin-right:6px;display:inline-block}
+.ex .lbl{color:var(--green)}
+.tipbox{background:var(--navy-soft);border-left:5px solid var(--navy)}
+.tipbox .lbl{color:var(--navy)}
+.analogy{background:var(--gold-bg);border:1.5px dashed #d4a017}
+.analogy .lbl{color:var(--gold)}
+.analogy.sup{background:#fdf6ff;border-color:#b58ad0}
+.analogy.sup .lbl{color:#6b3a8a}
+.warnbox{background:#fff6f0;border-left:5px solid #d97706}
+.unclear{background:#f4f4f5;border:1.5px dashed #9aa0a8;font-size:14.8px}
+.unclear .lbl{font-weight:800;margin-right:6px;color:#555}
+.table-wrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.8px;min-width:300px}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:center;font-weight:700}
+td{border:1px solid #d5dbe6;padding:7px 9px;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#f6f8fb}
+td:first-child{min-width:5.5em}
+section.cmp td:first-child,td:first-child strong{color:var(--navy)}
+.warnlist ul{list-style:none;padding:0;margin:0}
+.warnlist li{background:#fff6f0;border-left:5px solid #d97706;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0}
+.recap ul{padding-left:1.1em}
+.recap li::marker{color:var(--gold)}
+details.more{margin:0;border-radius:var(--radius);background:#fbfaf6;border:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 18px;color:var(--navy);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--green)}
+details.more[open]>summary::before{content:"▾ "}
+details.more .inner{padding:0 18px 12px;font-size:15px;color:#3a4352}
+.fig{margin:12px 0 6px;padding:10px 6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig figcaption,.cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 8px 8px}
+svg text{font-family:var(--font);fill:#1c2330}
+svg .tw{fill:#fff}.tb{font-weight:700}.ts{font-size:12px;fill:#5a6270}.tn{fill:#1f3a68}.tg{fill:#1a5c44}.tr{fill:#a32018}
+svg .bn{fill:#eef3fa;stroke:#9db4d8;stroke-width:1.5}
+svg .bg{fill:#e8f4ee;stroke:#7fb89c;stroke-width:1.5}
+svg .by{fill:#fff6d4;stroke:#d4a017;stroke-width:1.5}
+svg .br{fill:#fff1ee;stroke:#e29b93;stroke-width:1.5}
+svg .bw{fill:#fff;stroke:#c3cfe0;stroke-width:1.5}
+svg .bdn{fill:#1f3a68;stroke:none}svg .bdg{fill:#1a5c44;stroke:none}svg .bdr{fill:#a32018;stroke:none}svg .bdy{fill:#8a6a12;stroke:none}
+svg .ln{stroke:#1f3a68;stroke-width:2;fill:none}svg .lg{stroke:#1a5c44;stroke-width:2;fill:none}svg .lr{stroke:#a32018;stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:6 5}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:var(--navy-soft);border:1px solid #d4deee;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.card b.t{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;margin:-2px -2px 8px;font-size:14.5px}
+.card.g{background:var(--green-soft);border-color:#b7d8c8}.card.g b.t{background:var(--green)}
+.card.y{background:var(--gold-bg);border-color:#e4d08a}.card.y b.t{background:var(--gold)}
+.card.r{background:var(--coral-bg);border-color:#f0c0ba}.card.r b.t{background:var(--coral)}
+.grid22{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font-size:14.3px}
+.grid22 .hd{background:var(--navy);color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.grid22 .lab{background:#e9eef6;padding:8px;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid22 .cell{padding:10px;border-radius:8px;border:1px solid var(--line)}
+.grid22 .cell b{display:block;margin-bottom:2px}
+.grid22 .c1{background:#eaf7ef;border-color:#b7e0c4}.grid22 .c2{background:#fdeeee;border-color:#f0c0ba}
+.grid22 .c3{background:#eef3fa;border-color:#c9d6ea}.grid22 .c4{background:#fff6d4;border-color:#e4d08a}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.eg div{border:1px solid #d4deee;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:13.8px;line-height:1.5}
+.eg div b.l{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;background:var(--green);color:#fff;border-radius:50%;margin-right:5px;font-size:.95em}
+.eg div b.n{display:block;margin:2px 0 2px;color:var(--navy)}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:26px 0 12px;flex-wrap:wrap}
+.pn{flex:1 1 180px;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;color:var(--navy);box-shadow:var(--shadow)}
+.pn.r{text-align:right}.pn.mid{text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn:hover{filter:brightness(.97)}
+.foot{font-size:12.8px;color:var(--muted);text-align:center;margin:10px 6px}
+@media (min-width:1100px){.weeknav{display:flex}}
+@media (min-width:1100px){
+  .layout{display:flex;align-items:flex-start;gap:8px}
+  .toc{display:block;position:sticky;top:calc(var(--topbar-h) + 12px);left:auto;right:auto;flex:0 0 250px;width:250px;max-height:calc(100vh - var(--topbar-h) - 24px);margin:12px 0 0 6px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;z-index:1}
+  .tocbtn{display:none}
+  main{flex:1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .hero{padding:18px 16px 14px}.hero h1{font-size:1.35rem}
+  section.topic{padding:6px 14px 16px}section.topic>h2{margin:0 -14px 10px;padding:10px 14px;font-size:1.05rem}
+  .cards2,.cards3{grid-template-columns:1fr}
+  .grid22{font-size:13.2px}
+  .tbtn{padding:6px 9px}
+}
+@media print{.topbar,.toc,.pager{display:none}body{background:#fff}}
+
+.toc ol.wk + h2{margin-top:14px}
+.toc ol.wk + ol.wk{margin-top:8px}
+.toc a.home{margin-top:6px;border:1px solid var(--line);text-align:center;color:var(--navy);font-weight:700}
+.tipbox .lbl{font-weight:700}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a68"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a5c44"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a32018"/></marker>
+</defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="brand"><b>생활지도 및 상담 · W4 공부 페이지</b><span>정신분석적 상담이론(2)과 로저스의 인간중심적 상담이론</span></div>
+  <nav class="weeknav" aria-label="페이지 이동"><span class="grp">주차</span><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html" title="학교상담·생활지도의 이해">W2</a><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html" title="교사의 역할 · 정신분석(1)">W3</a><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html" class="cur" aria-current="page" title="정신분석(2) · 인간중심">W4</a><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html" title="인지주의(엘리스·벡)">W5</a><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html" title="행동주의 치료">W6</a><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html" title="생활지도 및 상담기술">W7</a><span class="grp">발표</span><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html" class="pr" title="발표 1조 · 학업 부적응의 심층이해">P1</a><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html" class="pr" title="발표 2조 · 청소년기 진로문제">P2</a><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html" class="pr" title="발표 3조 · 청소년기 정신장애">P3</a><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html" class="pr" title="발표 4조 · 학교폭력">P4</a><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html" class="pr" title="발표 5조 · 청소년기 자살과 자해">P5</a><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html" class="pr" title="발표 6조 · 청소년의 중독">P6</a><a class="qlink" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">문제 풀기</a></nav>
+  <button type="button" class="tbtn" id="citeToggle" aria-pressed="false" title="본문 속 (W5 L128) 같은 스크립트 줄 번호 표시를 켜고 끕니다">출처 숨기기</button>
+  <button type="button" class="tbtn tocbtn" id="tocToggle" aria-expanded="false" aria-controls="toc">목차</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="목차">
+  <h2>이 주차 목차</h2>
+  <ol><li><a href="#overview">한눈에 보기</a></li><li><a href="#s1">1. 성격 발달의 마무리와 정신적 갈등의 출발점</a></li><li><a href="#s2">2. 정신적 갈등: 불안 3종</a></li><li><a href="#s3">3. 자아의 방어과정: 방어기제</a></li><li><a href="#s4">4. 심리적 증상 형성과정</a></li><li><a href="#s5">5. 정신분석적 상담과 방법</a></li><li><a href="#s6">6. 인간중심 이론 도입과 인본주의 심리학</a></li><li><a href="#s7">7. 인간중심 상담이론의 기본견해</a></li><li><a href="#s8">8. 심리적 문제의 발생과정: 가치의 조건</a></li><li><a href="#s9">9. 인간중심적 상담과 방법: 치료자의 태도</a></li><li><a href="#s10">비교 · 정신분석 vs 인간중심</a></li><li><a href="#s11">헷갈리는 점</a></li><li><a href="#s12">한눈에 정리</a></li><li><a href="#s13">교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</a></li></ol>
+  <h2>주차별 정리 (W2~W7)</h2>
+  <ol class="wk"><li><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html"><b>W2</b> 학교상담·생활지도의 이해</a></li><li><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html"><b>W3</b> 교사의 역할 · 정신분석(1)</a></li><li><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html" class="cur"><b>W4</b> 정신분석(2) · 인간중심</a></li><li><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html"><b>W5</b> 인지주의(엘리스·벡)</a></li><li><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html"><b>W6</b> 행동주의 치료</a></li><li><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html"><b>W7</b> 생활지도 및 상담기술</a></li></ol>
+  <h2>조별 발표 정리 (P1~P6)</h2>
+  <ol class="wk"><li><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html"><b>P1</b> 1조 · 학업 부적응의 심층이해</a></li><li><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html"><b>P2</b> 2조 · 청소년기 진로문제</a></li><li><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html"><b>P3</b> 3조 · 청소년기 정신장애</a></li><li><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html"><b>P4</b> 4조 · 학교폭력</a></li><li><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html"><b>P5</b> 5조 · 청소년기 자살과 자해</a></li><li><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html"><b>P6</b> 6조 · 청소년의 중독</a></li></ol>
+  <ol class="wk"><li><a class="qa" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음 (강의 + 발표)</a></li><li><a href="../index.html" class="home">🏠 처음 화면</a></li></ol>
+</nav>
+<main id="content">
+<div class="hero" id="overview">
+  <p class="eyebrow">건국대학교 사범대 · 교직과목 생활지도 및 상담 · 2026-2학기 · 4주차</p>
+  <h1>정신분석적 상담이론(2)과 로저스의 인간중심적 상담이론</h1>
+  <div class="ov"><p>4주차 수업은 두 덩어리입니다. <strong>앞부분(L2~L222)</strong>은 3주차 교안(정신분석) 후반부인 <strong>성격 발달 마무리 → 정신적 갈등(불안 3종) → 방어기제 → 심리적 증상의 형성 → 정신분석적 상담과 방법</strong>을 설명했고, <strong>뒷부분(L230~L342)</strong>은 4주차 교안 「인간중심적 상담이론」(13쪽)을 다뤘습니다. 수업 마지막에 교수님은 "공감적 이해는 좀 중요한데 이 부분은 다음 시간에"라고 했습니다<span class="cite">(W4 L341)</span>. 교안 p.8~12 '공감적 이해능력' 슬라이드를 4주차 수업에서 설명한 흔적은 스크립트에서 확인하지 못했습니다.</p></div>
+  <div class="flow"><span>정신적 갈등 · 불안 3종</span><span class="arr">→</span><span>방어기제</span><span class="arr">→</span><span>증상 형성</span><span class="arr">→</span><span>정신분석 방법</span><span class="arr">→</span><span>인본주의 · 인간중심</span><span class="arr">→</span><span>가치의 조건</span><span class="arr">→</span><span>치료자의 태도</span></div>
+  <div class="legend"><span class="chip star">★ 교수님이 직접 강조</span><span class="chip ci2">◎ 길게 설명·예시 많음</span><span class="chip tip">💡 비유 · 쉬운 설명</span><span class="chip exm">📌 수업 예시</span><span class="chip warn">⚠️ 헷갈리는 포인트</span><span class="chip q">❓ 전사·자료가 불분명한 부분</span></div>
+</div>
+<section class="topic" id="s1"><h2><span class="num">1</span> 성격 발달의 마무리와 정신적 갈등의 출발점</h2><div class="meta"><span class="tag">[W3 교안 p.5~6]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>발달이 마무리되는 과정에서 욕구와 현실이 부딪히면 자아·초자아가 조절하고, 그 갈등이 정신적 갈등의 출발점이 된다. 프로이트는 성격이 18~19세까지 완성된다고 본다.</div><p>3주차에 시작한 발달 단계(구강기~성기기)의 마무리 설명입니다. 교수님은 성격이 적절히 조절되면서 발달해 간다고 하면서, <strong>욕구가 생기고 그 욕구를 충족하기 힘든 상황이 되면 자아나 초자아가 관여해 조절</strong>한다고 했습니다. 평온한 상태에 머무르려는 것이 인간이므로, 평온이 깨질 때 우리는 조절·통제를 하면서 다시 <strong>항상성</strong>을 유지하려 합니다<span class="cite">(W4 L77~L80)</span>. 성격 발달 과정에서 원초아·자아·초자아 사이의 갈등이 일어나며, 그 갈등이 불안을 낳습니다.</p>
+<ul>
+<li>교수님은 사춘기·성기기 청소년의 <strong>외모 관심</strong>을 설명했습니다. 이성관계에서 관계의 질이 좋았던 청소년은 이후 애인·배우자와도 건강한 관계를 이룬다고 프로이트가 봤다는 것입니다. 한편 객관적으로 잘생겼는데 본인은 외모에 열등감이 심해 학교를 못 가는 사례도 있다고 했습니다. 그래서 "적당한 관심"이 중요하다고 했습니다<span class="cite">(W4 L65~L68)</span>.</li>
+<li>프로이트 발달 이론의 특징은 <strong>평생 발달론이 아니라 18~19세(고등학교 시기)까지 성격이 완성된다</strong>는 점입니다<span class="cite">(W4 L71)</span>.</li>
+</ul></section><section class="topic" id="s2"><h2><span class="num">2</span> 정신적 갈등: 불안 3종</h2><div class="meta"><span class="tag">[W3 교안 p.6]</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>불안은 현실적 · 신경증적(자아↔원초아) · 도덕적(원초아↔초자아) 세 가지이고, 해결되지 않으면 퇴행하거나 그 단계에 고착한다.</div><p>교수님은 "자아는 뭐라고요? 에고. 그렇죠?"라며 먼저 <strong>ego(자아)와 self(자기)는 다른 개념</strong>임을 짚었습니다. 예전에는 번역이 혼동되었지만 지금은 ego는 자아, self는 자기로 통일되었다는 설명입니다<span class="cite">(W4 L83)</span>. 그 뒤 프로이트가 말하는 세 가지 불안을 차례로 설명했습니다<span class="cite">(W4 L80~L116)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>불안</th>
+<th>갈등 구도</th>
+<th>교안의 정의</th>
+<th>교수님 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>현실적 불안</strong></td>
+<td>자아가 현실을 두렵게 지각</td>
+<td>자아가 현실을 지각하여 두려움을 느끼는 불안</td>
+<td>천장에 고정된 <strong>스피커</strong>가 떨어질 것 같아 계속 불안한 사람. 자아가 약해서 "저거 떨어질 것 같아" 하고 초조합니다. 발표할 때 누구나 느끼는 불안은 보통의 불안이지만 극심하면 <strong>불안장애</strong>로 진단됩니다<span class="cite">(W4 L89~L95)</span>.</td>
+</tr>
+<tr>
+<td><strong>신경증적 불안</strong></td>
+<td><strong>자아 ↔ 원초아</strong></td>
+<td>원초아의 욕구·충동이 드러나는 것에 대한 불안</td>
+<td>수업 시간에 학생이 <strong>울고 싶은</strong> 마음이 불쑥 들었을 때: 울면 안 된다는 생각은 법이나 규칙이 아니라 "다른 학생들에게 피해를 줄까 봐"라는 <strong>자아</strong>의 판단입니다. 건강한 자아는 조용히 눈물만 흘리는 방식으로 욕구를 충족하지만, 자꾸 엉엉 울려 하고 이를 눌러야 하는 갈등이 계속되면 불안해집니다. 또 지드래곤이 앞에 있을 때 이는 성적 충동을 자아가 누르는 갈등도 같은 예입니다<span class="cite">(W4 L98~L110)</span>.</td>
+</tr>
+<tr>
+<td><strong>도덕적 불안</strong></td>
+<td><strong>원초아 ↔ 초자아</strong></td>
+<td>도덕적 원칙에 위배되는 충동이 동기화될 때</td>
+<td><strong>잔디밭</strong>에 "들어가지 마세요" 줄이 있어도 한편으로는 들어가고 싶은 욕구가 있지만 걸리면 안 된다는 초자아가 막는 갈등<span class="cite">(W4 L113)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>불안이 해결되면 <strong>다음 단계로 발달</strong>하고, 해결되지 않으면 <strong>퇴행</strong>하거나 그 단계에 <strong>고착</strong>됩니다. 해결되지 않은 내용은 무의식으로 가서 비슷한 상황이 되면 올라와 영향을 줍니다<span class="cite">(W4 L116~L122)</span>. 교수님은 이 과정에서 가장 중요한 것이 건강한 <strong>자아</strong>라고 했습니다.</p>
+<p>프로이트는 어린 시절 중에서도 <strong>첫 기억</strong>이 굉장히 중요하다고 보았고, 정통 정신분석 치료에서는 "너의 첫 기억이 뭐니?"를 탐색합니다<span class="cite">(W4 L122~L125)</span>. 3살 때 동생의 죽음 사례는 W3 장을 참고하세요.</p><figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="불안 3종과 갈등 구도 (W4 L80~L116). 해결되면 다음 단계로 발달, 해결되지 않으면 퇴행·고착."><rect x="236" y="12" width="168" height="56" rx="10" class="bg" /><text x="320" y="36" text-anchor="middle" class="tb tg" font-size="16"><tspan x="320" dy="0">자아 (Ego)</tspan></text><text x="320" y="56" text-anchor="middle" class="ts" font-size="12"><tspan x="320" dy="0">현실의 원리</tspan></text><rect x="452" y="12" width="168" height="56" rx="10" class="bw" /><text x="536" y="36" text-anchor="middle" class="tb" font-size="16"><tspan x="536" dy="0">현실</tspan></text><text x="536" y="56" text-anchor="middle" class="ts" font-size="12"><tspan x="536" dy="0">(바깥 세계)</tspan></text><rect x="14" y="252" width="190" height="64" rx="10" class="br" /><text x="109" y="278" text-anchor="middle" class="tb tr" font-size="16"><tspan x="109" dy="0">원초아 (Id)</tspan></text><text x="109" y="298" text-anchor="middle" class="ts" font-size="12"><tspan x="109" dy="0">쾌락의 원리</tspan></text><rect x="436" y="252" width="190" height="64" rx="10" class="bn" /><text x="531" y="278" text-anchor="middle" class="tb tn" font-size="16"><tspan x="531" dy="0">초자아 (Superego)</tspan></text><text x="531" y="298" text-anchor="middle" class="ts" font-size="12"><tspan x="531" dy="0">도덕·양심의 원리</tspan></text><line x1="448" y1="40" x2="408" y2="40" class="lr" marker-end="url(#ahr)"/><text x="536" y="98" text-anchor="middle" class="tb tr" font-size="14"><tspan x="536" dy="0">현실적 불안</tspan></text><text x="536" y="118" text-anchor="middle" class="ts" font-size="12"><tspan x="536" dy="0">자아가 현실을 두렵게 지각</tspan><tspan x="536" dy="15">예: 천장 스피커가 떨어질 것 같다</tspan></text><line x1="270" y1="70" x2="150" y2="250" class="lr" marker-end="url(#ahr)" marker-start="url(#ahr)"/><text x="100" y="150" text-anchor="middle" class="tb tr" font-size="14"><tspan x="100" dy="0">신경증적 불안</tspan></text><text x="100" y="170" text-anchor="middle" class="ts" font-size="12"><tspan x="100" dy="0">자아 ↔ 원초아</tspan><tspan x="100" dy="15">예: 울고 싶은 마음을 누름</tspan></text><line x1="208" y1="284" x2="432" y2="284" class="lr" marker-end="url(#ahr)" marker-start="url(#ahr)"/><text x="320" y="244" text-anchor="middle" class="tb tr" font-size="14"><tspan x="320" dy="0">도덕적 불안</tspan></text><text x="320" y="335" text-anchor="middle" class="ts" font-size="12"><tspan x="320" dy="0">원초아 ↔ 초자아  예: 잔디밭에 들어가고 싶은 욕구 vs “들어가지 마세요”</tspan></text></svg><figcaption>불안 3종과 갈등 구도 (W4 L80~L116). 해결되면 다음 단계로 발달, 해결되지 않으면 퇴행·고착.</figcaption></figure></section><section class="topic" id="s3"><h2><span class="num">3</span> 자아의 방어과정: 방어기제</h2><div class="meta"><span class="tag">[W3 교안 p.7]</span><span class="chip star">★ 수업에서 강조</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>건강한 자아란 방어기제(억압·부인·투사·치환·반동형성·취소)를 적절히 써서 불안을 잘 다스리는 자아다.</div><div class="cards3"><div class="card g"><b class="t">억압</b>알긴 아는데 눌러 넣음<br>“너 나오면 안 돼”</div><div class="card g"><b class="t">부인</b>있는 사실을 없는 것처럼<br>“그럴 리가 없어”</div><div class="card g"><b class="t">투사</b>내 마음을 <b>상대방의 마음</b>이라고<br>“유경이가 너 좋아한대”</div><div class="card y"><b class="t">치환</b>감정을 푸는 <b>대상</b>을 바꿈<br>상사 → 부하</div><div class="card y"><b class="t">반동형성</b>마음과 <b>반대로</b> 행동<br>미운 놈한테 떡 하나 더</div><div class="card y"><b class="t">취소</b>했던 말·행동을 <b>없던 것으로</b><br>“아니야, 내가 할게”</div></div><p class="cap">방어기제 6가지, 한 줄로 구분하기 (W4 L143~L167)</p><p><strong>자아가 건강하다는 것</strong>은 "적절하게 방어기제를 잘 사용해서 불안을 잘 다스리고 해결하는 것"이라고 했습니다<span class="cite">(W4 L119 <span class="st">★</span><span class="ci">◎</span>)</span>. 교수님은 갈등이 일어났을 때 평온을 되찾도록 조절하는 것이 자아의 기능이고, 자아가 하는 그 역할이 곧 방어기제라고 정리했습니다<span class="cite">(W4 L170)</span>. 교안은 6가지 방어기제를 제시합니다: <strong>투사, 취소, 억압, 반동형성, 부인, 치환</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방어기제</th>
+<th>의미</th>
+<th>교수님 설명·예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>억압</strong></td>
+<td>올라오는 욕구·생각을 <strong>눌러 넣음</strong></td>
+<td>"알긴 아는데 너 나오면 안 돼." <strong>없다고 인식하지는 않습니다.</strong> 예: 교수님에게 화가 나지만 화를 낼 수 없어 "참자 참자" 하며 누릅니다<span class="cite">(W4 L143)</span>.</td>
+</tr>
+<tr>
+<td><strong>부인</strong></td>
+<td>있는 사실을 <strong>없는 것처럼</strong> 인정하지 않음 (Denial)</td>
+<td>충격적인 소식(예: "부모님이 돌아가셨어")을 들었을 때 "아니야, 그럴 리가 없어, 아침까지도 밥 먹었는데" 하고 거부합니다. 사실을 받아들이면 자기가 너무 무너져 자아가 기능을 못할까 봐 두려워서입니다<span class="cite">(W4 L146~L149)</span>.</td>
+</tr>
+<tr>
+<td><strong>투사</strong></td>
+<td>내 마음을 <strong>상대방의 마음</strong>이라고 돌림</td>
+<td>예: 커피가 마시고 싶은 사람이 "다연이가 마시고 싶대"라고 하거나, 내가 마음에 드는 사람을 직접 표현하지 못해 "유경이가 너 좋아한대"라고 합니다. 교수님은 "인생의 많은 부분은 투사"라며, 결혼할 때 좋았던 이유가 이혼 사유가 되는 것도 그 사람 자체가 아니라 내 마음이 투사된 것이라고 했습니다<span class="cite">(W4 L149~L158)</span>.</td>
+</tr>
+<tr>
+<td><strong>치환</strong></td>
+<td>한 대상에게 낼 감정을 <strong>다른 대상</strong>에게 풂</td>
+<td>예: 직장에서 상사에게 비인간적으로 혼이 났는데 상사에게는 화를 못 내고 결재받으러 온 <strong>부하에게</strong> 과하게 화를 내거나 지나가는 강아지·인형에게 풀기<span class="cite">(W4 L158~L161)</span>. 교수님은 이 상황을 속담에 빗대었습니다(전사가 불명확하며 '종로에서 뺨 맞고 한강에서 눈 흘긴다'로 보임).</td>
+</tr>
+<tr>
+<td><strong>반동형성</strong></td>
+<td>마음과 <strong>반대로</strong> 행동</td>
+<td>"미운 놈한테 떡 하나 더 준다"는 속담: 미워하는 마음을 들키고 싶지 않아서입니다. 청소하기 싫지만 교수님이 오니 열심히 청소하는 예도 들었습니다<span class="cite">(W4 L164)</span>.</td>
+</tr>
+<tr>
+<td><strong>취소</strong></td>
+<td>했던 말·행동을 <strong>없던 것으로</strong> 되돌림</td>
+<td>"재경아 이거 좀 해줄래? 아니야, 아니야, 내가 할게." 부탁했다가 마음이 꺼림칙해 "없던 걸로 해줘, 안 들은 걸로 해줘" 하는 경우<span class="cite">(W4 L167)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>교안의 방어기제 슬라이드는 이 이름들을 나열한 그림이고, 구체적인 정의와 예시는 수업 설명입니다.</p></section><section class="topic" id="s4"><h2><span class="num">4</span> 심리적 증상 형성과정</h2><div class="meta"><span class="tag">[W3 교안 p.8]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>정신적 갈등 → 방어기제 작동 → ① 정신적 건강 유지 또는 ② 심리적 증상 형성.</div><p>교안 p.8은 흐름만 보여 줍니다: <strong>정신적 갈등 → 방어기제의 작동 → ① 정신적 건강 유지 또는 ② 심리적 증상 형성</strong>. 교수님은 모든 결과에는 원인이 있다는 정신결정론을 상기시키며, 무의식의 영향이 우리에게 일어나는 일을 설명한다고 했습니다<span class="cite">(W4 L173~L179)</span>. 갈등을 방어기제가 잘 조절하면 평온·건강이 유지되고, 그렇지 못하면 증상이 형성됩니다. 갈등과 불안을 완전히 피하고 문제없이 사는 것은 불가능하다고도 했습니다<span class="cite">(W4 L179)</span>.</p><div class="flow"><span>정신적 갈등</span><span class="arr">→</span><span>방어기제의 작동</span><span class="arr">→</span><span><b>① 정신적 건강 유지</b>&nbsp;또는&nbsp;<b>② 심리적 증상 형성</b></span></div></section><section class="topic" id="s5"><h2><span class="num">5</span> 정신분석적 상담과 방법</h2><div class="meta"><span class="tag">[W3 교안 p.9]</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>정신분석 상담은 무의식을 의식화하는 것으로, 자유연상·꿈의 분석·전이·역전이·저항·해석을 써서 통찰을 얻는 것이 목표다.</div><div class="tipbox"><span class="lbl">💡 헷갈리기 쉬운 짝</span><b>전이</b>는 일어나야 하고(내담자→치료자) 해석해 주어야 통찰이 생긴다. <b>역전이</b>(치료자→내담자)는 치료를 방해하므로 일어나면 안 된다 — 프로이트의 입장(W4 L191~L197).</div><p>교수님은 정신분석 상담이 <strong>무의식을 의식화</strong>하는 것, 그래서 무의식의 영향을 차단하고 줄이는 것이라고 정리했습니다<span class="cite">(W4 L185)</span>. 교안이 제시한 방법은 여섯 가지입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>교수님 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>자유연상</strong></td>
+<td>질문하고 답하는 것이 아니라 "자유롭게 떠오르는 것"을 말하게 합니다. 어떤 이야기도 포용하는 분위기를 만드는 것이 중요하고, 교수님은 학생 상담에서도 "와서 자유롭게 터놓고 얘기할 수 있도록 하는 게 중요하다"고 했습니다<span class="cite">(W4 L185~L188)</span>. 치료자–환자 관계는 <strong>"일반 관계의 축소판"</strong>이라고 했습니다<span class="cite">(W4 L188)</span>.</td>
+</tr>
+<tr>
+<td><strong>전이</strong></td>
+<td>환자가 치료자를 <strong>어린 시절의 중요한 타자(부모 등)</strong>로 인식·착각하며 그 관계를 재현하는 현상입니다. 프로이트는 전이가 <strong>일어나야 하고</strong>, 이를 해석해 주어야 환자가 자기 문제에 대한 <strong>통찰</strong>을 얻는다고 했습니다<span class="cite">(W4 L191~L197)</span>.</td>
+</tr>
+<tr>
+<td><strong>역전이</strong></td>
+<td>반대로 <strong>치료자가</strong> 환자를 자신에게 중요했던 타자로 느끼는 현상입니다. 프로이트는 전이는 치료에 도움이 되지만 역전이는 치료를 <strong>방해</strong>하므로 일어나면 안 된다고 했습니다. 치료받는 대상은 환자인데 치료자의 문제가 구현되면 환자에게 "제2의 피해"가 갈 수 있기 때문입니다<span class="cite">(W4 L194~L197)</span>.</td>
+</tr>
+<tr>
+<td><strong>저항</strong></td>
+<td>변하고 싶은 마음과 함께 <strong>변화를 막는 힘</strong>이 나도 모르게 나옵니다. 자기를 이해하는 과정이 아프고 슬픈 모습을 보아야 하는 일이기 때문입니다. 교수님은 "나를 이해한다는 게 굉장히 중요하고 <strong>여러분들 꼭 하셔야 합니다</strong>"라고 말했습니다<span class="cite">(W4 L200 <span class="st">★</span>)</span>. 저항도 의도한 것이 아니라 무의식에서 오며, 해석하면 치료에 쓸 수 있습니다<span class="cite">(W4 L203)</span>.</td>
+</tr>
+<tr>
+<td><strong>꿈의 분석</strong></td>
+<td>잠잘 때는 저항이 약하고 <strong>무의식의 지배</strong>를 많이 받으므로 무의식을 발견·의식화하는 자료로 씁니다. 꿈은 일어나서 세수하면 다 까먹으므로 머리맡에 연습장을 두고 기록하기도 합니다<span class="cite">(W4 L203~L209)</span>.</td>
+</tr>
+<tr>
+<td><strong>해석</strong></td>
+<td>위의 자료들을 모아 내담자의 문제에 대한 <strong>통합적 가설</strong>을 제공합니다. 앞의 사례에서는 "현재의 회피적 반응이 과거 어린 시절의 초기 경험(공포스러운 상황에서 부모에게 짐이 되기 싫어 억압을 사용한 것)의 영향인 것 같다"는 식입니다. 해석을 통해 <strong>'아하' 하는 통찰</strong>을 얻는 것이 목표입니다<span class="cite">(W4 L212~L215)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>통찰을 얻은 뒤에도 끊임없이 노력해야 해서 평생의 과정이며, 프로이트 시절에는 일주일에 서너 번 거의 매일 치료받았다고 소개했습니다<span class="cite">(W4 L215~L218)</span>. 교수님은 이 과정이 자기를 알아야 하는 인지적 작업이어서 "머리가 좋아야 한다"는 특징도 말했습니다<span class="cite">(W4 L218)</span>.</p></section><section class="topic" id="s6"><h2><span class="num">6</span> 인간중심 이론 도입과 인본주의 심리학</h2><div class="meta"><span class="tag">[W4 교안 p.1~3]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>인본주의 심리학은 건강한 인간, 선택과 책임, 성장과 잠재력 실현, 주관적 지각, 의식, 전체주의를 강조한다.</div><p>교수님은 프로이트 이론이 모든 것을 설명할 수는 없기 때문에 이론마다 특징과 강조점이 다르다고 했습니다. 로저스는 "치료자 중심이 아니라 인간 중심, 내담자 중심"이며, 프로이트도 환자에게 포커스를 둔 치료이지만 이 이론은 인간을 중심에 놓는 점이 다르다는 설명입니다<span class="cite">(W4 L242)</span>. 교수님이 석사 때는 로저스 이론을 좋아하는 사람이 많았다고 합니다<span class="cite">(W4 L233)</span>. 프로이트 이론에 대한 비판은 <strong>인간을 병리적인 존재로 본다</strong>는 것입니다. 교수님은 "프로이트가 정말 병리적 인간관을 가졌을까?"라고 되물으며, 프로이트가 공격성과 죽음 본능을 이야기했기 때문에 건강하고 따뜻한 측면보다 병리적 측면에 초점을 둔다고 말할 수는 있다고 했습니다. 이에 반해 인본주의(인간중심)는 <strong>건강한 인간에 초점</strong>을 둡니다<span class="cite">(W4 L251~L257)</span>. 로저스의 기본 철학은 "모든 인간은 무한한 잠재력을 가지고 태어나고 그것을 실현하려는 경향성을 가진다"는 것이며, 교수님은 이를 "굉장히 긍정적인 시각"이라고 했습니다<span class="cite">(W4 L269~L275)</span>.</p>
+<p>교안 p.3의 <strong>인본주의 심리학의 기본견해 6가지</strong>는 다음과 같습니다.</p>
+<ol>
+<li><strong>건강한 인간</strong>에 주안점을 둔다.</li>
+<li><strong>개인의 선택과 책임</strong>을 강조한다.</li>
+<li><strong>성장과 잠재력 실현</strong>을 강조한다.</li>
+<li><strong>주관적 지각과 해석</strong>을 중시한다<span class="cite">(W4 L260)</span>.</li>
+<li><strong>의식</strong>을 강조한다.</li>
+<li><strong>전체주의 관점</strong>에서 인간을 통합된 전체로 탐구한다.</li>
+</ol>
+<p>교수님은 프로이트도 무의식을 의식화하는 것이 치료이므로 "의식 강조"와 크게 다르지 않다고 보충했습니다. 차이는 프로이트가 인간을 <strong>3분 구조</strong>로 나눈 반면 인본주의는 <strong>하나의 전체</strong>로 본다는 점입니다<span class="cite">(W4 L260~L266)</span>.</p></section><section class="topic" id="s7"><h2><span class="num">7</span> 인간중심 상담이론의 기본견해</h2><div class="meta"><span class="tag">[W4 교안 p.4]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>인간은 실현경향성을 가지고 있고, 생각·느낌·행동을 결정하는 것은 과거가 아니라 지금-여기다.</div><ul>
+<li><strong>실현경향성</strong>: 모든 인간은 자신의 잠재력을 실현하려는 경향성을 가집니다.</li>
+<li><strong>지금-여기(here and now)</strong>: 인간의 생각·느낌·행동을 결정하는 것은 <strong>지금-여기</strong>입니다. 프로이트는 <strong>과거</strong>가 결정한다고 본 것과 대비됩니다<span class="cite">(W4 L281)</span>. 다만 교수님은 "저는 정신분석이 과거만 한다고 생각하지는 않아요"라고 하며, 프로이트도 과거의 경험이 지금-여기에서 재현되게 하고 그때의 무의식을 지금-여기로 끌어와야 한다고 봤으므로 프로이트 이론을 과거 중시라고 비판하는 것을 좋아하지는 않는 편이라고 덧붙였습니다<span class="cite">(W4 L281~L284)</span>.</li>
+</ul></section><section class="topic" id="s8"><h2><span class="num">8</span> 심리적 문제의 발생과정: 가치의 조건</h2><div class="meta"><span class="tag">[W4 교안 p.5~6]</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>부모의 가치의 조건이 실현경향성과 어긋나면 자기와 경험의 불일치가 생겨 증상이 된다.</div><p>교수님의 설명을 순서대로 정리하면 다음과 같습니다<span class="cite">(W4 L290~L322)</span>.</p>
+<ol>
+<li><strong>긍정적 존중의 욕구</strong>: 사람은 태어나면서부터 관계 속에서 <strong>좋은 존재로 존중받고 싶은 욕구</strong>를 가집니다. 존중받고 인정받으면 긍정적인 <strong>자기개념(self)</strong>이 형성되고, 그렇지 않으면 부정적으로 형성됩니다.</li>
+<li>이상적으로는 <strong>무조건적인</strong> 긍정적 존중을 받아야 하지만 현실에서는 "가능하기가 쉽지 않습니다." 아이가 자라며 부모의 요구가 늘어나고, 초자아 같은 것이 들어오며 "해야 하고 아니어야 한다"는 기준이 생깁니다.</li>
+<li><strong>가치의 조건</strong>: 부모의 가치 조건이 내면화됩니다. 즉 <strong>부모의 가치에 맞는 행동을 했을 때만 존중받는 경험</strong>을 합니다. 부모가 어떤 사람인가가 영향을 미치는데, 교수님은 항문기 때도 부모에 따라 엄격한 배변 훈련이 되기도, 체계 없이 되기도 한다고 예를 들었습니다.</li>
+<li>부모의 가치 조건이 <strong>실현경향성과 일치</strong>하면 존중의 욕구가 충족되고 자기개념이 잘 형성되어 잠재력을 발견·실현하는 데 도움이 됩니다.</li>
+<li>가치 조건이 실현경향성과 <strong>어긋나면</strong>, <strong>자기와 경험의 불일치</strong>가 생기고 자기개념이 잘 형성되지 못해 정신적 장애·증상이 형성됩니다.</li>
+</ol>
+<p>교수님은 이것이 프로이트의 "주요 양육자와의 관계 경험" 설명과 유사하지만 <strong>설명 방식이 다르다</strong>고 했습니다<span class="cite">(W4 L308)</span>. 또 로저스 이론은 프로이트와 달리 약간 <strong>철학적</strong>이고 "뜬구름 잡는 이런 느낌이 들지 않냐"며, 상담하는 사람들이 많이 좋아한다고 말했습니다<span class="cite">(W4 L320~L323)</span>.</p><div class="flow cards"><span><b>긍정적 존중의 욕구</b><br>관계 속에서 존중받고 싶음</span><span class="arr">→</span><span><b>가치의 조건</b><br>부모의 가치에 맞을 때만 존중받음</span><span class="arr">→</span><span><b>실현경향성과 비교</b></span></div><div class="cards2"><div class="card g"><b class="t">일치하면</b>존중의 욕구가 충족 → 자기개념이 잘 형성 → 잠재력 발견·실현</div><div class="card r"><b class="t">어긋나면</b>자기와 경험의 불일치 → 자기개념 형성이 어려움 → 정신적 장애·증상</div></div></section><section class="topic" id="s9"><h2><span class="num">9</span> 인간중심적 상담과 방법: 치료자의 태도</h2><div class="meta"><span class="tag">[W4 교안 p.7~13]</span><span class="chip star">★ 수업에서 강조</span></div><div class="summary"><span class="lbl">한 줄 요약</span>★ 치료는 진실성·공감적 이해·무조건적 긍정적 존중이라는 치료자의 태도로 이루어지는 ‘지금 여기의 관계 경험’이다.</div><div class="cards3"><div class="card g"><b class="t">진실성</b>잘 보이려고 꾸미지 않고 <b>있는 그대로</b> 보여줌</div><div class="card g"><b class="t">공감적 이해</b>상대의 <b>내면 세계</b>를 이해함 (교안 p.12의 5가지는 아래)</div><div class="card g"><b class="t">무조건적 긍정적 존중</b><b>조건을 달지 않고</b> 존중함</div></div><p class="cap">★ 치료자의 태도 3가지 — “치료자의 태도가 굉장히 중요하다”(W4 L329~L341)</p><p>교수님은 정신분석이 <strong>전이를 자료로 쓰고, 저항을 해석하고, 자유연상과 꿈을 사용하는 것</strong>과 달리, 인간중심에서는 "<strong>치료자의 태도가 굉장히 중요하다</strong>고 강조를 한다"고 했습니다<span class="cite">(W4 L329 <span class="st">★</span>)</span>.</p>
+<p>치료는 과거의 무의식을 탐색하는 것이 아니라 <strong>지금 여기에서 치료자와 존중받는 관계 경험을 다시 하는 것</strong>입니다. "그런 <strong>관계 경험이 굉장히 중요</strong>합니다. 때문에 … 치료자의 태도를 강조하고 있어요. 그 치료자의 태도라고 한다면 <strong>진실성과 공감적 이해와 무조건적 긍정적 존중</strong>"<span class="cite">(W4 L335 <span class="st">★</span>)</span>. 이 관계 경험을 하면 긍정적 자기개념으로 변화합니다<span class="cite">(W4 L326)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>치료자의 태도</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>진실성</strong></td>
+<td>잘 보이려고 꾸미지 않고 <strong>있는 그대로</strong> 보여주는 것<span class="cite">(W4 L341)</span>.</td>
+</tr>
+<tr>
+<td><strong>공감적 이해</strong></td>
+<td>상대의 내면 세계를 이해하는 것. 교수님이 "중요한데 이 부분은 다음 시간에" 한다고 했습니다<span class="cite">(W4 L341)</span>. 교안 p.12에는 아래 5가지가 있습니다.</td>
+</tr>
+<tr>
+<td><strong>무조건적 긍정적 존중</strong></td>
+<td>조건을 달지 않고 존중하는 것(W4 교안 p.7).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>교사와 상담자 역할의 차이(수업).</strong> 교수님은 교사가 모든 이야기를 자유롭게 허용하는 역할은 아니므로 "상담자로서 역할을 할 때는 다른 태도와 자질을 쓸 수 있어야 한다", 교정만 하면 아이가 상담에 오지 않는다고 했습니다<span class="cite">(W4 L338)</span>.</p>
+<p><strong>교안 p.12 공감적 이해능력(5가지).</strong></p>
+<ol>
+<li>상대방이 말하는 바를 <strong>정확히 파악</strong>한다(상대가 사용한 어휘의 참 의미를 밝힌다).</li>
+<li>나의 주관·판단이 아니라 <strong>상대방의 준거 틀, 주관 세계</strong>에서 듣는다.</li>
+<li>모호한 것은 <strong>물어보거나 확인</strong>한다(예: "달은 어떻게 생겼나요?").</li>
+<li>의미가 드러나지 않아도 <strong>재촉하거나 서두르지 않는다.</strong> 상대방도 스스로 잘 모를 수 있다.</li>
+<li>상대방의 내면 세계를 열심히 따라가 줄 때 자신의 독특한 방식으로 문제를 해결할 수 있다.</li>
+</ol>
+<p><strong>교안 p.13 상담원리(순환 구조).</strong> <strong>자기자각 증가 → 자기수용 증가 → 자기표현 증가 → 방어성 감소 → 개방성 증가 → (다시) 자기자각 증가</strong>.</p>
+<div class="unclear"><span class="lbl">❓ 참고</span>
+<p>교수님의 개인적 의견(수업 필수 내용이라고 말한 것은 아님): 태도는 인간중심, 문제 이해는 정신분석, 치료는 행동·인지 기법을 통합해서 쓴다고 했습니다<span class="cite">(W4 L332)</span>.</p>
+</div><div class="flow"><span>자기자각 ↑</span><span class="arr">→</span><span>자기수용 ↑</span><span class="arr">→</span><span>자기표현 ↑</span><span class="arr">→</span><span>방어성 ↓</span><span class="arr">→</span><span>개방성 ↑</span><span class="arr">→</span><span>↻ 다시 자기자각 ↑</span></div></section><section class="topic cmp" id="s10"><h2><span class="num">≠</span> 비교 · 정신분석 vs 인간중심</h2><div class="summary"><span class="lbl">한 줄 요약</span>정신분석은 과거·무의식·3분 구조, 인간중심은 지금-여기·의식·하나의 전체라는 점이 대비된다.</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>정신분석(프로이트)</th>
+<th>인간중심(로저스)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인간관</td>
+<td>무의식적 존재, 병리적 시각이라는 비판</td>
+<td>건강한 인간, <strong>실현경향성</strong>, 성장과 잠재력</td>
+</tr>
+<tr>
+<td>시간 관점</td>
+<td><strong>과거</strong>(주 양육자와의 어린 시절 경험)가 현재를 결정</td>
+<td><strong>지금-여기</strong></td>
+</tr>
+<tr>
+<td>구조</td>
+<td>원초아·자아·초자아 3분 구조</td>
+<td>하나의 전체</td>
+</tr>
+<tr>
+<td>문제의 원인</td>
+<td>정신적 갈등 → 불안 → 방어기제 실패 → 증상</td>
+<td><strong>가치의 조건</strong> 내면화 → <strong>자기와 경험의 불일치</strong></td>
+</tr>
+<tr>
+<td>방법</td>
+<td>자유연상, 꿈, 전이, 역전이, 저항, 해석</td>
+<td>치료자의 <strong>태도</strong>(진실성, 공감적 이해, 무조건적 긍정적 존중) · 관계 경험</td>
+</tr>
+<tr>
+<td>목표</td>
+<td>무의식의 의식화, 통찰</td>
+<td>긍정적 자기개념, 잠재력 실현</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic warn" id="s11"><h2><span class="num">!</span> 헷갈리는 점</h2><div class="summary"><span class="lbl">한 줄 요약</span>비슷해서 헷갈리는 개념을 짝지어 한 번 더 구분해 두는 곳이야.</div><div class="warnlist"><ul>
+<li><strong>현실적 / 신경증적 / 도덕적 불안</strong>: 현실적=자아가 현실을 두렵게 지각, 신경증적=<strong>자아 ↔ 원초아</strong>, 도덕적=<strong>원초아 ↔ 초자아</strong>(교안과 교수님 설명이 일치).</li>
+<li><strong>전이 / 역전이</strong>: 전이=내담자→치료자(치료에 도움, 일어나야 함, 해석), 역전이=치료자→내담자(프로이트는 치료를 방해, 일어나면 안 됨).</li>
+<li><strong>억압 / 부인</strong>: 억압은 알긴 아는데 눌러 넣음("너 나오면 안 돼"). 부인은 아예 없는 것처럼 인정하지 않음("그럴 리가 없어").</li>
+<li><strong>투사 / 치환</strong>: 투사는 <strong>내 마음을 상대방의 마음</strong>이라고 돌림, 치환은 <strong>감정의 대상을 바꿈</strong>(상사 → 부하).</li>
+<li><strong>반동형성 / 취소</strong>: 반동형성은 마음과 반대로 행동, 취소는 한 말·행동을 없던 것으로.</li>
+<li><strong>의식(정신분석) / 의식 강조(인본주의)</strong>: 교수님은 프로이트도 무의식을 의식화하는 것이 치료이므로 크게 다르지 않고, 3분 구조 vs 하나의 전체가 차이라고 했습니다.</li>
+<li><strong>지금-여기 / 과거</strong>: 로저스=지금-여기, 프로이트=과거.</li>
+</ul></div></section><section class="topic recap" id="s12"><h2><span class="num">✓</span> 한눈에 정리</h2><div class="summary"><span class="lbl">한 줄 요약</span>이번 주 내용을 시험 전에 훑어볼 수 있게 줄여 둔 목록이야.</div><div class="recap"><ul>
+<li>불안 3종: 현실적(자아가 현실을 지각), 신경증적(자아↔원초아), 도덕적(원초아↔초자아). 불안이 해결되지 않으면 <strong>퇴행·고착</strong>.</li>
+<li>건강한 자아 = 방어기제를 적절히 써서 불안을 다스림. 방어기제 6가지: 투사·취소·억압·반동형성·부인·치환.</li>
+<li>증상 형성: 정신적 갈등 → 방어기제 작동 → 건강 유지 또는 증상 형성.</li>
+<li>정신분석 방법 6가지: 자유연상, 꿈의 분석, 전이, 역전이, 저항, 해석. 목표는 <strong>통찰</strong>.</li>
+<li>인본주의 기본견해 6가지, 실현경향성, 지금-여기.</li>
+<li>문제 발생: 긍정적 존중 욕구 → 가치의 조건(부모 가치 내면화) → 자기와 경험의 불일치 → 증상.</li>
+<li><span class="st">★</span> 치료자의 태도 3가지: <strong>진실성, 공감적 이해, 무조건적 긍정적 존중</strong>. 관계 경험이 중요.</li>
+<li>상담원리 순환: 자기자각↑ → 자기수용↑ → 자기표현↑ → 방어성↓ → 개방성↑.</li>
+</ul></div></section><section class="topic memo" id="s13"><details class="more"><summary>교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</summary><div class="inner"><p>불안·방어(p.6~7), 증상 형성(p.8), 상담 방법(p.9)은 책 2장 ‘정신적 갈등과 방어’, ‘심리적 증상의 의미’, ‘상담의 과정과 방법 – 주요 방법’과 대응합니다. 인간중심은 책 3장과 <strong>항목 순서·명칭까지 거의 일치</strong>합니다(실현 경향성·여기와 지금(책 표기)·긍정적 존중에의 욕구와 자기·가치의 조건·자기와 경험의 불일치). 인본주의 기본견해 6개(p.3)는 책 목차에 별도 절이 없고, 공감적 이해능력(p.8~12)은 책 5장 ‘경청, 반영’과 관련될 수 있으나 확인하지 못했습니다.</p></div></details></section>
+<nav class="pager" aria-label="이전·다음"><a class="pn" href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html">← W3 교사의 역할 · 정신분석(1)</a><a class="pn mid" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음</a><a class="pn r" href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html">W5 인지주의(엘리스·벡) →</a></nav>
+<p class="foot">근거: 교안(PDF)과 수업 녹음 스크립트. 교수님 용어·워딩을 살렸고, 새로 덧붙인 비유는 <b>‘이해를 돕는 비유(보충)’</b>로 따로 표시했습니다. 교재(이장호·정남운·조성호, 2011)는 목차 수준으로만 대조했습니다.</p>
+</main>
+</div>
+<script>(function(){
+ var toc=document.getElementById('toc'), tb=document.getElementById('tocToggle');
+ if(tb){tb.addEventListener('click',function(){var o=toc.classList.toggle('open');tb.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1100){toc.classList.remove('open');tb.setAttribute('aria-expanded','false');}});}
+ var cb=document.getElementById('citeToggle');
+ try{if(localStorage.getItem('gjsd-nocite')==='1'){document.body.classList.add('nocite');}}catch(e){}
+ function syncCite(){var n=document.body.classList.contains('nocite');cb.textContent=n?'출처 보이기':'출처 숨기기';cb.setAttribute('aria-pressed',n?'true':'false');}
+ if(cb){syncCite();cb.addEventListener('click',function(){document.body.classList.toggle('nocite');try{localStorage.setItem('gjsd-nocite',document.body.classList.contains('nocite')?'1':'0');}catch(e){}syncCite();});}
+ var links=[].slice.call(document.querySelectorAll('.toc ol:not(.wk) a'));
+ var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+ var ids=Object.keys(map).map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function onScroll(){var cur=null,y=window.scrollY+90;ids.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)cur=el.id;});
+  links.forEach(function(a){a.classList.remove('active');});if(cur&&map[cur])map[cur].classList.add('active');}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>
