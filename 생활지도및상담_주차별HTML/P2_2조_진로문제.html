@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>생활지도 및 상담 · P2 발표 2조 청소년기 진로문제: 원인과 개입방법</title>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#1c2330; --muted:#5a6270; --line:#e2dacd;
+  --green:#1a5c44; --green2:#247556; --green-soft:#e8f4ee;
+  --navy:#1f3a68; --navy-soft:#eef3fa;
+  --gold:#8a6a12; --gold-bg:#fff6d4; --coral:#a32018; --coral-bg:#fff1ee;
+  --good:#1d7a43; --bad:#c0392b;
+  --shadow:0 1px 2px rgba(28,35,48,.06),0 8px 24px rgba(28,35,48,.06);
+  --radius:14px; --topbar-h:56px;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.72;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(ellipse at top,rgba(36,117,86,.06),transparent 50%),linear-gradient(180deg,#f7f3eb 0%,var(--bg) 200px);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green)}
+button{font-family:inherit}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:100}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:14.5px;color:var(--green);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeknav{display:none;gap:3px;align-items:center;flex-wrap:nowrap;flex:none}
+.weeknav a{text-decoration:none;font-weight:700;font-size:12.5px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.weeknav .grp{font-size:11px;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
+.weeknav a.pr{background:var(--navy-soft);border-color:#cfd8ea}
+.weeknav a:hover{background:var(--green-soft)}
+.weeknav a.cur{background:var(--green);color:#fff;border-color:var(--green)}
+.weeknav a.qlink{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:4px}
+.tbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.tbtn[aria-expanded="true"]{background:var(--green-soft);border-color:#b7d8c8}
+.layout{display:block;max-width:1160px;margin:0 auto}
+.toc{display:none;position:fixed;top:var(--topbar-h);left:0;right:0;z-index:35;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--topbar-h));overflow:auto;padding:10px 14px 16px;box-shadow:var(--shadow)}
+.toc.open{display:block}
+.toc h2{margin:10px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--green-soft)}
+.toc a.active{background:var(--green);color:#fff;font-weight:700}
+.toc ol.wk a.cur{background:var(--navy-soft);font-weight:700;color:var(--navy)}
+.toc ol.wk b{color:var(--green)}
+.toc a.qa{margin-top:6px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
+main{min-width:0;padding:18px 14px 80px;max-width:860px;margin:0 auto}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .eyebrow{color:var(--green);font-weight:700;font-size:13px;margin:0 0 4px}
+.hero h1{margin:0 0 12px;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.ov p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;word-break:keep-all}
+.chip.star{border-color:#f0c0ba;background:var(--coral-bg);color:var(--coral);font-weight:700}
+.chip.ci2{border-color:#cfd8ea;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.chip.tip{border-color:#e4d08a;background:var(--gold-bg);color:var(--gold);font-weight:700}
+.chip.exm{border-color:#b7d8c8;background:var(--green-soft);color:var(--green);font-weight:700}
+.chip.warn{border-color:#f0c0ba;background:#fff;color:var(--bad)}
+.chip.q{border-color:#c5c9d1;background:#f3f4f6;color:#444}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 4px}
+.flow span{background:var(--navy-soft);border:1px solid #c9d6ea;padding:5px 11px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);text-align:center}
+.flow .arr{background:none;border:0;color:var(--green);padding:0 1px}
+.flow.cards span{border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.6px;line-height:1.45;flex:1 1 92px}
+.flow.cards span b+br{display:none}
+.flow.cards span b{display:block;color:var(--green);font-size:14.5px}
+.flow.cards .arr{flex:0 0 auto}
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+section.topic>h2{margin:0 -20px 12px;padding:12px 20px;background:var(--green);color:#fff;font-size:1.13rem;line-height:1.4;letter-spacing:-.02em;border-radius:13px 13px 0 0}
+section.topic>h2 .num{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:0 9px;margin-right:6px;font-size:.9em}
+section.cmp>h2{background:var(--navy)}
+section.warn>h2{background:#a8541a}
+section.recap>h2{background:var(--gold);}
+section.memo{padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);background:#f3efe5;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.summary{background:var(--gold-bg);border-left:5px solid #d4a017;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+.summary .lbl{font-weight:800;color:var(--gold);margin-right:8px}
+.summary.mini{padding:7px 12px;margin:0 0 10px;font-size:15px}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px;line-height:1.45}
+h3 .chip{margin-left:6px;vertical-align:2px}
+h4{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+strong{color:#14304f}
+.st{color:var(--coral);font-weight:800}.ci{color:var(--navy);font-weight:800}
+.cite{font-size:12.5px;color:#8b93a1;white-space:nowrap}
+.cite.long{white-space:normal}
+body.nocite .cite{display:none}
+.ex,.tipbox,.analogy,.unclear,.warnbox{border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--green-soft);border-left:5px solid var(--green2)}
+.ex .lbl,.tipbox .lbl,.analogy .lbl,.warnbox .lbl{font-weight:800;margin-right:6px;display:inline-block}
+.ex .lbl{color:var(--green)}
+.tipbox{background:var(--navy-soft);border-left:5px solid var(--navy)}
+.tipbox .lbl{color:var(--navy)}
+.analogy{background:var(--gold-bg);border:1.5px dashed #d4a017}
+.analogy .lbl{color:var(--gold)}
+.analogy.sup{background:#fdf6ff;border-color:#b58ad0}
+.analogy.sup .lbl{color:#6b3a8a}
+.warnbox{background:#fff6f0;border-left:5px solid #d97706}
+.unclear{background:#f4f4f5;border:1.5px dashed #9aa0a8;font-size:14.8px}
+.unclear .lbl{font-weight:800;margin-right:6px;color:#555}
+.table-wrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.8px;min-width:300px}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:center;font-weight:700}
+td{border:1px solid #d5dbe6;padding:7px 9px;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#f6f8fb}
+td:first-child{min-width:5.5em}
+section.cmp td:first-child,td:first-child strong{color:var(--navy)}
+.warnlist ul{list-style:none;padding:0;margin:0}
+.warnlist li{background:#fff6f0;border-left:5px solid #d97706;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0}
+.recap ul{padding-left:1.1em}
+.recap li::marker{color:var(--gold)}
+details.more{margin:0;border-radius:var(--radius);background:#fbfaf6;border:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 18px;color:var(--navy);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--green)}
+details.more[open]>summary::before{content:"▾ "}
+details.more .inner{padding:0 18px 12px;font-size:15px;color:#3a4352}
+.fig{margin:12px 0 6px;padding:10px 6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig figcaption,.cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 8px 8px}
+svg text{font-family:var(--font);fill:#1c2330}
+svg .tw{fill:#fff}.tb{font-weight:700}.ts{font-size:12px;fill:#5a6270}.tn{fill:#1f3a68}.tg{fill:#1a5c44}.tr{fill:#a32018}
+svg .bn{fill:#eef3fa;stroke:#9db4d8;stroke-width:1.5}
+svg .bg{fill:#e8f4ee;stroke:#7fb89c;stroke-width:1.5}
+svg .by{fill:#fff6d4;stroke:#d4a017;stroke-width:1.5}
+svg .br{fill:#fff1ee;stroke:#e29b93;stroke-width:1.5}
+svg .bw{fill:#fff;stroke:#c3cfe0;stroke-width:1.5}
+svg .bdn{fill:#1f3a68;stroke:none}svg .bdg{fill:#1a5c44;stroke:none}svg .bdr{fill:#a32018;stroke:none}svg .bdy{fill:#8a6a12;stroke:none}
+svg .ln{stroke:#1f3a68;stroke-width:2;fill:none}svg .lg{stroke:#1a5c44;stroke-width:2;fill:none}svg .lr{stroke:#a32018;stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:6 5}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:var(--navy-soft);border:1px solid #d4deee;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.card b.t{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;margin:-2px -2px 8px;font-size:14.5px}
+.card.g{background:var(--green-soft);border-color:#b7d8c8}.card.g b.t{background:var(--green)}
+.card.y{background:var(--gold-bg);border-color:#e4d08a}.card.y b.t{background:var(--gold)}
+.card.r{background:var(--coral-bg);border-color:#f0c0ba}.card.r b.t{background:var(--coral)}
+.grid22{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font-size:14.3px}
+.grid22 .hd{background:var(--navy);color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.grid22 .lab{background:#e9eef6;padding:8px;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid22 .cell{padding:10px;border-radius:8px;border:1px solid var(--line)}
+.grid22 .cell b{display:block;margin-bottom:2px}
+.grid22 .c1{background:#eaf7ef;border-color:#b7e0c4}.grid22 .c2{background:#fdeeee;border-color:#f0c0ba}
+.grid22 .c3{background:#eef3fa;border-color:#c9d6ea}.grid22 .c4{background:#fff6d4;border-color:#e4d08a}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.eg div{border:1px solid #d4deee;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:13.8px;line-height:1.5}
+.eg div b.l{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;background:var(--green);color:#fff;border-radius:50%;margin-right:5px;font-size:.95em}
+.eg div b.n{display:block;margin:2px 0 2px;color:var(--navy)}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:26px 0 12px;flex-wrap:wrap}
+.pn{flex:1 1 180px;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;color:var(--navy);box-shadow:var(--shadow)}
+.pn.r{text-align:right}.pn.mid{text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn:hover{filter:brightness(.97)}
+.foot{font-size:12.8px;color:var(--muted);text-align:center;margin:10px 6px}
+@media (min-width:1100px){.weeknav{display:flex}}
+@media (min-width:1100px){
+  .layout{display:flex;align-items:flex-start;gap:8px}
+  .toc{display:block;position:sticky;top:calc(var(--topbar-h) + 12px);left:auto;right:auto;flex:0 0 250px;width:250px;max-height:calc(100vh - var(--topbar-h) - 24px);margin:12px 0 0 6px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;z-index:1}
+  .tocbtn{display:none}
+  main{flex:1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .hero{padding:18px 16px 14px}.hero h1{font-size:1.35rem}
+  section.topic{padding:6px 14px 16px}section.topic>h2{margin:0 -14px 10px;padding:10px 14px;font-size:1.05rem}
+  .cards2,.cards3{grid-template-columns:1fr}
+  .grid22{font-size:13.2px}
+  .tbtn{padding:6px 9px}
+}
+@media print{.topbar,.toc,.pager{display:none}body{background:#fff}}
+
+.toc ol.wk + h2{margin-top:14px}
+.toc ol.wk + ol.wk{margin-top:8px}
+.toc a.home{margin-top:6px;border:1px solid var(--line);text-align:center;color:var(--navy);font-weight:700}
+.tipbox .lbl{font-weight:700}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a68"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a5c44"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a32018"/></marker>
+</defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="brand"><b>생활지도 및 상담 · P2 발표 정리 (2조)</b><span>청소년기 진로문제: 원인과 개입방법</span></div>
+  <nav class="weeknav" aria-label="페이지 이동"><span class="grp">주차</span><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html" title="학교상담·생활지도의 이해">W2</a><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html" title="교사의 역할 · 정신분석(1)">W3</a><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html" title="정신분석(2) · 인간중심">W4</a><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html" title="인지주의(엘리스·벡)">W5</a><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html" title="행동주의 치료">W6</a><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html" title="생활지도 및 상담기술">W7</a><span class="grp">발표</span><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html" class="pr" title="발표 1조 · 학업 부적응의 심층이해">P1</a><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html" class="cur" aria-current="page" title="발표 2조 · 청소년기 진로문제">P2</a><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html" class="pr" title="발표 3조 · 청소년기 정신장애">P3</a><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html" class="pr" title="발표 4조 · 학교폭력">P4</a><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html" class="pr" title="발표 5조 · 청소년기 자살과 자해">P5</a><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html" class="pr" title="발표 6조 · 청소년의 중독">P6</a><a class="qlink" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">문제 풀기</a></nav>
+  <button type="button" class="tbtn" id="citeToggle" aria-pressed="false" title="본문 속 (발표 p.12) 같은 슬라이드 쪽수 표시를 켜고 끕니다">출처 숨기기</button>
+  <button type="button" class="tbtn tocbtn" id="tocToggle" aria-expanded="false" aria-controls="toc">목차</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="목차">
+  <h2>이 발표 목차</h2>
+  <ol><li><a href="#overview">한눈에 보기</a></li><li><a href="#s1">1. 문제 영역에 관한 이해: 진로</a></li><li><a href="#s7">2. 진로 문제의 원인에 따른 심리이론과 상담기법</a></li><li><a href="#s16">3. 학교 현장에서의 진로상담 개입 과정</a></li><li><a href="#s21">4. 제도적·교육적·대상별 지원</a></li><li><a href="#s25">5. 현행 지원 체계의 한계와 개선 방향</a></li><li><a href="#s26">6. 사례 분석 ① 〈죽은 시인의 사회〉와 〈빌리 엘리어트〉</a></li><li><a href="#s30">7. 사례 분석 ② 〈굿 윌 헌팅〉과 〈SKY 캐슬〉</a></li><li><a href="#s34">비교 · 네 가지 이해 이론 — 무엇을 설명하는가</a></li><li><a href="#s35">비교 · 네 가지 개입 접근</a></li><li><a href="#s36">헷갈리는 점</a></li><li><a href="#s37">한눈에 정리</a></li></ol>
+  <h2>주차별 정리 (W2~W7)</h2>
+  <ol class="wk"><li><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html"><b>W2</b> 학교상담·생활지도의 이해</a></li><li><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html"><b>W3</b> 교사의 역할 · 정신분석(1)</a></li><li><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html"><b>W4</b> 정신분석(2) · 인간중심</a></li><li><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html"><b>W5</b> 인지주의(엘리스·벡)</a></li><li><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html"><b>W6</b> 행동주의 치료</a></li><li><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html"><b>W7</b> 생활지도 및 상담기술</a></li></ol>
+  <h2>조별 발표 정리 (P1~P6)</h2>
+  <ol class="wk"><li><a href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html"><b>P1</b> 1조 · 학업 부적응의 심층이해</a></li><li><a href="P2_2%EC%A1%B0_%EC%A7%84%EB%A1%9C%EB%AC%B8%EC%A0%9C.html" class="cur"><b>P2</b> 2조 · 청소년기 진로문제</a></li><li><a href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html"><b>P3</b> 3조 · 청소년기 정신장애</a></li><li><a href="P4_4%EC%A1%B0_%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5.html"><b>P4</b> 4조 · 학교폭력</a></li><li><a href="P5_5%EC%A1%B0_%EC%9E%90%EC%82%B4%EA%B3%BC%EC%9E%90%ED%95%B4.html"><b>P5</b> 5조 · 청소년기 자살과 자해</a></li><li><a href="P6_6%EC%A1%B0_%EC%B2%AD%EC%86%8C%EB%85%84%EC%A4%91%EB%8F%85.html"><b>P6</b> 6조 · 청소년의 중독</a></li></ol>
+  <ol class="wk"><li><a class="qa" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음 (강의 + 발표)</a></li><li><a href="../index.html" class="home">🏠 처음 화면</a></li></ol>
+</nav>
+<main id="content">
+<div class="hero" id="overview">
+  <p class="eyebrow">건국대학교 사범대 · 교직과목 생활지도 및 상담 · 2026-2학기 · 조별 발표 2조</p>
+  <h1>청소년기 진로문제: 원인과 개입방법</h1>
+  <div class="ov"><p><strong>발표 「청소년기 진로문제 — 원인과 개입방법」</strong>입니다(26-2 건국대학교 생활지도 및 상담). 발표자료(PDF 163쪽)에는 조 번호가 적혀 있지 않습니다. 발표 순서상 <strong>2조</strong>로 정리했습니다(슬라이드에는 없는 정보).</p>
+<p>발표자료의 목차는 일곱 덩어리입니다. <strong>01 문제 영역에 관한 이해: 진로 → 02 진로 문제의 원인에 따른 심리이론과 상담기법 → 03 학교 현장에서의 진로상담 개입 과정 → 04 제도적·교육적·대상별 지원 → 05 현행 지원 체계의 한계와 개선 방향 → 06 사례 분석-1 → 07 사례 분석-2</strong>.</p>
+<p>발표의 뼈대는 <strong>"이해하고, 그다음 개입한다"</strong>입니다. 진로 문제의 <strong>원인을 네 묶음(A~D)</strong>으로 나눈 뒤, 각 묶음을 설명하는 <strong>이해 이론</strong>(Holland · Super · SCCT · CIP)과 변화를 돕는 <strong>개입 이론</strong>(인간중심 · Ellis · Beck · 행동주의·사회학습)을 짝지어 <strong>원인별 매핑표</strong>로 종합합니다. 그 틀을 고1 학생 '하준이'의 <strong>5단계 진로상담</strong>과 <strong>4C</strong>로 현장에 적용하고, 제도·교육·대상별 지원과 한계를 살핀 뒤, 영화 네 편(죽은 시인의 사회·빌리 엘리어트·굿 윌 헌팅·SKY 캐슬)을 이 틀로 분석합니다.</p>
+<p><strong>발표일.</strong> 슬라이드에 날짜는 없습니다(PDF 생성일은 2026-11-02). 아래 정리는 슬라이드 문구를 살려 개념별로 풀어 쓴 것이고, 발표자료에 없는 설명은 <strong>보충</strong>이라고 표시한 상자에 따로 두었습니다.</p></div>
+  <div class="flow"><span>진로 이해</span><span class="arr">→</span><span>원인 4묶음 (A~D)</span><span class="arr">→</span><span>이해 이론 → 개입 이론 매핑</span><span class="arr">→</span><span>5단계 진로상담 · 4C</span><span class="arr">→</span><span>제도·교육·대상별 지원</span><span class="arr">→</span><span>한계와 개선</span><span class="arr">→</span><span>영화·드라마 사례</span></div>
+  <div class="legend"><span class="chip tip">💡 보충 · 발표자료에 없는 설명</span><span class="chip warn">⚠️ 헷갈리는 포인트</span><span class="chip exm">📄 (발표 p.N) = 슬라이드 쪽수</span><span class="chip q">❓ 슬라이드가 불분명한 부분</span></div>
+</div>
+<section class="topic" id="s1"><h2><span class="num">1</span> 문제 영역에 관한 이해: 진로</h2><div class="meta"><span class="tag">[발표 p.3~8]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>진로설계는 적성·흥미·능력·가치관을 바탕으로 진로를 탐색하고 목표와 계획을 세우는 일이다.</div><h3 id="s2">진로설계와 청소년기 진로상담의 필요성<span class="tag">[발표 p.4]</span></h3><ul>
+<li><strong>진로설계란?</strong> 자신의 <strong>적성, 흥미, 능력, 가치관</strong> 등을 바탕으로 앞으로 나아갈 진로와 직업을 탐색하고, <strong>목표를 설정</strong>하여 이를 실현하기 위한 <strong>구체적인 계획을 세우는 것</strong>입니다.</li>
+<li><strong>청소년기 진로 상담의 목적</strong>은 두 층으로 나뉩니다. 학생에게는 <strong>개인적 성취를 달성하며 개인의 '자아실현'을 달성</strong>하는 것이고, 국가에게는 <strong>능력 있는 인적 자원을 적재적소에 배치</strong>함으로써 생산성이 향상되고 <strong>'국가 경쟁력'</strong> 도약의 발판이 되는 것입니다.</li>
+</ul><h3 id="s3">청소년의 진로문제 발생 원인(선행 연구)<span class="tag">[발표 p.5]</span></h3><p>슬라이드는 세 편의 국내 연구를 인용합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>연구</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>김민선·서영석(2010)</strong></td>
+<td><strong>자기효능감</strong> 수준이 높을수록, 그리고 <strong>맥락적 장벽</strong>을 적게 지각할수록 <strong>진로미결정</strong> 수준이 낮았다. 또 부모와의 갈등이 심하고 학교에서 진로 관련 장벽을 많이 지각할수록 진로미결정이 줄어드는 폭도 작았다.</td>
+</tr>
+<tr>
+<td><strong>홍혜영·안혜선(2009)</strong></td>
+<td><strong>부모의 비난</strong>은 유의미한 정적 영향을 주었고, <strong>불안</strong>이 진로미결정에 유의미한 정적 영향을 미쳤다.</td>
+</tr>
+<tr>
+<td><strong>김수지·이정자(2013)</strong></td>
+<td>진로장벽이 높을수록 <strong>진로준비행동</strong>은 낮았다. 중학생은 <strong>자기이해 부족, 성역할 갈등 및 성차별, 진로 및 직업정보의 부족</strong>이 진로행동에 영향을 주고, 인문계고등학교에서는 <strong>경제적 어려움</strong>, 특성화고에서는 <strong>중요한 타인과의 관계</strong>도 관련 요인으로 제시됐다.</td>
+</tr>
+</tbody>
+</table></div><h3 id="s4">청소년기의 발달적 특징과 진로지도<span class="tag">[발표 p.6]</span></h3><ul>
+<li><strong>진로지도</strong>: 청소년이 자신의 적성·흥미·능력을 이해하고 다양한 직업 세계를 탐험하여 <strong>올바른 진로를 선택</strong>할 수 있도록 돕는 과정입니다.</li>
+<li><strong>청소년기 진로지도의 목적</strong>: 단순히 직업을 선택하도록 돕는 것이 아니라, <strong>자신을 이해하고 미래의 목표를 설정하여 주도적으로 자신의 삶을 설계</strong>하는 것입니다.</li>
+</ul><h3 id="s5">노동시장 환경의 급속한 변화와 진로<span class="tag">[발표 p.7]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>① 노동시장의 변화</th>
+<th>② 학생이 겪는 어려움</th>
+<th>③ 진로지도의 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI, 기술의 발전 · 직업, 일하는 방식의 다양화</td>
+<td>직업의 변화 예측 어려움 · 정보 과잉, 신뢰도 판단 어려움</td>
+<td>유망 직업 '추천'보다 <strong>정보판별, 진로탐색 역량 강화</strong> · <strong>자기주도적 진로 설계</strong></td>
+</tr>
+</tbody>
+</table></div><h3 id="s6">대학입시제도의 변화와 진로지도<span class="tag">[발표 p.8]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>① 대학입시제도의 변화</th>
+<th>② 학생이 준비할 사항</th>
+<th>③ 교사의 지도 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내신 평가체계·전형 방식의 변화 · 대학·학과별 평가 요소 확인 필요</td>
+<td>관심분야 탐색과 과목 선택 · 수업·탐구·학교활동을 진로와 연결</td>
+<td>최신 대입 정보 확인 · 학생별 진로·진학 계획 지원</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic" id="s7"><h2><span class="num">2</span> 진로 문제의 원인에 따른 심리이론과 상담기법</h2><div class="meta"><span class="tag">[발표 p.9~68]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>원인을 네 묶음(A~D)으로 나눠 이해 이론과 개입 이론을 짝지어 매핑한다.</div><h3 id="s8">진로 문제의 원인, 네 묶음(A~D)<span class="tag">[발표 p.10]</span></h3><p>발표자는 선행 연구가 제시한 원인을 <strong>네 묶음으로 재분류</strong>했습니다("발표를 위한 재분류이며, 한 학생에게 여러 어려움이 함께 나타날 수 있습니다").</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>이름</th>
+<th>근거 연구에서 나온 요인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>자기이해와 자율적 선택의 어려움</td>
+<td>부모 위주 진로결정·자기이해 부족(이재창), 부모 비난·갈등(홍혜영·안혜선, 김민선·서영석)</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>경직된 진로신념과 선택 불안</td>
+<td>왜곡된 직업의식(이재창), 완벽주의·불안(홍혜영·안혜선)</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>탐색 경험·정보 부족과 낮은 자기효능감</td>
+<td>일의 세계 이해 부족(이재창), 진로정보 부족, 낮은 자기효능감(김민선·서영석)</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>진로 선택을 제약하는 환경적 장벽</td>
+<td>입시 위주 진로지도(이재창), 경제적 어려움·성역할 갈등(김수지·이정자)</td>
+</tr>
+</tbody>
+</table></div><h3 id="s9">이해하는 이론과 개입하는 이론<span class="tag">[발표 p.11~12]</span></h3><ul>
+<li><strong>이해하는 이론(2~3장)</strong> — "왜 이런 어려움이 생기는가": <strong>Holland · Super · SCCT · CIP</strong>.</li>
+<li><strong>개입하는 이론(4장)</strong> — "어떻게 변화를 도울 것인가": <strong>인간중심 · Ellis · Beck · 행동주의·사회학습</strong>.</li>
+<li>진로를 보는 세 가지 관점은 <strong>Holland(자기와 환경 이해 · 무엇이 맞는가)</strong>, <strong>Super(발달과 탐색 · 어떤 과업을 해야 하는가)</strong>, <strong>SCCT(자기효능감·지지·장벽 · 왜 행동하지 못하는가)</strong>입니다. 슬라이드는 "오늘의 첫 관점"으로 Holland부터 시작합니다.</li>
+</ul><h3 id="s10">① Holland 성격유형이론<span class="tag">[발표 p.13~18]</span></h3><p><strong>배경: 특성-요인이론.</strong> Parsons(1909)가 제시한 <strong>현명한 진로 선택의 세 요소</strong>는 <strong>자기 이해</strong>(적성·흥미·능력·한계) + <strong>직업 세계 이해</strong>(일과 직업에 대한 지식) + 둘의 <strong>합리적 연결</strong>입니다. Holland는 여기에서 출발해 <strong>"사람과 직업을 맞춘다"</strong> → 성격(흥미) 유형과 환경 유형의 <strong>일치</strong>를 강조합니다.</p>
+<p><strong>기본 가정 네 가지</strong></p>
+<ol>
+<li>사람의 성격(흥미)은 <strong>여섯 가지 유형</strong>으로 구분할 수 있다.</li>
+<li>직업 환경도 <strong>같은 여섯 가지 유형</strong>으로 구분할 수 있다.</li>
+<li>사람은 능력을 발휘하고 가치를 표현할 수 있는 환경을 찾는다.</li>
+<li>행동은 <strong>성격과 환경의 상호작용</strong>으로 결정된다.</li>
+</ol>
+<p><strong>RIASEC — 여섯 유형, 가까울수록 비슷하다</strong> (육각형 배치: R-I-A-S-E-C 순, 이웃한 유형일수록 닮음)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>특징</th>
+<th>선호 활동</th>
+<th>직업 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>현실형(R)</td>
+<td>실용적, 솔직함</td>
+<td>도구·기계·신체 활동</td>
+<td>기술자, 정비사, 농업인</td>
+</tr>
+<tr>
+<td>탐구형(I)</td>
+<td>분석적, 호기심</td>
+<td>관찰·탐구·문제 해결</td>
+<td>연구원, 의사, 개발자</td>
+</tr>
+<tr>
+<td>예술형(A)</td>
+<td>표현적, 독창적</td>
+<td>창작·자유로운 표현</td>
+<td>작가, 디자이너, 음악가</td>
+</tr>
+<tr>
+<td>사회형(S)</td>
+<td>협력적, 이해심</td>
+<td>가르치기·돕기</td>
+<td>교사, 상담자, 간호사</td>
+</tr>
+<tr>
+<td>진취형(E)</td>
+<td>설득력, 도전적</td>
+<td>이끌기·설득하기</td>
+<td>경영자, 영업직, 정치인</td>
+</tr>
+<tr>
+<td>관습형(C)</td>
+<td>체계적, 꼼꼼함</td>
+<td>정리·규칙에 따른 처리</td>
+<td>회계사, 사무직, 사서</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>진로 문제의 해석.</strong> Holland로 본 "자기이해·일의 세계 이해 부족"은 세 가지로 나타납니다. <strong>변별성</strong>(흥미가 아직 분화되지 않은 상태), <strong>정체성</strong>(자기 흥미를 명확히 인식하지 못한 상태), <strong>직업 정보</strong>(흥미에 맞는 직업 정보가 부족한 상태). 이는 원인 묶음 <strong>A와 C</strong>에 해당하며, <strong>상담 목표</strong>는 자신의 흥미 유형을 탐색하고 그에 맞는 직업 세계를 넓혀 보도록 돕는 것입니다.</p>
+<p><strong>상담 기법</strong></p>
+<ul>
+<li><strong>흥미검사</strong>: 상위 2~3개 유형, 즉 코드를 바탕으로 관련 직업을 탐색합니다.</li>
+<li><strong>직업카드 분류</strong>: "좋다 / 싫다 / 모르겠다"로 나누고 이유를 물어 <strong>공통 유형</strong>을 찾습니다.</li>
+<li><strong>직업정보 탐색</strong>: 코드별 직업 목록을 찾고 직업인 인터뷰로 확장합니다.</li>
+<li>유의점 ① 검사 결과는 <strong>흥미의 단서일 뿐</strong> 능력·가치·경험과 함께 해석합니다. ② <strong>변별성이 낮으면</strong> 검사를 반복하기보다 <strong>경험의 폭을 먼저 넓힙니다.</strong></li>
+</ul>
+<p><strong>한계와 국내 연구.</strong> 흥미 중심의 설명이라 <strong>진로가 발달하는 과정과 환경적 장벽은 충분히 다루지 못합니다.</strong> 흥미가 분명한 하준이가 왜 선택하지 못하는지는 설명하지 못한다는 것입니다. 국내 연구로, 황매향(2004)은 한국 대학생의 <strong>흥미 변별도와 학과 일치도가 낮지만</strong>, 둘이 높을수록 학과 만족도가 높음을 보였고, 허창구(2011)는 RIASEC의 <strong>순서는 어느 정도 나타났으나 육각형 구조는 확인되지 않았다</strong>고 보고했습니다. 결론: <strong>"Holland 유형은 탐색의 출발점이지, 정답이 아니다."</strong></p><h3 id="s11">② Super 생애진로발달이론<span class="tag">[발표 p.19~26]</span></h3><p><strong>배경 1 — Erikson: 정체감 대 정체감 혼미.</strong> "나는 누구이며, 무엇이 되고 싶은가"는 청소년기의 핵심 발달 과제이고, 진로 선택은 정체감 형성의 중요한 영역입니다. 박정희·이은희(2008, 고등학생 600명)에서는 진로미결정에 가장 큰 영향을 준 변인이 <strong>자아정체성</strong>이었고, 염서영·진정아(2017)는 <strong>부모의 기대 → 자아정체감 → 진로정체감</strong>의 경로를 보였습니다.</p>
+<p><strong>배경 2 — Ginzberg: 진로 선택은 발달 과정이다.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>시기</th>
+<th>연령</th>
+<th>특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>환상기</td>
+<td>11세 이전</td>
+<td>놀이와 상상 속에서 직업을 선택</td>
+</tr>
+<tr>
+<td>잠정기</td>
+<td>11~17세</td>
+<td>흥미 → 능력 → 가치 → 전환 순으로 현실을 고려</td>
+</tr>
+<tr>
+<td>현실기</td>
+<td>17세 이후</td>
+<td>탐색 → 구체화 → 특수화를 거쳐 실제 선택</td>
+</tr>
+</tbody>
+</table></div>
+<p>고등학생은 <strong>잠정기에서 현실기로 넘어가는 시기</strong>이며, 진로가 아직 정해지지 않은 것은 <strong>실패가 아니라 이 시기의 자연스러운 모습</strong>입니다. (Ginzberg는 초기에 진로 선택을 되돌리기 어렵다고 보았으나 이후 평생 열려 있는 과정으로 수정했다고 슬라이드가 밝힙니다.)</p>
+<p><strong>핵심 명제.</strong> 진로발달은 <strong>자기개념을 형성하고 실현해 가는 과정</strong>입니다. "나는 이런 사람이다"에 맞는 직업을 고르고, 일을 통해 그 자기개념을 실현합니다.</p>
+<p><strong>생애진로발달 5단계</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>연령</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성장기</td>
+<td>~14세</td>
+<td>욕구·환상 중심에서 흥미·능력 인식으로</td>
+</tr>
+<tr>
+<td><strong>탐색기</strong></td>
+<td>15~24세 · <strong>고등학생</strong></td>
+<td>다양한 경험으로 자신과 직업을 탐색</td>
+</tr>
+<tr>
+<td>확립기</td>
+<td>25~44세</td>
+<td>직업 세계에 자리 잡고 안정</td>
+</tr>
+<tr>
+<td>유지기</td>
+<td>45~64세</td>
+<td>이룬 위치를 유지하고 발전</td>
+</tr>
+<tr>
+<td>쇠퇴기</td>
+<td>65세~</td>
+<td>은퇴 준비와 새로운 역할</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>재순환</strong>: 정해진 순서로만 가지 않으며 전직·실직 등을 계기로 이전 단계를 다시 거칠 수 있습니다.</li>
+<li><strong>생애역할 무지개</strong>: 자녀, 학생, 여가인, 시민, 직업인, 가정인 등 여러 역할을 <strong>동시에</strong> 수행합니다.</li>
+</ul>
+<p><strong>탐색기의 과업과 진로성숙도.</strong> 탐색기의 첫 과업은 <strong>구체화</strong>(막연한 흥미·선호를 잠정적 진로 방향으로 좁혀 감, 고등학생), 이후 <strong>특수화</strong>(특정 분야로 좁힘), <strong>실행</strong>(실제 선택을 실행)으로 이어집니다(특수화·실행은 대학 시기 이후). <strong>진로성숙도 = 자기 연령에 맞는 진로발달 과업을 얼마나 준비하고 수행하는가</strong>이며 네 요소로 봅니다: <strong>진로 계획</strong>(생각하고 준비하는 태도) · <strong>진로 탐색</strong>(정보·경험을 찾는 행동) · <strong>의사결정</strong>(합리적으로 결정하는 능력) · <strong>직업 세계 정보</strong>(일과 직업에 대한 지식).</p>
+<p><strong>진로 문제의 해석.</strong> <strong>진로미결정 자체는 문제가 아닙니다.</strong> 탐색기 학생이 아직 진로를 정하지 못한 것은 <strong>자연스러운 것</strong>이고, <strong>문제인 것</strong>은 탐색 과업을 수행할 <strong>기회와 준비가 부족한 것</strong>(= 진로성숙도가 낮은 상태)입니다. 자기이해·일의 세계 이해 부족은 탐색이 충분하지 않았던 결과로 보며(원인 묶음 A와 C), <strong>상담 목표</strong>는 연령에 맞는 탐색 과업을 수행하고 자기개념을 명확히 하도록 돕는 것입니다. 박미진·이재창·최인화(2002)는 고등학생이 대학생보다 진로미결정 수준이 높음을 보여, 진로 결정이 발달과 함께 이루어짐을 시사합니다.</p>
+<p><strong>상담 기법 네 가지</strong></p>
+<ul>
+<li><strong>진로성숙도 검사</strong>: 어느 영역에서 준비가 부족한지 확인합니다.</li>
+<li><strong>탐색 활동 설계</strong>: 체험, 정보 탐색, 직업인 인터뷰 등 직접 경험할 기회를 만듭니다.</li>
+<li><strong>자기개념 탐색 질문</strong>: "너는 어떤 사람이라고 생각하니?" "무엇을 할 때 너답다고 느끼니?"</li>
+<li><strong>생애역할 탐색</strong>: 직업 외에 학생이 중요하게 여기는 역할을 함께 살펴봅니다.</li>
+</ul>
+<p><strong>한계.</strong> "어떤 과업을 해야 하는지"는 알려 주지만, 연령 중심의 단계라 <strong>개인과 사회의 차이를 충분히 반영하지 못합니다</strong>(재순환 개념으로 보완). 또 <strong>학생이 그 과업을 해낼 수 있다고 믿는지, 무엇이 가로막는지</strong>는 설명하지 못합니다. 이 믿음과 장벽을 보려면 → 자기효능감·지지·장벽(SCCT)이 필요합니다.</p><h3 id="s12">③ 사회인지진로이론(SCCT)<span class="tag">[발표 p.27~32]</span></h3><p><strong>배경.</strong> Lent, Brown, Hackett(1994)이 <strong>Bandura의 사회인지이론을 진로 영역에 적용</strong>한 이론입니다. <strong>삼원적 상호작용</strong>(개인 · 행동 · 환경)을 바탕으로 Holland는 "무엇이 맞는가", Super는 "어떤 과업을 수행해야 하는가", <strong>SCCT는 "왜 선택하고 행동하지 못하는가"</strong>를 설명합니다.</p>
+<p><strong>핵심 변인 네 가지</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>변인</th>
+<th>뜻</th>
+<th>학생의 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>자기효능감</strong></td>
+<td>특정 과제를 성공적으로 해낼 수 있다는 믿음</td>
+<td>"나는 이 분야의 일을 해낼 수 있을까?"</td>
+</tr>
+<tr>
+<td><strong>결과기대</strong></td>
+<td>어떤 행동을 했을 때 얻게 될 결과에 대한 예상</td>
+<td>"이 길을 가면 어떤 결과가 있을까?"</td>
+</tr>
+<tr>
+<td><strong>개인적 목표</strong></td>
+<td>특정 활동을 하거나 결과를 얻으려는 의도</td>
+<td>"나는 무엇을 하려고 하는가?"</td>
+</tr>
+<tr>
+<td><strong>맥락적 지지·장벽</strong></td>
+<td>진로 선택을 돕거나 가로막는 환경 요인</td>
+<td>"누가 나를 도와주고, 무엇이 나를 막는가?"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>진로 선택 모형.</strong> 개인 배경·학습경험이 자기효능감·결과기대를 만들고 → 흥미 → 목표 → 행동으로 이어지며, 그 사이에 <strong>맥락적 지지·장벽</strong>이 끼어듭니다. 따라서 <strong>흥미가 있어도 장벽이 크면 목표로 이어지지 않고, 목표가 있어도 지지가 없으면 행동으로 옮기기 어렵습니다.</strong> (SCCT에는 흥미 모형·수행 모형도 있으나 이번 발표는 진로 선택 모형에 초점을 맞춥니다.)</p>
+<p><strong>자기효능감의 네 원천 = 상담 개입의 방향</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>원천</th>
+<th>뜻</th>
+<th>개입</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>성취 경험</strong>(가장 강력한 원천)</td>
+<td>직접 해내 본 경험</td>
+<td>작은 성공 경험 설계</td>
+</tr>
+<tr>
+<td><strong>대리 경험</strong>(관찰)</td>
+<td>나와 비슷한 사람의 성공을 관찰</td>
+<td>역할모델, 선배·직업인 사례</td>
+</tr>
+<tr>
+<td><strong>언어적 설득</strong>(말)</td>
+<td>주변의 격려와 피드백</td>
+<td>노력과 진전에 대한 구체적 격려</td>
+</tr>
+<tr>
+<td><strong>생리적·정서적 상태</strong>(몸과 마음)</td>
+<td>긴장, 불안 등 반응</td>
+<td>불안 다루기, 이완 기법</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>상담 목표와 기법 세 가지</strong></p>
+<ol>
+<li><strong>자기효능감</strong>: 효능감 4원천 활용 — 작은 성공 경험, 역할모델, 구체적 격려, 불안 다루기.</li>
+<li><strong>결과기대</strong>: 결과기대 검토 — "그 길을 가면 어떻게 될 것 같니? 그 생각은 어디서 왔니?"</li>
+<li><strong>장벽과 지지</strong>: 장벽·지지 탐색 — 장벽을 구체적으로 적고, 각각의 <strong>대처 방법과 도와줄 사람·자원</strong>을 찾습니다.</li>
+</ol>
+<p>관련 개입 연구로 박명심·김성회(2009)의 자기효능감 이론 기반 진로자기효능감 향상 프로그램 개발이 소개됩니다.</p>
+<p><strong>한계.</strong> SCCT는 <strong>효능감과 장벽이 진로 선택에 미치는 영향</strong>은 잘 설명하지만, <strong>결정하는 과정 자체에서 막히는 경우</strong>는 충분히 다루지 못합니다. 그래서 막히는 지점을 <strong>사고 과정의 관점</strong>에서 보는 CIP로 넘어갑니다.</p><h3 id="s13">④ 인지적 정보처리이론(CIP)<span class="tag">[발표 p.33~38]</span></h3><p><strong>관점.</strong> 진로 선택을 <strong>하나의 문제 해결 과정</strong>으로 봅니다. 지금 내가 있는 상태와 내가 바라는 상태 사이의 <strong>간극 = 진로 문제</strong>이고(예: "과목 선택을 해야 하는데 막막하다"), 진로 문제 해결이란 <strong>스스로 결정하고 실행할 수 있는 상태</strong>가 되는 것입니다. 앞의 이론들이 "왜 생기는가"를 설명했다면, <strong>CIP는 "결정 과정의 어느 지점에서 막히는가"</strong>를 보여 줍니다.</p>
+<p><strong>진로 의사결정에 필요한 세 영역(CIP 피라미드)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>층</th>
+<th>영역</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>꼭대기</td>
+<td><strong>실행처리 영역</strong>(생각에 대한 생각, <strong>메타인지</strong>)</td>
+<td>자기대화 · 자기인식 · 점검과 조절. 행동을 실행하는 단계가 <strong>아님</strong> — 예: "나는 결정을 잘 못하는 사람이야"</td>
+</tr>
+<tr>
+<td>중간</td>
+<td><strong>의사결정 기술 영역</strong></td>
+<td><strong>CASVE 순환</strong></td>
+</tr>
+<tr>
+<td>바닥</td>
+<td><strong>지식 영역</strong></td>
+<td>자기 지식(가치·흥미·기술) + 직업 지식 — Holland·특성-요인이론의 "자기 이해 + 직업 이해"와 연결</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CASVE 순환 — 의사결정의 다섯 단계.</strong> <strong>C 의사소통 → A 분석 → S 종합 → V 가치평가 → E 실행</strong>, 시계 방향으로 순환하며 <strong>실행 후 다시 C로</strong> 돌아갑니다. (영문 이름 Communication·Analysis·Synthesis·Valuing·Execution은 슬라이드에는 없고 보충입니다.)</p>
+<p><strong>주의.</strong> CASVE의 <strong>'실행'</strong>(계획을 행동으로)과 피라미드의 <strong>'실행처리'</strong>(생각을 점검하는 메타인지)는 <strong>다른 개념</strong>입니다.</p>
+<p><strong>역기능적 진로사고.</strong> 부정적인 생각이 결정 전체를 방해합니다. 측정 도구는 <strong>진로사고검사(CTI)</strong>이고 세 하위 영역이 있습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>하위 영역</th>
+<th>뜻</th>
+<th>학생의 말</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>의사결정 혼란</strong></td>
+<td>결정 과정을 시작하거나 지속하기 어려움</td>
+<td>"어디서부터 생각해야 할지 모르겠다"</td>
+</tr>
+<tr>
+<td><strong>수행 불안</strong></td>
+<td>선택에 전념하는 것에 대한 불안</td>
+<td>"잘못 고르면 어떡하지?"</td>
+</tr>
+<tr>
+<td><strong>외적 갈등</strong></td>
+<td>내 생각과 주변 사람 의견 사이의 갈등</td>
+<td>"부모님 생각과 내 생각이 너무 다르다"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>왜 평가하나?</strong> 정보가 부족한 학생은 정보를 주면 되지만, <strong>역기능적 진로사고가 있으면 정보를 줘도 활용하지 못하기</strong> 때문입니다.</p>
+<p><strong>상담 목표와 기법.</strong> 막힌 지점을 찾고 스스로 진행하게 돕습니다: <strong>진로사고검사</strong>(어떤 영역의 역기능적 사고가 높은지) · <strong>CASVE 위치 확인</strong>("지금 어느 단계에서 멈춰 있지?") · <strong>인지적 재구성</strong>(부정적 사고 찾기 → 근거 검토 → 도움이 되는 생각으로; 4장 Ellis·Beck) · <strong>개인학습계획</strong>(막힌 단계를 풀 활동을 구체적 계획으로 정리). 또 <strong>준비도에 따라 지원 강도를 달리</strong>합니다: 혼자 정보를 찾을 수 있는 학생 → 보편적 지원, 짧은 도움이 필요한 학생 → 선택적 지원, 개별 상담이 필요한 학생 → 집중적 지원(2-2의 다층지원과 연결).</p>
+<p><strong>네 이론 정리.</strong> Holland = <strong>무엇이 맞는가</strong> / Super = <strong>어떤 과업을 해야 하는가</strong> / SCCT = <strong>왜 행동하지 못하는가</strong> / CIP = <strong>어디서 막히는가</strong>. 그렇다면 학생의 생각·감정·행동을 어떻게 변화시킬까? → 4. 상담이론으로 개입하기.</p><h3 id="s14">상담이론으로 개입하기 — 네 가지 접근<span class="tag">[발표 p.39]</span></h3><p>"이해하는 틀에서, 변화시키는 방법으로" 넘어갑니다. 슬라이드의 연결은 ① 인간중심(Rogers) → <strong>A</strong>, ② 합리적 정서치료(Ellis) → <strong>B</strong>, ③ 인지치료(Beck) → <strong>B</strong>, ④ 행동주의·사회학습(Bandura) → <strong>C</strong>입니다(D는 상담 + 학교 안팎의 협력).</p>
+<h4>① 인간중심(Rogers) → A <span class="cite">(발표 p.40~44)</span></h4>
+<ul>
+<li><strong>기본 관점</strong>: 학생에게는 <strong>스스로 답을 찾는 힘</strong>이 있습니다. <strong>실현경향성</strong>(모든 인간은 자신의 잠재력을 실현하려는 경향성을 가짐)과 <strong>지금-여기</strong>(생각·느낌·행동을 결정하는 것은 과거가 아니라 지금-여기)를 강조하는 인본주의 심리학입니다. 상담자는 진로를 정해 주는 사람이 아니라 <strong>학생이 스스로 답을 찾을 수 있는 관계와 환경을 만드는 사람</strong>입니다.</li>
+<li><strong>심리적 문제의 발생 (5단계)</strong>: ① 존중 욕구(부모님께 인정받고 싶음) → ② <strong>가치의 조건</strong>("좋은 대학, 안정적 직업이어야 인정받는다") → ③ <strong>내면화</strong>("나는 안정적인 길을 가야 하는 사람이다") → ④ <strong>불일치</strong>(실제로는 그림 그릴 때 가장 즐겁지만 인정하지 못함) → ⑤ <strong>심리적 문제</strong>("하고 싶은 게 없다", 불안, 혼란). Super의 "진로발달은 자기개념의 실현"과 이어져, 자기개념이 타인의 조건에서 만들어졌다면 진로 선택도 흔들립니다. 주의: <strong>부모님의 기대 자체가 문제는 아닙니다.</strong> 문제는 존중이 조건부로 느껴지고 학생이 자기 경험을 부정하게 될 때입니다.</li>
+<li><strong>상담자의 핵심 태도 세 가지(Rogers, 1957)</strong>: <strong>진실성</strong>(꾸밈없이 솔직하게 자신을 드러냄 — 정답을 아는 척하지 않고 함께 고민하는 태도), <strong>공감적 이해</strong>(학생 입장에서 내면 세계를 느끼고 이해함 — "그 선택 앞에서 많이 답답했겠구나"), <strong>무조건적 긍정적 존중</strong>(평가하지 않고 있는 그대로 받아들임 — 어떤 진로를 말해도 판단하지 않고 들어줌). 오해 주의: 무조건적 존중 ≠ 막연한 칭찬·무조건적 동의. 선택이 옳다는 게 아니라 <strong>학생이라는 사람 자체</strong>를 존중하는 것입니다.</li>
+<li><strong>공감 실천</strong>: 이야기 분석을 통한 공감하기 — ① 사용한 단어의 <strong>진짜 의미</strong> 찾기 ② <strong>모호한 표현은 물어서 확인</strong> ③ 의미가 늦게 드러나도 <strong>재촉하지 않기</strong>.</li>
+<li><strong>변화 과정</strong>: 상담 과정에서 순환적으로 <strong>방어성 감소 · 개방성 증가 · 자기자각 증가 · 자기수용 증가 · 자기표현 증가</strong>가 일어납니다. 진로상담에서는 "하고 싶은 게 없다"던 학생이 좋아하는 것을 알아차리고 → 인정하고 → 말하게 되는 과정입니다.</li>
+<li><strong>한계</strong>: 정보·기술의 한계(직업 정보나 의사결정 기술 제공에는 약함 → 다른 접근과 함께 사용), 학교라는 현장(교사는 평가자이기도 해서 진실성·무조건적 존중 유지가 어려울 수 있음). "그림을 좋아하는 나"는 인정했지만 <strong>"그림으로는 먹고살 수 없다"는 믿음은 그대로</strong>입니다 → ELLIS로.</li>
+</ul>
+<h4>② 합리적 정서치료(Ellis) → B <span class="cite">(발표 p.45~51)</span></h4>
+<ul>
+<li><strong>기본 관점</strong>: 인지행동 상담 — 감정과 행동은 모두 <strong>인지(생각)</strong>에서 나옵니다. 심리적 문제의 바탕에는 <strong>비합리적 신념</strong>이 있으며, <strong>학생을 괴롭히는 것은 상황이 아니라 그 상황을 바라보는 신념</strong>입니다.</li>
+<li><strong>비합리적 신념을 가려내는 세 가지 질문(기준)</strong>: <strong>융통성</strong>(생각이 유연한가? — 비합리적인 것은 "모든, 항상, 반드시, 꼭" 같은 절대적 표현), <strong>현실성</strong>(현실적으로 가능한가? — 현실과 맞지 않는 기대나 예측), <strong>기능적 유용성</strong>(행복하게 사는 데 도움이 되는가? — 불안과 회피를 키우고 행동을 막음). 핵심은 <strong>당위적 사고</strong>, 즉 나·타인·세상에 "반드시 ~해야 한다"고 요구하는 생각입니다.</li>
+<li><strong>진로 장면의 비합리적 신념</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>비합리적 신념</th>
+<th>진로 장면에서의 모습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가치 있는 사람이려면 모든 측면에서 철저하게 유능해야 한다</td>
+<td>"완벽하게 맞는 진로를 찾아야 한다", "실패하면 안 된다"</td>
+</tr>
+<tr>
+<td>의미 있는 모든 사람에게 인정받고 사랑받아야 한다</td>
+<td>"부모님을 실망시키면 안 된다"</td>
+</tr>
+<tr>
+<td>일이 뜻대로 되지 않으면 끔찍하고 무시무시한 일이다</td>
+<td>"원하는 학과에 못 가면 인생은 끝이다"</td>
+</tr>
+<tr>
+<td>어려움에 직면하기보다 피하는 것이 쉽다</td>
+<td>"정하기 어려우니 나중에 생각하자"</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫 번째 신념은 1-2의 완벽주의·불안(홍혜영·안혜선, 2009)과 같고, Krumboltz의 경직된 진로신념도 같은 논리입니다.</p>
+<ul>
+<li><strong>ABC이론과 ABCDE 모형</strong>: <strong>A</strong>(선행사건: 감정을 일으킨 것처럼 보이는 사건) → <strong>B</strong>(그 사건을 바라보는 생각, 신념) → <strong>C</strong>(그로 인한 감정과 행동). <strong>"A가 아니라 B가 C를 만든다."</strong> 상담 과정은 <strong>D(논박: 비합리적 신념에 의문을 제기하고 검토)</strong> → <strong>E(효과: 합리적 신념과 새로운 감정·행동)</strong>입니다.</li>
+<li><strong>논박의 세 가지 방법</strong> — 세 기준이 그대로 세 가지 논박이 됩니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>논박</th>
+<th>기준</th>
+<th>질문 예(하준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>논리적 논박</strong></td>
+<td>융통성</td>
+<td>"그림을 좋아하는 것과 '절대 먹고살 수 없다'는 것이 논리적으로 이어지니?"</td>
+</tr>
+<tr>
+<td><strong>경험적 논박</strong></td>
+<td>현실성</td>
+<td>"그렇게 생각하는 근거는 뭐니? 그림 관련 일을 하며 사는 사람이 정말 없을까?"</td>
+</tr>
+<tr>
+<td><strong>실용적 논박</strong></td>
+<td>기능적 유용성</td>
+<td>"그 생각이 지금 과목을 선택하는 데 도움이 되니?"</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>상담 목표와 과정</strong>: 목표는 비합리적 신념을 합리적 신념으로 바꿔 부적절한 정서·행동을 적절하게 변화시키는 것입니다. 순서는 ① <strong>반드시 먼저 친밀한 상담 관계 형성</strong>(인간중심 상담의 태도가 토대) → ② <strong>비합리적 사고 찾기</strong>("반드시·절대" 표현에 주목) → ③ <strong>합리적 신념 유도</strong>(세 가지 논박으로 검토). "논박은 학생에게 공격으로 느껴질 수 있다 — 그래서 <strong>관계 형성이 반드시 먼저</strong>"입니다. 관련 연구로 오인수(2015, 대학생 312명, 비합리적 신념과 진로성숙)·박미진 외(2002, 인지적 재구성 제언)가 인용되지만 효과를 직접 검증한 연구는 아니라고 밝힙니다.</li>
+<li><strong>한계</strong>: <strong>직면의 부담</strong>(논박이 지나치게 직면적이면 학생이 방어적으로 반응, 청소년의 인지 발달 수준 고려)과, <strong>순간적으로 떠오르는 생각</strong>("수학 점수가 낮으니 이과는 다 안 맞아")과 그 안의 <strong>사고 오류</strong>를 구체적으로 다루기 어렵다는 점 → BECK으로.</li>
+</ul>
+<h4>③ 인지치료(Beck) → B <span class="cite">(발표 p.52~58)</span></h4>
+<ul>
+<li><strong>Ellis와의 차이</strong>: 같은 인지, 다른 초점과 방식입니다. Beck은 학생이 <strong>자기 생각을 하나의 가설로 보고 스스로 검증</strong>하도록 돕습니다. (Ellis는 "깊은 당위"를 논박했다면, Beck은 순간의 생각과 오류를 구체적으로 검토.)</li>
+<li><strong>핵심 개념 1</strong>: <strong>자동적 사고</strong>(사건을 접했을 때 자동으로 떠오르는 생각 — 과목 선택 안내문을 받자마자 "난 아무것도 못 정해")와 <strong>인지도식</strong>(자기와 세상을 이해하는 나름의 틀 — "다른 사람에게 인정받아야 가치 있는 사람이다").</li>
+<li><strong>심리적 문제의 발생(5단계)</strong>: ① 어린 시절 경험으로 부정적 인지도식 형성 → ② 생활 사건을 만나 도식 활성화 → ③ 자동적 사고가 떠오름 → ④ <strong>인지적 오류</strong>로 의미가 부정적으로 왜곡 → ⑤ 불안, 우울, 회피 같은 증상. 상담은 이 흐름을 <strong>거꾸로</strong> 따라갑니다: 자동적 사고 → 인지적 오류 → 바탕의 인지도식.</li>
+<li><strong>핵심 개념 2 — 진로 장면의 여섯 가지 인지적 오류</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>오류</th>
+<th>뜻</th>
+<th>진로 장면 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>흑백논리</strong></td>
+<td>둘 중 하나로만 판단</td>
+<td>"웹툰 작가가 아니면 그림과 무관한 일"</td>
+</tr>
+<tr>
+<td><strong>과잉일반화</strong></td>
+<td>한두 번의 경험으로 전체 결론</td>
+<td>"공모전에 한 번 떨어졌으니 재능이 없다"</td>
+</tr>
+<tr>
+<td><strong>선택적 추상화</strong></td>
+<td>일부 부정 정보로 전체 판단</td>
+<td>칭찬은 잊고 한 번의 비판만 기억</td>
+</tr>
+<tr>
+<td><strong>의미확대</strong></td>
+<td>부정적인 일을 지나치게 크게</td>
+<td>"과목 선택을 잘못하면 인생이 끝난다"</td>
+</tr>
+<tr>
+<td><strong>의미축소</strong></td>
+<td>긍정적인 일을 지나치게 작게</td>
+<td>"3년 동안 그린 건 그냥 취미일 뿐이다"</td>
+</tr>
+<tr>
+<td><strong>임의적 추론</strong></td>
+<td>충분한 근거 없이 결론</td>
+<td>"말해 보지도 않았지만 부모님은 분명 반대하실 거다"</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>상담 목표와 기법 1 — 생각을 점검하는 다섯 질문, AFROG.</strong> 목표는 자동적 사고를 적응적 사고로 → 인지적 오류 수정 → 바탕의 역기능적 인지도식 수정입니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>질문</th>
+<th>의미</th>
+<th>진로 장면의 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> Alive</td>
+<td>나를 생기 있게 하는가?</td>
+<td>"이 생각을 하면 힘이 나니, 빠지니?"</td>
+</tr>
+<tr>
+<td><strong>F</strong> Feel</td>
+<td>기분이 더 나아졌는가?</td>
+<td>"이 생각을 하고 나서 기분이 어때?"</td>
+</tr>
+<tr>
+<td><strong>R</strong> Reality</td>
+<td>현실적인가?</td>
+<td>"실제로 그렇게 될 가능성은 얼마나 될까?"</td>
+</tr>
+<tr>
+<td><strong>O</strong> Others</td>
+<td>관계에 도움이 되는가?</td>
+<td>"이 생각이 부모님과 대화하는 데 도움이 될까?"</td>
+</tr>
+<tr>
+<td><strong>G</strong> Goals</td>
+<td>목표 성취에 도움이 되는가?</td>
+<td>"이 생각이 진로를 찾는 데 도움이 될까?"</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>상담 기법 2 — 인지적 오류를 찾는 네 가지 질문</strong>: ① 근거가 있는가? ② 논리적 오류는 없는가? ③ 다르게 생각할 수 있다면? ④ 다른 사람이라면 어떻게 생각할까? 관련 연구: 박미진·이재창·최인화(2002)는 역기능적 진로사고 중 <strong>의사결정 혼란이 진로미결정에 가장 큰 영향</strong>을 준다고 보고했고, 박정희·이은희(2008)는 <strong>불안·우울↑ → 사회적 지원·자기통제력↓ → 진로미결정↑</strong>을 보였습니다(부정적인 생각·정서와 진로 결정의 관계를 보여 주는 관련 변인 연구).</li>
+<li><strong>한계</strong>: 생각을 바꾸는 것만으로는 충분하지 않습니다. <strong>강점</strong>은 스스로 생각을 점검하는 힘을 길러 준다는 것, <strong>부담</strong>은 기록·분석에 익숙하지 않은 학생에게 부담이므로 청소년 수준에 맞게 질문을 단순하게 해야 한다는 것입니다. "알아본 게 적어서다"라는 말이 힘을 가지려면 <strong>실제로 알아보고 해내는 경험</strong>이 필요합니다 → 행동주의·사회학습으로.</li>
+</ul>
+<h4>④ 행동주의·사회학습(Bandura) → C <span class="cite">(발표 p.59~64)</span></h4>
+<ul>
+<li><strong>기본 관점</strong>: 모든 행동은 <strong>학습</strong>된다(경험·연습을 통한 행동의 변화). 복잡한 행동은 <strong>단순한 반응으로 나눌 수 있다.</strong> 탐색 경험이 부족한 학생은 의지가 없는 게 아니라 <strong>배우고 연습할 기회가 없었던 것</strong>이므로, 진로 탐색이라는 큰 행동을 <strong>작은 단위로 나눠 가르치고 연습</strong>하게 합니다.</li>
+<li><strong>핵심 원리 1 — 조작적 조건형성: 결과가 행동을 만든다.</strong> <strong>정적 강화</strong>(만족스러운 것을 제공해 행동 유발·유지; 탐색 활동을 마쳤을 때 노력과 진전을 구체적으로 인정)와 <strong>부적 강화</strong>(싫어하는 것을 제거해 행동 유발·유지; 탐색 과제를 마치면 막연한 불안이 줄어드는 경험). 강화계획의 효과적 적용: <strong>처음 배울 때는 지속적 강화</strong>(첫 탐색 활동은 매번 인정), 학생 자신의 행동이 되도록 <strong>간격을 점차 늘림</strong>, 고등학생에겐 막연한 칭찬보다 <strong>구체적 인정</strong>.</li>
+<li><strong>핵심 원리 2 — 관찰학습.</strong> 한 번의 관찰로 복잡한 행동을 배우고, 남이 강화받는 모습을 보고 따라 한다(<strong>직접 강화 없이도 학습</strong>). 4단계: <strong>주의</strong>(학생과 비슷한 배경의 모델 선택) → <strong>파지</strong>(모델의 이야기를 정리하고 기록) → <strong>재생</strong>(배운 방법을 직접 연습) → <strong>동기화</strong>(모델이 얻은 결과를 보며 동기 형성). 학생과 비슷한 모델일수록 효과가 큽니다(유명인보다 같은 학교 선배, 비슷한 고민을 했던 사람).</li>
+<li><strong>행동치료 기법을 진로상담에</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>행동치료 기법</th>
+<th>진로상담에서의 적용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기능적인 행동을 적극적·직접적으로 가르침</td>
+<td>직업 정보 찾는 법, 인터뷰 질문 만드는 법을 직접 안내</td>
+</tr>
+<tr>
+<td>현재 행동을 변화시키는 데 초점</td>
+<td>과거의 이유보다 이번 주에 할 수 있는 행동에 집중</td>
+</tr>
+<tr>
+<td>적응 행동에는 강화를 사용</td>
+<td>탐색 행동을 할 때마다 구체적으로 인정</td>
+</tr>
+<tr>
+<td>기술훈련</td>
+<td>직업인 인터뷰를 상담실에서 미리 연습(행동 시연)</td>
+</tr>
+<tr>
+<td>이완 기법</td>
+<td>진로 불안이 클 때 긴장을 낮추는 방법 연습</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>SCCT와의 연결</strong>: 효능감의 네 원천을 실제로 채우는 방법입니다. 성취 경험 = 작게 나눈 과제를 하나씩 해내는 경험, 대리 경험 = 모델링, 언어적 설득 = 노력과 진전에 대한 구체적 강화, 생리적·정서적 상태 = 이완 기법.</li>
+<li><strong>한계</strong>: <strong>내면 갈등·신념은 약함</strong>(→ 인간중심, 인지적 접근과 함께 사용), <strong>외적 강화 의존</strong>(상담이 끝나면 행동이 유지되지 않을 수 있음 → 학생이 스스로 기록하고 진전 확인).</li>
+</ul><h3 id="s15">종합: 원인별 매핑표<span class="tag">[발표 p.65~68]</span></h3><p><strong>원인 → 이해 관점 → 개입 접근 → 상담 목표</strong> (여러 원인이 함께 나타나면 여러 접근을 함께 쓰고, 학생과 우선순위를 정합니다.)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>원인 묶음</th>
+<th>이해 관점(진로 이론)</th>
+<th>개입 접근(상담이론)</th>
+<th>상담 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> 자기이해와 자율적 선택의 어려움</td>
+<td>Super(자기개념), Holland(흥미유형)</td>
+<td>인간중심(Rogers)</td>
+<td>타인의 기대와 구분되는 자신의 흥미·가치를 탐색하고 인정</td>
+</tr>
+<tr>
+<td><strong>B</strong> 경직된 진로신념과 선택 불안</td>
+<td>CIP(역기능적 진로사고), Krumboltz(진로신념)</td>
+<td>합리적 정서치료(Ellis), 인지치료(Beck)</td>
+<td>경직된 신념과 자동적 사고를 검토하고 유연한 사고로 전환</td>
+</tr>
+<tr>
+<td><strong>C</strong> 탐색 경험·정보 부족과 낮은 자기효능감</td>
+<td>Super(탐색 과업), SCCT(효능감), 특성-요인</td>
+<td>행동주의·사회학습(Bandura)</td>
+<td>작은 탐색 행동을 실행하며 성공 경험과 직업 지식을 쌓음</td>
+</tr>
+<tr>
+<td><strong>D</strong> 진로 선택을 제약하는 환경적 장벽</td>
+<td>SCCT(맥락적 장벽·지지), Gottfredson</td>
+<td>상담 + 학교 안팎의 협력</td>
+<td>장벽을 구체적으로 확인하고 대처 방법과 지원 자원을 찾음</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>무엇으로 돕고, 무엇으로 변화를 확인하는가</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>대표 기법·도구</th>
+<th>변화 지표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>공감적 이해, 무조건적 긍정적 존중, '나의 목소리' 찾기, 직업가치관검사</td>
+<td>흥미와 가치를 자기 말로 표현함 · 타인의 기대와 자신의 바람을 구분함</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>ABCDE 논박, AFROG, 인지적 오류 찾기, 진로 생각 기록지, 진로사고검사</td>
+<td>"반드시·절대" 표현 감소 · 대안적 사고를 스스로 만듦 · 불안 수준 감소</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>작은 계단 탐색 계획, 모델링, 강화, 직업카드, 정보 탐색, 직업인 인터뷰, 진로성숙도검사</td>
+<td>탐색 행동 횟수 증가 · 알고 있는 관련 직업 수 증가 · 진로결정 자기효능감 향상</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>장벽·지지 탐색, 대처 계획, 보호자 자문, 자원 연계</td>
+<td>장벽에 대한 대처 방법 마련 · 연결된 자원을 실제로 이용함</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>D. 환경적 장벽은 어떻게 다루는가.</strong> 생각만 바꿔서는 안 되지만 할 수 있는 일이 있습니다. ① <strong>장벽 확인</strong>(무엇인지, 얼마나 큰지, 바꿀 수 있는 것과 없는 것 — "진로를 선택할 때 가장 걸리는 것은 뭐니?") → ② <strong>대처 탐색</strong>(함께 방법을 찾고 장벽에 대처할 수 있다는 효능감을 키움 — "그 장벽을 조금이라도 줄일 방법은?") → ③ <strong>자원 연결</strong>(학교 안팎의 지원을 연결하고 실제로 도움을 받았는지 확인 — "누가, 어디서 도와줄 수 있을까?"). 실제 장벽을 학생의 생각·자신감 문제로만 해석하지 않고, 장벽을 이유로 학생의 선택지를 미리 줄이지 않습니다. 입시 중심 교육·경제적 어려움 같은 <strong>구조적 장벽은 제도적인 지원이 함께 필요</strong>합니다.</p></section><section class="topic" id="s16"><h2><span class="num">3</span> 학교 현장에서의 진로상담 개입 과정</h2><div class="meta"><span class="tag">[발표 p.69~90]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>고1 학생 하준이의 5단계 진로상담과 4C를 활용한 학교 안팎의 지원.</div><h3 id="s17">학교 진로상담의 특성<span class="tag">[발표 p.70~73]</span></h3><ul>
+<li><strong>생활지도의 관점</strong>: 생활지도 정의는 <strong>"개인 스스로 자신과 자신이 처한 세계를 이해하고, 나아가 문제를 해결할 수 있는 능력을 함양하도록 조력하는 과정"</strong>입니다. 도움·치료·예방을 모두 포함하므로 진로상담도 이미 생긴 문제 해결만이 목적이 아닙니다("해결을 넘어, 발달과 예방까지"). 근본 관심은 <strong>개인의 발달</strong>, 강제·강압이 아닌 <strong>협력</strong> 지향, 인간은 스스로 발달할 능력이 있고, <strong>지속적·연속적 교육 과정</strong>이라는 점입니다.</li>
+<li><strong>법적 의무</strong>: 「진로교육법」(2015) 제11조 — 학교의 장은 학생의 진로 탐색·선택을 지원하기 위해 <strong>진로상담을 제공</strong>해야 합니다.</li>
+<li><strong>학생의 필요에 따른 지원 수준</strong>: <strong>보편적 지원</strong>(학급 단위 진로교육, 진로 탐색 기회 제공) → <strong>선택적 지원</strong>(소집단 상담, 개별 상담) → <strong>집중적 지원</strong>(맞춤형 개별 지원, 전문적 연계)의 3층입니다. 대상은 아래로 갈수록 복합적·지속적 어려움이 있어 추가 도움이 필요한 학생이고, <strong>순서가 아니라 강도</strong>입니다(학생이 차례로 거쳐 가는 단계가 아니라 필요한 지원의 강도; 2-1 CIP의 준비도와 연결).</li>
+<li><strong>협력 주체</strong>: <strong>담임교사</strong>(학교생활 속에서 어려움 발견, 초기 면담, 일상적인 지원과 협력) · <strong>진로전담교사</strong>(진로 탐색·의사결정 상담, 진로교육, 진로 정보와 활동 연결) · <strong>전문상담교사·전문상담사</strong>(진로 고민과 관련된 심리·관계·학교적응 문제 상담, 필요에 따른 평가와 연계). 진로상담은 특정 교사만의 일이 아니며 기관·직함보다 <strong>학생의 필요와 담당자의 전문성</strong>을 기준으로 협력합니다(역할은 예시).</li>
+<li><strong>상담자로서 교사에게 필요한 자질</strong>: <strong>이해·존중·공감능력</strong>(학생의 입장에서 진로 고민을 이해함), <strong>자기성찰</strong>(학생에게 특정 진로를 은연중에 권하고 있지 않은지 돌아봄), <strong>관찰력</strong>(말뿐 아니라 표정·목소리 같은 비언어적 메시지도 읽음), <strong>교사로서 가치관의 정립</strong>(나의 가치관이 학생의 진로 선택에 주는 영향을 인식함). 교사의 여섯 가지 역할(교수전문가·지도자·관리자·동기촉진자·상담가·모델) 중 진로상담에서 두드러지는 것도 소개됩니다.</li>
+<li><strong>정리</strong>: 학교 진로상담은 <strong>발달과 예방을 포함</strong>하고, <strong>필요에 따라 강도를 달리하며</strong>, <strong>여러 담당자가 협력</strong>하는 과정입니다.</li>
+</ul><h3 id="s18">진로상담 개입 5단계 — 고1 하준이의 진로상담<span class="tag">[발표 p.75~85]</span></h3><p><strong>사례 개요.</strong> (발표를 위해 구성한 <strong>가상 사례</strong>이며, 이후의 상담 과정·질문·목표는 발표자가 구성한 개입안입니다.)</p>
+<ul>
+<li>2학기 <strong>과목 선택</strong>을 앞두고 <strong>담임선생님의 권유</strong>로 상담실에 왔습니다.</li>
+<li>"<strong>하고 싶은 게 없어요</strong>"라고 하지만 중학교 때부터 <strong>3년째 웹툰</strong>을 그려 왔습니다.</li>
+<li>부모님은 "<strong>안정적인 공대에 가라</strong>"고 권합니다.</li>
+<li>"그림으로는 먹고살 수 없잖아요…"(말끝을 흐림), 진로 체험 경험은 거의 없고 <strong>미술학원은 비용 부담으로 못 다님.</strong></li>
+</ul>
+<p>한 학생에게 <strong>네 가지 어려움이 함께</strong> 나타납니다. <strong>A</strong>: 부모님 기대와 자기 관심 사이에서 "하고 싶은 게 없다"고 말함 / <strong>B</strong>: "그림으로는 먹고살 수 없다", 말끝을 흐림 / <strong>C</strong>: 진로 체험이 거의 없음, 그림 관련 직업을 잘 모름 / <strong>D</strong>: 미술학원 비용 부담.</p>
+<p><strong>다섯 단계: ① 관계 형성 → ② 문제·강점·장벽 평가 → ③ 목표 합의 → ④ 맞춤형 개입과 실천 지원 → ⑤ 변화 평가와 종결·추수지도</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>할 일</th>
+<th>상담기술 · 하준 적용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 관계 형성</strong> — 권유로 온 학생에게 먼저 선택권을</td>
+<td>상담에 온 경위를 확인하고 <strong>선택권</strong>을 줌 · <strong>비밀보장과 그 예외·한계</strong> 안내 · 교사·부모가 보는 문제와 학생이 보는 문제를 구분</td>
+<td><strong>주의집중(ENCOURAGES)</strong>, <strong>경청</strong>(언어·비언어 메시지), <strong>수용</strong>(인간중심 태도의 시작). 대사 예: "선생님 권유로 오게 됐는데, 너는 이 시간을 어떻게 생각해? 오늘 이야기해도 괜찮은 부분부터 시작해 볼까?"</td>
+</tr>
+<tr>
+<td><strong>② 문제·강점·장벽 평가</strong> — 어려움만이 아니라 강점과 노력도</td>
+<td>지금의 진로 선택 문제인지 <strong>반복되는 의사결정의 어려움</strong>인지 · 정보·갈등·정서·환경 요인을 함께 평가 · 정서 상태와 사회적 지원도 함께(박정희·이은희, 2008) · A~D로 발생·유지 요인 탐색 → 학생과 함께 <strong>우선순위</strong> 결정 · <strong>강점·지지 자원·이미 해 본 노력</strong> 확인 · 검사 결과는 면담과 함께 해석</td>
+<td><strong>구체화</strong>: "하고 싶은 게 없다는 게 어떤 뜻이야?" / <strong>질문</strong>: 열린 질문 중심, <strong>'왜' 대신 '무엇·어떻게'</strong>("왜"는 추궁처럼 들릴 수 있음). <strong>하준 적용</strong>: 사실·생각·감정을 나눠 보면 — 강점은 3년간 꾸준히 그려 온 <strong>지속성</strong>과 담임의 지지, 이미 해 본 노력은 흥미검사 <strong>예술형</strong>(흥미의 단서로만 해석), 가설은 <strong>A·B가 중심, C·D가 겹침</strong>(학생과 함께 확인). <strong>유의: 안전 문제가 드러나면 단계와 관계없이 즉시 대응</strong></td>
+</tr>
+<tr>
+<td><strong>③ 목표 합의</strong> — "진로 확정"이 아니라 실행 가능한 목표</td>
+<td>학생과 합의한 <strong>구체적이고 실행 가능한 목표</strong></td>
+<td>하준 적용: ① 내가 중요하게 여기는 <strong>선택 기준 세 가지 정하기</strong> ② <strong>그림 관련 직업 세 가지 조사, 현직자 한 명 인터뷰</strong> ③ <strong>부모님과 나눌 이야기 정리하기</strong></td>
+</tr>
+<tr>
+<td><strong>④ 맞춤형 개입과 실천 지원</strong> — 매핑표대로 묶음별 개입</td>
+<td>기법을 선택하고 <strong>상담 밖에서 할 실천 과제</strong>를 정함</td>
+<td>상담기술: <strong>구체화·격려하기</strong>. 직면은 조심스럽게(① 충분한 관계 형성 ② 관찰한 사실 근거 ③ 잠정적인 표현 ④ 학생의 설명 듣기), 격려는 구체적으로("직업을 열 개나 찾아왔구나"). 직면 대사 예: "그림을 좋아하는 마음은 큰데, 그림 관련 진로는 생각하기 어렵다고 했지. 그 사이에 어떤 마음이 있는지 함께 살펴볼까?"</td>
+</tr>
+<tr>
+<td><strong>⑤ 변화 평가와 종결·추수지도</strong> — 목표와 연결된 변화 확인</td>
+<td><strong>자기이해, 선택 기준, 탐색 행동, 자기효능감</strong> 확인</td>
+<td>하준 적용: 선택 기준을 정했는지, 탐색 행동을 몇 번 했는지 처음과 비교. <strong>척도질문</strong>("지금 불안은 1~10 중 몇이야?")으로 학생 스스로 변화 확인. 상담이 끝나도 끝이 아니며 <strong>학년 말에 추수 상담</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>목표 합의 단계에서의 "다른 초점"</strong> — 같은 "하고 싶은 게 없어요"라도 <strong>평가에서 확인된 어려움</strong>에 따라 개입의 초점이 달라집니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>평가에서 확인된 어려움</th>
+<th>묶음</th>
+<th>개입의 초점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>관심은 있지만 부모님의 기대나 반대로 표현하지 못함</td>
+<td>A</td>
+<td>갈등과 감정 탐색, 보호자와의 의사소통 지원</td>
+</tr>
+<tr>
+<td>실패할 것 같아 시도하지 못함</td>
+<td>B</td>
+<td>실패에 대한 생각 검토, 작은 실천 경험</td>
+</tr>
+<tr>
+<td>관심을 탐색해 본 경험이 부족함</td>
+<td>C</td>
+<td>경험을 돌아보며 흥미·가치 탐색, 체험 과제</td>
+</tr>
+<tr>
+<td>관심 분야는 있지만 비용·기회가 부족함</td>
+<td>D</td>
+<td>현실적 제약과 지원 자원 확인, 연계</td>
+</tr>
+</tbody>
+</table></div>
+<p>→ <strong>평가가 정확해야 목표와 개입이 학생에게 맞게 잡힙니다.</strong></p>
+<p><strong>④ 묶음별 개입 (하준이에게 하는 개입)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>적용 이론</th>
+<th>하준이에게 하는 개입</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Rogers 인간중심</td>
+<td>공감과 수용으로 부모님 기대와 <strong>내 바람을 구분</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ellis·Beck</td>
+<td>"그림으로는 먹고살 수 없다"의 <strong>근거 검토(ABCDE)</strong> · <strong>흑백논리 찾기</strong>: "웹툰 작가가 아니면 그림과 무관한 일"</td>
+</tr>
+<tr>
+<td>C</td>
+<td>행동·사회학습</td>
+<td><strong>직업카드</strong>로 그림 관련 직업 찾기, <strong>현직자 인터뷰</strong>, 작은 실천 과제로 경험 쌓기</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4C</td>
+<td><strong>Coordination</strong>: 무료 방과후·지역 프로그램 연계 · <strong>Consulting</strong>: 학생 동의를 받은 뒤 부모님 상담</td>
+</tr>
+</tbody>
+</table></div><h3 id="s19">4C를 활용한 학교 안팎의 지원<span class="tag">[발표 p.86~88]</span></h3><p>학생을 지원하는 네 가지 방식, <strong>4C</strong>입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Counseling</strong></td>
+<td>개인상담, 집단상담(진로탐색·의사결정 집단)</td>
+</tr>
+<tr>
+<td><strong>Consulting</strong></td>
+<td>보호자·담임에게 학생 지원 방법 자문</td>
+</tr>
+<tr>
+<td><strong>Coordination</strong></td>
+<td>학교 안팎의 자원 조정, 의뢰, 후속 확인</td>
+</tr>
+<tr>
+<td><strong>Classroom Instruction</strong></td>
+<td>학급 단위 진로교육, 창체 진로활동과 연계(보편적 지원)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Counseling과 Consulting</strong>: 상담의 효과와 부모 지지의 방향을 함께 봅니다. 임윤자·유형근·조용선(2008)에서 <strong>10회기 진로준비 집단상담이 진로결정수준·진로준비행동을 향상</strong>시켰고, Whiston 외(2017) 메타분석은 <strong>상담자의 지지가 진로 개입의 중요한 요소</strong>임을 보였습니다. 하준이 부모님 상담은 "공대냐 그림이냐"가 아니라 <strong>어떻게 지지할지 함께 찾는 자리</strong>입니다.</li>
+<li><strong>Coordination</strong>: 연결하고 끝이 아니라 <strong>도움을 받았는지까지</strong> 봅니다. ① 필요성을 학생과 먼저 논의 → ② 공유할 정보의 범위 확인 → ③ 적합한 담당자·기관에 연결 → ④ 실제로 도움을 받았는지 <strong>후속 확인</strong>. 위기나 긴급한 지원은 5단계를 기다리지 않고 필요한 시점에 바로 이루어집니다.</li>
+</ul><h3 id="s20">상담 전 과정의 윤리와 유의점, 종합<span class="tag">[발표 p.89~90]</span></h3><p><strong>모든 단계에서 지켜야 할 다섯 가지</strong>: ① 상담 시작 시 <strong>비밀보장과 그 예외·한계</strong> 안내 ② 자문·연계 시 <strong>필요한 범위의 정보만</strong> 공유 ③ 진로 선택은 <strong>학생이 결정</strong> — 교사의 가치관을 강요하지 않음 ④ 검사 결과는 신중하게 해석하고 상담 기록을 보호 ⑤ <strong>무엇보다 안전이 최우선</strong>.</p>
+<p><strong>종합 정리 — 하나의 분석 틀로</strong>: ① 문제·강점·환경 분석(1~2 · 원인 4묶음 A~D와 진로 이론) → ② 적용 이론(3~4 · 상담이론·검사) → ③ 상담 목표 → ④ 개입·협력 계획(5단계·4C) → ⑤ 평가 지표(묶음별 변화 지표, ⑤단계 변화 평가).</p></section><section class="topic" id="s21"><h2><span class="num">4</span> 제도적·교육적·대상별 지원</h2><div class="meta"><span class="tag">[발표 p.91~116]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>제도적 지원 · 교육적 지원 · 대상별 지원을 차례로 소개한다.</div><p>슬라이드 상단 탭은 <strong>제도적 지원 · 교육적 지원 · 대상별 지원 · 한계와 개선 방향</strong>입니다.</p><h3 id="s22">제도적 지원 여섯 가지<span class="tag">[발표 p.93~105]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제도</th>
+<th>핵심 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 진로교육법</strong></td>
+<td>진로교육의 <strong>법적 근거</strong>. 모든 학생이 소질과 적성에 맞는 진로교육을 받을 <strong>권리</strong> 보장. 주요 내용: 진로수업 · 진로심리검사 · 상담 · 직업정보 제공 · 진로체험. <strong>학교는 진로상담을 제공해야 함.</strong> 사회적 배려 학생 정책은 국가·지자체의 책무.</td>
+</tr>
+<tr>
+<td><strong>② 진로체험지원센터</strong></td>
+<td><strong>2025년 기준 전국 219개 운영.</strong> 예) 중학교의 의료 분야 체험 — 병원 섭외·설계·안전관리를 센터가 지원. 센터의 역할: 체험처 발굴 · 프로그램 개발 · 학교–체험처 매칭 · 품질·안전 관리 · 지역사회 협력 · 교사 연수·컨설팅. <strong>진로체험 3유형</strong>: 현장직업체험형 · 직업실무체험형 · 현장견학형.</td>
+</tr>
+<tr>
+<td><strong>③ 꿈길 진로체험망</strong></td>
+<td>'꿈꾸는 아이들의 길라잡이' — <strong>교육부 진로체험 정보 플랫폼.</strong> 1단계 체험처: 프로그램 등록 → 2단계 진로체험지원센터: 확인·승인 → 3단계 학교: 관심 분야·일정 맞춰 검색·신청 → 4단계 일정 확정·체험 운영. 주요 기능: 검색·신청 및 매칭, 품질관리(안전도·만족도), 운영 실적 관리.</td>
+</tr>
+<tr>
+<td><strong>④ 꿈드림</strong></td>
+<td><strong>학교 밖 청소년 지원</strong>(일반적으로 9~24세). 학교를 그만두었거나 진학하지 않은 청소년 대상. 상담(진로·학업·심리·대인관계, 심리검사) · 교육(검정고시·진학 정보·학교 복귀) · 진로·직업체험(적성검사·현직자 강연·견학) · 자립·취업(자격증·직업훈련·인턴십). 청소년 1388 센터 안내 → 지역 꿈드림센터 문의 → 초기 상담(목표 설정) → 프로그램 참여.</td>
+</tr>
+<tr>
+<td><strong>⑤ 자유학기제</strong></td>
+<td><strong>중학교 · 진로 '탐색'.</strong> 시험 부담↓ → 토론·프로젝트·진로 탐색, 지정된 학기 중심 운영. 목적: 자기 이해·진로 탐색·학습 동기·자기주도성. 활동: 주제 선택·예술·체육·참여형 수업(예: 과학 — 기후변화 원인 조사 → 해결방안 발표). <strong>지필시험은 줄어도 평가는 계속</strong>: 관찰·수행·포트폴리오·자기성찰.</td>
+</tr>
+<tr>
+<td><strong>⑥ 고교학점제</strong></td>
+<td><strong>고등학교 · 진로 '설계'.</strong> <strong>2025학년도 입학생부터 전면 적용.</strong> 진로·적성에 따라 과목 선택 → 학점 취득·누적. 이수 기준: <strong>수업 출석 3분의 2 이상, 학업성취율 40% 이상(공통과목).</strong> 졸업: <strong>3년간 최소 192학점.</strong> 흐름: 교육과정 편성 → 진로·학업 설계 → 수강 신청 → 수업·평가 → 과목 이수 → 학점 누적·졸업.</td>
+</tr>
+</tbody>
+</table></div><h3 id="s23">교육적 지원 여섯 가지<span class="tag">[발표 p.106~114]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>지원</th>
+<th>핵심 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 진로 교육 수업</strong></td>
+<td>자기 이해 → 진로 결정까지 <strong>단계적 지도</strong>: ① 자기 이해(흥미·적성·강점·가치관) ② 직업 이해(업무·근무환경·능력·자격) ③ 진로 의사결정(대안 비교·선택 기준) ④ 진로 준비(목표·정보 탐색·계획). 운영 예: 진로와 직업 교과 · 교과 연계 프로젝트 · 진로의 날 · 진로 캠프 · 직업인 강연.</td>
+</tr>
+<tr>
+<td><strong>② 진로 심리 검사</strong></td>
+<td><strong>커리어넷 · 중·고등학생용 5종</strong>: 흥미(어떤 분야에 흥미가 있는가) · 적성(어떤 능력에 강점이 있는가) · 가치관(안정성·성취·자율성) · 진로성숙도(탐색·결정 준비 정도) · 진로개발역량(탐색·준비 역량). 응답 → 결과 확인 → 강점 탐색 → 필요하면 교사·상담자와 함께 해석.</td>
+</tr>
+<tr>
+<td><strong>③ 개별 진로 상담</strong></td>
+<td>진로교육법: 학교는 진로상담 제공. 진로상담 = <strong>정보 제공 + 조언·지도.</strong> 경로: 진로전담교사 개별 상담 · 담임·관련 교사 지도 · 교육청·지역 진로교육기관 · 온라인 상담(커리어넷).</td>
+</tr>
+<tr>
+<td><strong>④ 직업체험 및 멘토링</strong></td>
+<td>실제 업무 환경·직업인 경험, 듣기에서 그치지 않고 <strong>직접 경험</strong>: 현장 방문 · 직업인과의 대화 · 견학·체험 · 진로캠프·특강. 제도적 지원(진로체험지원센터·꿈길)과 연결.</td>
+</tr>
+<tr>
+<td><strong>⑤ 진로·학업설계</strong></td>
+<td>진로전담교사·교과 교사 지도 <strong>5단계</strong>: ① 진로 목표 설정 ② 경로 분석(학력·자격·역량·경험) ③ 학업 계획(교과목 선택) ④ 활동 계획(독서·프로젝트·동아리·체험) ⑤ 진행 상황 점검.</td>
+</tr>
+<tr>
+<td><strong>⑥ 온라인 진로교육</strong></td>
+<td>직접 참여가 어려운 학생도 정보 접근: <strong>커리어넷</strong>(직업·학과 정보, 검사, 상담) · <strong>주니어 커리어넷</strong>(어린 학생의 흥미·적성 탐색) · <strong>함께학교</strong>(중3·고등학생 진로·학업 설계, 과목 선택 컨설팅). 함께학교 컨설팅은 신청서(학교·학년·고민·관심 학과) → 컨설팅 결과서(학생부 전략·대입 유의점).</td>
+</tr>
+</tbody>
+</table></div><h3 id="s24">대상별 지원<span class="tag">[발표 p.115~116]</span></h3><p>학생의 상황에 따라 필요한 지원이 다릅니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>대상</th>
+<th>주요 지원</th>
+<th>기대 효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>진로를 정하지 못한 학생</td>
+<td>진로심리검사 · 개별 상담 · 직업체험</td>
+<td>자기 이해와 진로 탐색</td>
+</tr>
+<tr>
+<td>경제적 어려움이 있는 학생</td>
+<td>공공 진로체험 · 교육복지 · 지역사회 지원</td>
+<td>탐색 기회 격차 완화</td>
+</tr>
+<tr>
+<td>장애 학생</td>
+<td>개인 특성 맞춤 진로교육 · 진로·직업 지원</td>
+<td>적합한 진로 탐색과 진로개발</td>
+</tr>
+<tr>
+<td>학교 밖 청소년</td>
+<td>꿈드림: 상담 · 학업 복귀 · 직업체험 · 취업</td>
+<td>교육 기회와 사회 진출</td>
+</tr>
+<tr>
+<td>진로 결정에 불안이 큰 학생</td>
+<td>학교 상담 · 청소년상담복지센터 등</td>
+<td>불안 완화 · 의사결정 지원</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic" id="s25"><h2><span class="num">5</span> 현행 지원 체계의 한계와 개선 방향</h2><div class="meta"><span class="tag">[발표 p.117~121]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>현행 지원 체계의 한계를 표로 짝지어 개선 방향을 제시한다.</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>한계</th>
+<th>설명</th>
+<th>개선 방향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 지역 간 체험 기회 격차</strong></td>
+<td>산업체·대학 차이, 이동거리·교통비</td>
+<td>온라인 멘토링 · 인접 지역 공동 프로그램 · 대면 체험 병행</td>
+</tr>
+<tr>
+<td><strong>② 입시 중심 교육</strong></td>
+<td>성적·진학 집중 → 탐색 기회 부족</td>
+<td>일회성 행사 대신 학년별 교육과정 연계</td>
+</tr>
+<tr>
+<td><strong>③ 개인별 맞춤 상담 부족</strong></td>
+<td>학생마다 필요한 지원이 다름</td>
+<td>검사 + 상담·체험·지속 점검 · 인력·시간 여건 개선</td>
+</tr>
+<tr>
+<td><strong>④ 학교·가정·지역 연계 부족</strong></td>
+<td>가정 기대 ↔ 학생 희망</td>
+<td>학부모 정보 제공 · 학생 선택 존중 · 기관 간 협력</td>
+</tr>
+<tr>
+<td><strong>⑤ 실효성 평가</strong></td>
+<td>참여 횟수·만족도 중심</td>
+<td>역량 변화 확인 · 다음 프로그램에 반영</td>
+</tr>
+<tr>
+<td><strong>⑥ 정보 접근성</strong></td>
+<td>서비스를 모르거나 이용 환경 부족</td>
+<td>디지털·이동·비용 고려 · 취약 청소년 적극 안내</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>마무리</strong>: 제도는 갖춰져 있지만 <strong>모든 학생에게 실제로 닿게 하는 것이 과제</strong>입니다 — 지역 격차 축소 · 맞춤 상담 · 학교·가정·지역 협력 강화 · 효과의 지속적 점검. <strong>예비 교사로서: 학생 한 명 한 명이 지원을 알고 활용하도록 연결하기.</strong></p></section><section class="topic" id="s26"><h2><span class="num">6</span> 사례 분석 ① 〈죽은 시인의 사회〉와 〈빌리 엘리어트〉</h2><div class="meta"><span class="tag">[발표 p.122~142]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>부모가 원하는 진로 vs 학생이 원하는 진로, 사회·경제적 환경의 영향을 두 작품으로 본다.</div><p>두 사례의 주제는 <strong>"부모가 원하는 진로 vs 학생이 원하는 진로"</strong>와 <strong>"사회 &amp; 경제적 환경 영향"</strong>입니다 <span class="cite">(발표 p.123)</span>.</p><h3 id="s27">죽은 시인의 사회<span class="tag">[발표 p.124~131]</span></h3><p><strong>작품 소개</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>배경 및 환경</th>
+<th>닐 페리(Neil Perry)</th>
+<th>페리 선생(닐의 아버지)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>웰튼 아카데미</strong>: 전통, 명예, 규율, 최고의 <strong>4대 지침</strong> 명문 사립고. 명문대 진학만이 유일한 교육 목표인 <strong>통제적 환경</strong>.</td>
+<td>우수한 학업 성적과 리더십을 갖춘 우등생. <strong>연극</strong>에 강한 열정을 느끼고 무대에서 자신의 진짜 자아를 발견함.</td>
+<td>아들의 <strong>의대 진학만을 강요</strong>하는 권위주의적 부모. 닐의 연극 활동을 발견하자 <strong>군사학교 전학</strong>을 통보함.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>닐의 진로 문제와 이론 연결</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>닐의 진로 문제</th>
+<th>연결 이론</th>
+<th>분석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 개인의 흥미 vs 부모의 기대</strong> — 연극에 대한 순수한 열정과 아버지가 주입한 안정적 성공의 기준이 강하게 충돌함</td>
+<td><strong>인간중심 상담</strong></td>
+<td><strong>가치의 조건화</strong>: 아버지의 조건부 긍정적 존중을 내면화, 자기개념과 경험의 불일치. (우측 "선행 연구 분석 매핑" 칸은 슬라이드에 "국내 선행 연구 분석 매핑"이라고만 적혀 있음)</td>
+</tr>
+<tr>
+<td><strong>2. 진로 선택 자율성의 결여</strong> — 자신의 의견을 수용받은 경험이 없어, 거절과 처벌에 대한 두려움으로 솔직한 의사 표현이 어려움</td>
+<td><strong>인지적 정보처리이론(CIP) &amp; 사회인지진로이론(SCCT)</strong></td>
+<td><strong>역기능적 진로사고</strong>: 진로사고검사 하위 영역 중 부모와 의견 충돌에서 비롯된 <strong>수행 불안</strong>. <strong>인지적 오류</strong>: 흑백논리 &amp; 임의적 추론 작용. <strong>당위적 사고</strong> 및 <strong>맥락적 장벽과 지지자</strong>: 아버지의 조건부 긍정적 존중 내면화, 자기개념과 경험의 불일치(슬라이드의 이 두 칸은 같은 문구가 반복되어 있음).</td>
+</tr>
+<tr>
+<td><strong>3. 주변의 지지체계 및 대처 자원의 부족</strong> — 가정 내 도움을 받을 환경이 마련되어 있지 않음</td>
+<td><strong>학교 현장 진로상담 5단계</strong></td>
+<td><strong>STEP 1-2 관계 형성 및 평가 → STEP 3 목표 합의 → STEP 4 맞춤 개입 → STEP 5 &amp; 4C: 보호자 자문 &amp; 위기 개입</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>교육적 시사점</strong>: ▶ 진로 교육은 단순한 직업 정보 제공을 넘어설 것 ▶ <strong>부모 대상 진로 교육 및 자문의 활성화</strong> ▶ <strong>조기 발견과 다층적 지지체계 구축</strong>.</p><h3 id="s28">빌리 엘리어트<span class="tag">[발표 p.132~140]</span></h3><p><strong>작품 소개</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>배경 및 환경</th>
+<th>빌리 엘리어트(Billy Elliot)</th>
+<th>아버지 &amp; 지역 사회</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1980년대 영국 탄광 파업</strong> 장기화로 가계 생계가 극도로 위협받음. 남성 중심의 거친 보수적 문화.</td>
+<td><strong>11세 소년.</strong> 권투 교실에서 우연히 접한 <strong>발레</strong>에 강한 열정과 천재적 재능.</td>
+<td>"남자는 권투, 발레는 여자나 하는 것" — <strong>성역할 고정관념.</strong> 빌리의 발레 레슨을 강하게 반대.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>빌리의 진로 문제와 이론 연결</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>빌리의 진로 문제</th>
+<th>연결 이론</th>
+<th>분석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 사회적 성역할 고정관념에 의한 진로 제한</strong> — "남성다운 활동(권투)"과 "여성적인 활동(발레)"이라는 사회적 편견이 개인 적성 탐색을 가로막음</td>
+<td><strong>제한-타협 이론</strong>(Gottfredson)</td>
+<td><strong>성역할 지향 단계(6~8세)</strong>, <strong>사회적 가치 지향 단계(9~13세)</strong>를 제시(슬라이드에는 단계 이름과 연령만 적혀 있음).</td>
+</tr>
+<tr>
+<td><strong>2. 경제적 환경에 따른 맥락적 장벽</strong> — 탄광 파업이라는 극심한 경제적 빈곤으로 인해 재능을 지속 발전시킬 교육적 기회가 제한됨</td>
+<td><strong>사회인지진로이론(SCCT)</strong></td>
+<td><strong>맥락적 장벽</strong>: 경제적 결핍은 목표를 행동으로 옮기지 못하게 막는 <strong>강력한 환경적 장벽</strong>으로 작용.</td>
+</tr>
+<tr>
+<td><strong>3. 우연한 경험을 통한 적성 발굴 및 반전</strong> — 처음부터 계획된 목표가 아닌, 체육관 우연한 접촉과 지지적 교사를 통해 <strong>자기효능감</strong>을 형성함</td>
+<td><strong>계획된 우연 &amp; 사회학습이론</strong>(Krumboltz)</td>
+<td><strong>계획된 우연</strong>: 권투장에 갔다 우연히 발레를 만난 경험을 <strong>호기심과 융통성</strong>으로 주체적 진로 기회로 전환. <strong>대리 경험 &amp; 성공 경험</strong>: 윌킨슨 선생이라는 <strong>역할모델(대리 경험)</strong>과 고난도 동작을 습득해 나가는 <strong>성취 경험</strong>이 진로 효능감을 폭발시킴.</td>
+</tr>
+<tr>
+<td>개입 및 자원 연계</td>
+<td><strong>구체화 질문 &amp; 부모 이해</strong></td>
+<td>"발레를 할 때 어떤 기분이 드는가?"라는 질문으로 목표를 <strong>구체화</strong>. 아버지를 비난하기보다 <strong>생계 불안을 다루고 무대를 직접 보여 주어 지지자로 변화</strong>시킴. <strong>공공 제도 및 자원 연계</strong>: 현대 학교에서는 <strong>자원 연계(Coordination)</strong>를 통해 경제적 장벽을 시스템으로 해소해야 함.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>교육적 시사점</strong>: ▶ <strong>성별에 따른 직업 고정관념 해소</strong> ▶ <strong>경제 소외 학생을 위한 교육 기회 확대</strong> ▶ <strong>교사의 조력자 및 잠재력 발굴자 역할</strong>.</p><h3 id="s29">두 사례 비교와 결론<span class="tag">[발표 p.141~142]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>비교 기준</th>
+<th>죽은 시인의 사회</th>
+<th>빌리 엘리어트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>갈등 원인</strong></td>
+<td>부모와의 갈등</td>
+<td>사회적 규범 및 경제적 제약</td>
+</tr>
+<tr>
+<td><strong>주변인</strong></td>
+<td>키팅 교사의 지지 vs 부모의 일방적 억압</td>
+<td>윌킨슨 교사의 개입 &amp; 아버지의 <strong>지지자 전환</strong></td>
+</tr>
+<tr>
+<td><strong>결과</strong></td>
+<td><strong>부모 자문의 결정적 부재</strong></td>
+<td><strong>자원 연계를 통한 환경 극복</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>결론 슬라이드는 <strong>상담 · 자문 · 연계</strong> 세 단어로 요약됩니다.</p></section><section class="topic" id="s30"><h2><span class="num">7</span> 사례 분석 ② 〈굿 윌 헌팅〉과 〈SKY 캐슬〉</h2><div class="meta"><span class="tag">[발표 p.143~163]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>상담이 원활했던 사례(굿 윌 헌팅)와 상담에서 있어선 안 되는 사례(SKY 캐슬)를 비교한다.</div><p><strong>비교의 틀</strong>: ① 〈굿 윌 헌팅〉은 <strong>상담이 원활하게 이루어진 사례</strong>, ② 〈SKY 캐슬〉은 <strong>상담에서 절대로 이루어지면 안 되는 사례</strong>입니다. 두 작품을 통해 <strong>상담자로서 가져야 할 자세와 가져선 안 되는 자세</strong>를 비교합니다 <span class="cite">(발표 p.144)</span>.</p><h3 id="s31">굿 윌 헌팅<span class="tag">[발표 p.145~152]</span></h3><ul>
+<li><strong>작품 소개</strong>: 수학을 비롯한 여러 분야에서 <strong>천재적 재능</strong>, 어린 시절 <strong>학대와 유기</strong> 경험, 현재는 <strong>MIT 청소부</strong>로 일하며 폭력 사건에 자주 연루, <strong>램보 교수의 권유로 숀과 상담</strong>을 시작.</li>
+<li><strong>윌의 진로 문제</strong>: <strong>표면적 문제</strong>는 좋은 능력을 가졌으나 진로를 정하지 않고 <strong>회피</strong>한다는 것이고, <strong>내면의 문제</strong>는 <strong>버림받을지 모른다는 두려움과 낮은 자기가치감</strong>입니다. → <strong>정보 부족보다 정서적 방어가 진로 회피에 악영향</strong>을 줍니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>이론</th>
+<th>분석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정신분석적 상담</strong> — 무의식의 영향 · 자기방어</td>
+<td>학대·유기 경험이 관계에 대한 <strong>불신</strong>으로 이어짐 / 인정받고 가까워지는 일을 <strong>상처의 가능성</strong>과 연결함 / 진로 기회와 친밀한 관계를 <strong>회피</strong>함. <strong>자기방어</strong>: 회피(친밀한 관계에서 상처받을 가능성을 차단), <strong>전이</strong>(과거 관계의 불신을 숀에게 투영), <strong>역전이</strong>(숀이 자신의 상실 경험에 격한 반응).</td>
+</tr>
+<tr>
+<td><strong>정신분석적 상담 — 상담의 의미</strong></td>
+<td>숀은 윌의 도발에 <strong>역전이를 일으킨 후에도 관계를 끊지 않음</strong> → 윌의 "결국 버려질 것"이라는 예상이 빗나감 → <strong>신뢰 관계가 상담 지속의 기반</strong>이 됨.</td>
+</tr>
+<tr>
+<td><strong>인간중심적 상담</strong></td>
+<td><strong>자기개념의 실제 경험의 불일치</strong>: "나는 사랑받을 가치가 없다"는 자기개념 ↔ 주변 사람들의 실제 애정과 지지. 숀의 상담태도: <strong>진실성</strong>(자신의 상실 경험을 솔직하게 나눔), <strong>공감적 이해</strong>(윌을 천천히 받아들여 주고 이해함), <strong>무조건적 긍정적 존중</strong>(조롱과 공격에도 윌을 포기하지 않음). ▶ 상담자는 내담자를 평가하거나 재촉하기보다 <strong>내담자가 자신을 이해하도록 돕는다.</strong></td>
+</tr>
+<tr>
+<td><strong>인지치료이론</strong></td>
+<td><strong>A 선행사건</strong>: 진로 기회가 주어짐 / 연인이 함께 떠나자고 제안 → <strong>B 신념</strong>: "진짜 나를 알면 떠날 것이다", "나는 가까워질 자격이 없다", "사람들은 결국 나를 떠난다" → <strong>C 결과</strong>: 불안과 분노, 관계 단절 및 기회 회피. <strong>Ellis의 관점</strong>: 절대적이고 경직된 신념이 정서적·행동적 문제를 유발. <strong>Beck의 관점</strong>: "사람들은 결국 나를 떠난다"는 역기능적 인지도식.</td>
+</tr>
+<tr>
+<td><strong>상담 기술</strong></td>
+<td><strong>주의집중</strong>(도발에도 자리를 지키고 대화를 이어 감), <strong>경청</strong>(조롱과 지식 과시 아래의 진짜 감정을 파악), <strong>구체화</strong>(일반적인 말에서 질문을 통해 실제 경험과 감정을 탐색).</td>
+</tr>
+<tr>
+<td><strong>상담의 한계</strong></td>
+<td><strong>감정적 대응</strong>(상담자의 역전이가 과도하게 드러남), <strong>신체 접촉</strong>(감정이 과다해져서 폭력을 휘두르게 됨), <strong>책임의 구분</strong>(내담자를 존중하는 것과 행동의 책임을 면제하는 것은 구분돼야 함).</td>
+</tr>
+</tbody>
+</table></div><h3 id="s32">SKY 캐슬<span class="tag">[발표 p.153~160]</span></h3><ul>
+<li><strong>작품 소개</strong>: 입시 명문가 부모들이 모여 사는 공간, 자녀의 <strong>서울대 의대 합격</strong>을 둘러싼 경쟁, <strong>한서진</strong>은 입시 코디네이터 <strong>김주영</strong>에게 의존, 학생의 삶을 둘러싼 갈등과 비극이 발생.</li>
+<li><strong>진로 문제</strong>: <strong>목표의 고정</strong>(학생의 탐색 이전에 목표가 결정됨), <strong>정서 억압</strong>(감정보다 합격을 우선시함), <strong>통제적 관계</strong>(학생의 불안을 자극해 의존을 높임). → <strong>학생은 진로의 주체가 아니라 성과를 관리받는 대상</strong>으로 취급됩니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>이론</th>
+<th>분석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정신분석적 상담</strong></td>
+<td><strong>부모의 투사</strong>: 부모의 사회적 지위와 성취 욕구가 자녀에게 투영됨, 자녀의 실패를 부모 자신의 실패로 느낌, 진로 결정의 주체가 자녀가 아닌 부모 중심. <strong>상담가의 역전이</strong>: 김주영의 가족사와 자녀 관련 비극, 자신의 상처와 욕구를 학생에게 투영할 가능성, 미해결 문제가 개입에 영향을 줄 위험. <strong>그 외 방어기제</strong>: <strong>억제</strong>(예서는 자신의 불편한 감정을 안으로 숨김), <strong>부인</strong>(캐슬의 주민들은 입시 경쟁의 부작용을 외면). 인물들의 불안과 갈등이 누적됨.</td>
+</tr>
+<tr>
+<td><strong>인간중심적 상담</strong></td>
+<td><strong>가치조건</strong>(성적과 합격에 따라 인정받는 조건적 사랑), <strong>자기개념</strong>(성취가 자신의 가치라는 믿음), <strong>불일치</strong>(실제 감정·욕구와 부모의 기대 사이의 갈등), <strong>상담 태도</strong>(진실성·공감·무조건적 존중의 <strong>부재</strong>). ▶ 학생의 가치를 성취 결과와 동일시하는 사고가 불안과 압박을 키움.</td>
+</tr>
+<tr>
+<td><strong>인지치료이론</strong></td>
+<td><strong>A</strong>: 서울대 의대 진학 압박과 시험지 확보 기회 → <strong>B</strong>: "반드시 서울대 의대에 가야 한다. 실패하면 내 인생은 끝이다." → <strong>C</strong>: 시험지 유출이라는 부정행위를 선택하고 이를 정당화함. 비합리적 신념(서울대 의대가 아니면 실패), <strong>흑백 논리</strong>(합격이 아니면 모든 것이 실패), <strong>과잉일반화</strong>(한 번의 점수 하락을 인생 전체의 실패로 해석). <strong>문제점: 김주영은 역기능적 신념을 없애기보단 오히려 이용</strong>하고 있음.</td>
+</tr>
+<tr>
+<td><strong>행동주의적 상담</strong></td>
+<td><strong>조작적 조건형성</strong>(성적과 합격에 따라 인정과 보상이 달라짐, 외적 보상이 학습 동기를 지배, 성취 중심 행동이 강화되는 환경), <strong>부적 강화와 벌</strong>(코디 지시를 따를 때 불안이 일시적으로 감소 → 불안 감소를 통해 의존행동을 강화할 가능성, 압박과 벌의 남용은 진로 탐색 행동을 위축), <strong>사회학습이론</strong>(부모와 주변 학생의 성취 중심 행동 관찰, 성적만을 추구하는 태도를 모방, 부정적 학습 환경 반복·확산).</td>
+</tr>
+<tr>
+<td><strong>상담 기술</strong></td>
+<td>학생에게 필요한 상담: 학생의 언어·비언어적 신호에 <strong>주의집중</strong>, 감정과 경험을 판단 없이 <strong>경청</strong>, <strong>개방형 질문</strong>으로 진로 욕구와 가치 탐색, 학생이 자신의 상황을 구체적으로 표현하도록 지원. 작중 <strong>통제적 개입</strong>: 학생의 긴장·불안·무기력을 충분히 살피지 않음, 성적과 결과 중심의 질문, 학생의 감정보다 계획 이행을 우선, 신뢰를 형성하기보다 <strong>의존을 높이는 관계</strong>.</td>
+</tr>
+</tbody>
+</table></div><h3 id="s33">두 사례 비교와 결론<span class="tag">[발표 p.161~162]</span></h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>비교 기준</th>
+<th>굿 윌 헌팅</th>
+<th>SKY 캐슬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>진로 결정</strong></td>
+<td>스스로 선택</td>
+<td>외부에서 강요</td>
+</tr>
+<tr>
+<td><strong>상담 관계</strong></td>
+<td>신뢰와 공감</td>
+<td>통제와 의존</td>
+</tr>
+<tr>
+<td><strong>학생의 감정</strong></td>
+<td>이해하고 수용</td>
+<td>억압하고 무시</td>
+</tr>
+<tr>
+<td><strong>상담의 방향</strong></td>
+<td>자기이해와 성장</td>
+<td>성취와 결과 중심</td>
+</tr>
+<tr>
+<td><strong>주요 결과</strong></td>
+<td>자기결정권 회복</td>
+<td>심리적 갈등 심화</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>결론 — 예비 교사로서 필요한 태도</strong>: ① 학생의 성적과 능력만으로 진로를 판단하지 않기 ② 학생의 감정과 개인적 특성을 이해하고 <strong>선택권 존중</strong>하기 ③ 학생을 지지하되 <strong>행동에 대한 책임</strong>도 함께 다루기. ▶ <strong>"진로 상담은 학생의 미래를 대신 결정하는 것이 아니라, 스스로 결정하도록 돕는 과정이다."</strong></p></section><section class="topic cmp" id="s34"><h2><span class="num">≠</span> 비교 · 네 가지 이해 이론 — 무엇을 설명하는가</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>이론</th>
+<th>한 줄 질문</th>
+<th>핵심 개념</th>
+<th>진로 문제 해석</th>
+<th>한계(슬라이드)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Holland</strong></td>
+<td>무엇이 맞는가</td>
+<td>성격(흥미)·환경 6유형(RIASEC), 일치</td>
+<td>변별성·정체성·직업 정보 부족</td>
+<td>진로 발달 과정과 환경적 장벽을 충분히 다루지 못함</td>
+</tr>
+<tr>
+<td><strong>Super</strong></td>
+<td>어떤 과업을 해야 하는가</td>
+<td>자기개념, 5단계, 탐색기 과업, 진로성숙도</td>
+<td>진로미결정은 자연스러움, 문제는 탐색 기회·준비 부족</td>
+<td>연령 중심, 믿음·장벽 설명 못함</td>
+</tr>
+<tr>
+<td><strong>SCCT</strong></td>
+<td>왜 행동하지 못하는가</td>
+<td>자기효능감·결과기대·목표·맥락적 지지·장벽</td>
+<td>효능감 저하, 장벽, 지지 부족</td>
+<td>결정 과정 자체에서 막히는 경우</td>
+</tr>
+<tr>
+<td><strong>CIP</strong></td>
+<td>어디서 막히는가</td>
+<td>세 영역 피라미드, CASVE, 역기능적 진로사고(CTI)</td>
+<td>의사결정 혼란·수행 불안·외적 갈등</td>
+<td>(슬라이드에 한계 항목 없음)</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic cmp" id="s35"><h2><span class="num">≠</span> 비교 · 네 가지 개입 접근</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>접근</th>
+<th>초점</th>
+<th>대표 기법</th>
+<th>짝지은 묶음</th>
+<th>한계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>인간중심(Rogers)</strong></td>
+<td>가치의 조건, 자기개념</td>
+<td>진실성·공감·무조건적 긍정적 존중</td>
+<td>A</td>
+<td>정보·기술 제공이 약함, 교사는 평가자이기도 함</td>
+</tr>
+<tr>
+<td><strong>Ellis(합리적 정서치료)</strong></td>
+<td>비합리적 신념(당위적 사고)</td>
+<td>ABCDE, 세 가지 논박</td>
+<td>B</td>
+<td>직면 부담, 순간의 생각·사고 오류를 구체적으로 다루기 어려움</td>
+</tr>
+<tr>
+<td><strong>Beck(인지치료)</strong></td>
+<td>자동적 사고·인지도식·인지적 오류</td>
+<td>AFROG, 네 가지 질문, 생각 기록</td>
+<td>B</td>
+<td>기록·분석 부담, 생각만으로는 부족</td>
+</tr>
+<tr>
+<td><strong>행동주의·사회학습(Bandura)</strong></td>
+<td>학습·강화·관찰·효능감 원천</td>
+<td>강화, 모델링, 기술훈련, 이완</td>
+<td>C</td>
+<td>내면 갈등 약함, 외적 강화 의존</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic warn" id="s36"><h2><span class="num">!</span> 헷갈리는 점</h2><div class="summary"><span class="lbl">한 줄 요약</span>비슷해서 헷갈리는 개념을 짝지어 한 번 더 구분해 두는 곳이야.</div><div class="warnlist"><ul>
+<li><strong>진로미결정 자체는 문제가 아닙니다.</strong> 탐색기(고등학생) 학생이 아직 정하지 못한 것은 자연스러운 모습이고, 문제는 탐색 과업을 수행할 <strong>기회와 준비가 부족한 것</strong>입니다.</li>
+<li><strong>CASVE의 '실행'과 CIP 피라미드의 '실행처리'는 다른 개념입니다.</strong> 전자는 계획을 행동으로 옮기는 단계, 후자는 생각을 점검하는 <strong>메타인지</strong>입니다.</li>
+<li><strong>Holland 검사 결과는 정답이 아니라 흥미의 단서</strong>입니다. 변별성이 낮으면 검사를 반복하기보다 경험의 폭을 먼저 넓힙니다.</li>
+<li><strong>무조건적 존중 ≠ 막연한 칭찬·무조건적 동의.</strong> 선택이 옳다는 뜻이 아니라 학생이라는 사람 자체를 존중하는 것입니다.</li>
+<li><strong>부모님의 기대 자체가 문제는 아닙니다.</strong> 문제는 존중이 <strong>조건부</strong>로 느껴지고 학생이 자기 경험을 부정하게 될 때입니다.</li>
+<li><strong>논박(Ellis)은 관계 형성 뒤에 합니다.</strong> 논박이 학생에게 공격으로 느껴질 수 있어 친밀한 관계가 반드시 먼저입니다.</li>
+<li><strong>지원 3층은 '단계'가 아니라 '강도'입니다.</strong> 보편·선택·집중 지원은 학생이 차례로 거쳐 가는 순서가 아닙니다.</li>
+<li><strong>'왜'로 묻기보다 '무엇·어떻게'로 묻습니다.</strong> "왜"는 추궁처럼 들릴 수 있습니다.</li>
+<li><strong>발표의 하준이는 가상 사례입니다.</strong> 상담 과정·질문·목표는 발표자가 구성한 개입안입니다. 원인 4묶음 A~D도 발표를 위한 재분류입니다.</li>
+<li><strong>〈굿 윌 헌팅〉은 '잘 된 사례'이지만 한계도 있습니다.</strong> 상담자의 역전이가 과도하게 드러나 신체 접촉·폭력으로 이어졌고, 존중과 책임 면제는 구분해야 합니다.</li>
+</ul></div></section><section class="topic recap" id="s37"><h2><span class="num">✓</span> 한눈에 정리</h2><div class="summary"><span class="lbl">한 줄 요약</span>이번 주 내용을 시험 전에 훑어볼 수 있게 줄여 둔 목록이야.</div><div class="recap"><ul>
+<li>진로설계 = 적성·흥미·능력·가치관 → 탐색 → 목표 설정 → 구체적 계획. 청소년기 진로 상담의 목적: 학생 자아실현 + 국가 경쟁력.</li>
+<li>원인 네 묶음: <strong>A</strong> 자기이해·자율적 선택 / <strong>B</strong> 경직된 진로신념·선택 불안 / <strong>C</strong> 탐색 경험·정보 부족·낮은 자기효능감 / <strong>D</strong> 환경적 장벽.</li>
+<li>이해 이론: Holland(무엇이 맞는가) · Super(어떤 과업) · SCCT(왜 행동하지 못하는가) · CIP(어디서 막히는가).</li>
+<li>개입 접근: 인간중심(A) · Ellis·Beck(B) · 행동주의·사회학습(C) · 상담+학교 안팎 협력(D).</li>
+<li>Ellis: ABCDE, 세 기준(융통성·현실성·기능적 유용성) = 세 논박(논리적·경험적·실용적). Beck: 자동적 사고·인지도식, 인지적 오류 6가지, AFROG.</li>
+<li>SCCT 자기효능감 4원천: 성취 경험 · 대리 경험 · 언어적 설득 · 생리적·정서적 상태.</li>
+<li>학교 진로상담: 보편·선택·집중 지원, 담임·진로전담교사·전문상담교사 협력, 개입 5단계(관계 형성 → 평가 → 목표 합의 → 맞춤형 개입 → 평가·종결·추수), 4C(Counseling·Consulting·Coordination·Classroom Instruction).</li>
+<li>제도적 지원 6가지: 진로교육법 · 진로체험지원센터 · 꿈길 · 꿈드림 · 자유학기제 · 고교학점제. 교육적 지원 6가지: 진로 교육 수업 · 진로 심리 검사 · 개별 상담 · 직업체험·멘토링 · 진로·학업설계 · 온라인 진로교육.</li>
+<li>한계 6가지: 지역 격차 · 입시 중심 · 맞춤 상담 부족 · 연계 부족 · 실효성 평가 · 정보 접근성.</li>
+<li>사례: 죽은 시인의 사회(인간중심·CIP·SCCT·5단계, 부모 자문의 부재) / 빌리 엘리어트(제한-타협·SCCT·계획된 우연·사회학습, 자원 연계) / 굿 윌 헌팅(정신분석·인간중심·인지치료, 한계: 역전이·책임) / SKY 캐슬(투사·가치조건·비합리적 신념·행동주의, 통제와 의존).</li>
+<li>결론: 진로 상담은 학생의 미래를 대신 결정하는 것이 아니라 스스로 결정하도록 돕는 과정.</li>
+</ul></div></section>
+<nav class="pager" aria-label="이전·다음"><a class="pn" href="P1_1%EC%A1%B0_%ED%95%99%EC%97%85%EB%B6%80%EC%A0%81%EC%9D%91.html">← P1 학업 부적응의 심층이해</a><a class="pn mid" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음</a><a class="pn r" href="P3_3%EC%A1%B0_%EC%A0%95%EC%8B%A0%EC%9E%A5%EC%95%A0.html">P3 청소년기 정신장애 →</a></nav>
+<p class="foot">근거: 조별 발표 슬라이드(PDF). 슬라이드의 용어와 문구를 살려 개념별로 풀어 썼고, 발표자료에 없는 설명은 <b>‘보충’</b> 상자로 따로 표시했습니다. 쪽수는 PDF 쪽 번호이며, 이미지로 된 슬라이드는 직접 보고 옮겼습니다.</p>
+</main>
+</div>
+<script>(function(){
+ var toc=document.getElementById('toc'), tb=document.getElementById('tocToggle');
+ if(tb){tb.addEventListener('click',function(){var o=toc.classList.toggle('open');tb.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1100){toc.classList.remove('open');tb.setAttribute('aria-expanded','false');}});}
+ var cb=document.getElementById('citeToggle');
+ try{if(localStorage.getItem('gjsd-nocite')==='1'){document.body.classList.add('nocite');}}catch(e){}
+ function syncCite(){var n=document.body.classList.contains('nocite');cb.textContent=n?'출처 보이기':'출처 숨기기';cb.setAttribute('aria-pressed',n?'true':'false');}
+ if(cb){syncCite();cb.addEventListener('click',function(){document.body.classList.toggle('nocite');try{localStorage.setItem('gjsd-nocite',document.body.classList.contains('nocite')?'1':'0');}catch(e){}syncCite();});}
+ var links=[].slice.call(document.querySelectorAll('.toc ol:not(.wk) a'));
+ var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+ var ids=Object.keys(map).map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function onScroll(){var cur=null,y=window.scrollY+90;ids.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)cur=el.id;});
+  links.forEach(function(a){a.classList.remove('active');});if(cur&&map[cur])map[cur].classList.add('active');}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>
