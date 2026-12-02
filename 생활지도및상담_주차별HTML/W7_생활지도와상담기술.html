@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>생활지도 및 상담 · W7 생활지도 및 상담기술</title>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#1c2330; --muted:#5a6270; --line:#e2dacd;
+  --green:#1a5c44; --green2:#247556; --green-soft:#e8f4ee;
+  --navy:#1f3a68; --navy-soft:#eef3fa;
+  --gold:#8a6a12; --gold-bg:#fff6d4; --coral:#a32018; --coral-bg:#fff1ee;
+  --good:#1d7a43; --bad:#c0392b;
+  --shadow:0 1px 2px rgba(28,35,48,.06),0 8px 24px rgba(28,35,48,.06);
+  --radius:14px; --topbar-h:56px;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.72;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(ellipse at top,rgba(36,117,86,.06),transparent 50%),linear-gradient(180deg,#f7f3eb 0%,var(--bg) 200px);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green)}
+button{font-family:inherit}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:100}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:14.5px;color:var(--green);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeknav{display:none;gap:4px;align-items:center}
+.weeknav a{text-decoration:none;font-weight:700;font-size:13px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px}
+.weeknav a:hover{background:var(--green-soft)}
+.weeknav a.cur{background:var(--green);color:#fff;border-color:var(--green)}
+.weeknav a.qlink{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:4px}
+.tbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.tbtn[aria-expanded="true"]{background:var(--green-soft);border-color:#b7d8c8}
+.layout{display:block;max-width:1160px;margin:0 auto}
+.toc{display:none;position:fixed;top:var(--topbar-h);left:0;right:0;z-index:35;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--topbar-h));overflow:auto;padding:10px 14px 16px;box-shadow:var(--shadow)}
+.toc.open{display:block}
+.toc h2{margin:10px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--green-soft)}
+.toc a.active{background:var(--green);color:#fff;font-weight:700}
+.toc ol.wk a.cur{background:var(--navy-soft);font-weight:700;color:var(--navy)}
+.toc ol.wk b{color:var(--green)}
+.toc a.qa{margin-top:6px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
+main{min-width:0;padding:18px 14px 80px;max-width:860px;margin:0 auto}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .eyebrow{color:var(--green);font-weight:700;font-size:13px;margin:0 0 4px}
+.hero h1{margin:0 0 12px;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.ov p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;word-break:keep-all}
+.chip.star{border-color:#f0c0ba;background:var(--coral-bg);color:var(--coral);font-weight:700}
+.chip.ci2{border-color:#cfd8ea;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.chip.tip{border-color:#e4d08a;background:var(--gold-bg);color:var(--gold);font-weight:700}
+.chip.exm{border-color:#b7d8c8;background:var(--green-soft);color:var(--green);font-weight:700}
+.chip.warn{border-color:#f0c0ba;background:#fff;color:var(--bad)}
+.chip.q{border-color:#c5c9d1;background:#f3f4f6;color:#444}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 4px}
+.flow span{background:var(--navy-soft);border:1px solid #c9d6ea;padding:5px 11px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);text-align:center}
+.flow .arr{background:none;border:0;color:var(--green);padding:0 1px}
+.flow.cards span{border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.6px;line-height:1.45;flex:1 1 92px}
+.flow.cards span b+br{display:none}
+.flow.cards span b{display:block;color:var(--green);font-size:14.5px}
+.flow.cards .arr{flex:0 0 auto}
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+section.topic>h2{margin:0 -20px 12px;padding:12px 20px;background:var(--green);color:#fff;font-size:1.13rem;line-height:1.4;letter-spacing:-.02em;border-radius:13px 13px 0 0}
+section.topic>h2 .num{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:0 9px;margin-right:6px;font-size:.9em}
+section.cmp>h2{background:var(--navy)}
+section.warn>h2{background:#a8541a}
+section.recap>h2{background:var(--gold);}
+section.memo{padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);background:#f3efe5;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.summary{background:var(--gold-bg);border-left:5px solid #d4a017;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+.summary .lbl{font-weight:800;color:var(--gold);margin-right:8px}
+.summary.mini{padding:7px 12px;margin:0 0 10px;font-size:15px}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px;line-height:1.45}
+h3 .chip{margin-left:6px;vertical-align:2px}
+h4{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+strong{color:#14304f}
+.st{color:var(--coral);font-weight:800}.ci{color:var(--navy);font-weight:800}
+.cite{font-size:12.5px;color:#8b93a1;white-space:nowrap}
+.cite.long{white-space:normal}
+body.nocite .cite{display:none}
+.ex,.tipbox,.analogy,.unclear,.warnbox{border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--green-soft);border-left:5px solid var(--green2)}
+.ex .lbl,.tipbox .lbl,.analogy .lbl,.warnbox .lbl{font-weight:800;margin-right:6px;display:inline-block}
+.ex .lbl{color:var(--green)}
+.tipbox{background:var(--navy-soft);border-left:5px solid var(--navy)}
+.tipbox .lbl{color:var(--navy)}
+.analogy{background:var(--gold-bg);border:1.5px dashed #d4a017}
+.analogy .lbl{color:var(--gold)}
+.analogy.sup{background:#fdf6ff;border-color:#b58ad0}
+.analogy.sup .lbl{color:#6b3a8a}
+.warnbox{background:#fff6f0;border-left:5px solid #d97706}
+.unclear{background:#f4f4f5;border:1.5px dashed #9aa0a8;font-size:14.8px}
+.unclear .lbl{font-weight:800;margin-right:6px;color:#555}
+.table-wrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.8px;min-width:300px}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:center;font-weight:700}
+td{border:1px solid #d5dbe6;padding:7px 9px;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#f6f8fb}
+td:first-child{min-width:5.5em}
+section.cmp td:first-child,td:first-child strong{color:var(--navy)}
+.warnlist ul{list-style:none;padding:0;margin:0}
+.warnlist li{background:#fff6f0;border-left:5px solid #d97706;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0}
+.recap ul{padding-left:1.1em}
+.recap li::marker{color:var(--gold)}
+details.more{margin:0;border-radius:var(--radius);background:#fbfaf6;border:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 18px;color:var(--navy);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--green)}
+details.more[open]>summary::before{content:"▾ "}
+details.more .inner{padding:0 18px 12px;font-size:15px;color:#3a4352}
+.fig{margin:12px 0 6px;padding:10px 6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig figcaption,.cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 8px 8px}
+svg text{font-family:var(--font);fill:#1c2330}
+svg .tw{fill:#fff}.tb{font-weight:700}.ts{font-size:12px;fill:#5a6270}.tn{fill:#1f3a68}.tg{fill:#1a5c44}.tr{fill:#a32018}
+svg .bn{fill:#eef3fa;stroke:#9db4d8;stroke-width:1.5}
+svg .bg{fill:#e8f4ee;stroke:#7fb89c;stroke-width:1.5}
+svg .by{fill:#fff6d4;stroke:#d4a017;stroke-width:1.5}
+svg .br{fill:#fff1ee;stroke:#e29b93;stroke-width:1.5}
+svg .bw{fill:#fff;stroke:#c3cfe0;stroke-width:1.5}
+svg .bdn{fill:#1f3a68;stroke:none}svg .bdg{fill:#1a5c44;stroke:none}svg .bdr{fill:#a32018;stroke:none}svg .bdy{fill:#8a6a12;stroke:none}
+svg .ln{stroke:#1f3a68;stroke-width:2;fill:none}svg .lg{stroke:#1a5c44;stroke-width:2;fill:none}svg .lr{stroke:#a32018;stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:6 5}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:var(--navy-soft);border:1px solid #d4deee;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.card b.t{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;margin:-2px -2px 8px;font-size:14.5px}
+.card.g{background:var(--green-soft);border-color:#b7d8c8}.card.g b.t{background:var(--green)}
+.card.y{background:var(--gold-bg);border-color:#e4d08a}.card.y b.t{background:var(--gold)}
+.card.r{background:var(--coral-bg);border-color:#f0c0ba}.card.r b.t{background:var(--coral)}
+.grid22{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font-size:14.3px}
+.grid22 .hd{background:var(--navy);color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.grid22 .lab{background:#e9eef6;padding:8px;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid22 .cell{padding:10px;border-radius:8px;border:1px solid var(--line)}
+.grid22 .cell b{display:block;margin-bottom:2px}
+.grid22 .c1{background:#eaf7ef;border-color:#b7e0c4}.grid22 .c2{background:#fdeeee;border-color:#f0c0ba}
+.grid22 .c3{background:#eef3fa;border-color:#c9d6ea}.grid22 .c4{background:#fff6d4;border-color:#e4d08a}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.eg div{border:1px solid #d4deee;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:13.8px;line-height:1.5}
+.eg div b.l{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;background:var(--green);color:#fff;border-radius:50%;margin-right:5px;font-size:.95em}
+.eg div b.n{display:block;margin:2px 0 2px;color:var(--navy)}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:26px 0 12px;flex-wrap:wrap}
+.pn{flex:1 1 180px;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;color:var(--navy);box-shadow:var(--shadow)}
+.pn.r{text-align:right}.pn.mid{text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn:hover{filter:brightness(.97)}
+.foot{font-size:12.8px;color:var(--muted);text-align:center;margin:10px 6px}
+@media (min-width:760px){.weeknav{display:flex}}
+@media (min-width:1100px){
+  .layout{display:flex;align-items:flex-start;gap:8px}
+  .toc{display:block;position:sticky;top:calc(var(--topbar-h) + 12px);left:auto;right:auto;flex:0 0 250px;width:250px;max-height:calc(100vh - var(--topbar-h) - 24px);margin:12px 0 0 6px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;z-index:1}
+  .tocbtn{display:none}
+  main{flex:1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .hero{padding:18px 16px 14px}.hero h1{font-size:1.35rem}
+  section.topic{padding:6px 14px 16px}section.topic>h2{margin:0 -14px 10px;padding:10px 14px;font-size:1.05rem}
+  .cards2,.cards3{grid-template-columns:1fr}
+  .grid22{font-size:13.2px}
+  .tbtn{padding:6px 9px}
+}
+@media print{.topbar,.toc,.pager{display:none}body{background:#fff}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a68"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a5c44"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a32018"/></marker>
+</defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="brand"><b>생활지도 및 상담 · W7 공부 페이지</b><span>생활지도 및 상담기술</span></div>
+  <nav class="weeknav" aria-label="주차 이동"><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html">W2</a><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html">W3</a><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html">W4</a><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html">W5</a><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html">W6</a><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html" class="cur" aria-current="page">W7</a><a class="qlink" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">문제 풀기</a></nav>
+  <button type="button" class="tbtn" id="citeToggle" aria-pressed="false" title="본문 속 (W5 L128) 같은 스크립트 줄 번호 표시를 켜고 끕니다">출처 숨기기</button>
+  <button type="button" class="tbtn tocbtn" id="tocToggle" aria-expanded="false" aria-controls="toc">목차</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="목차">
+  <h2>이 주차 목차</h2>
+  <ol><li><a href="#overview">한눈에 보기</a></li><li><a href="#s1">1. 주의집중하기</a></li><li><a href="#s3">2. 경청하기</a></li><li><a href="#s8">3. 구체화(명료화)하기</a></li><li><a href="#s9">4. 질문하기</a></li><li><a href="#s13">5. 직면</a></li><li><a href="#s14">6. 소통을 방해하는 대화법</a></li><li><a href="#s15">7. 격려하기</a></li><li><a href="#s16">8. 수용하기</a></li><li><a href="#s19">마무리(수업 말미) ?</a></li><li><a href="#s20">비교 · 기술별 한눈 비교</a></li><li><a href="#s21">헷갈리는 점</a></li><li><a href="#s22">한눈에 정리</a></li><li><a href="#s23">교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</a></li></ol>
+  <h2>다른 주차</h2>
+  <ol class="wk"><li><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html"><b>W2</b> 학교상담·생활지도의 이해</a></li><li><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html"><b>W3</b> 교사의 역할 · 정신분석(1)</a></li><li><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html"><b>W4</b> 정신분석(2) · 인간중심</a></li><li><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html"><b>W5</b> 인지주의(엘리스·벡)</a></li><li><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html"><b>W6</b> 행동주의 치료</a></li><li><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html" class="cur"><b>W7</b> 생활지도 및 상담기술</a></li><li><a class="qa" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음 (W2~W7 전체)</a></li></ol>
+</nav>
+<main id="content">
+<div class="hero" id="overview">
+  <p class="eyebrow">건국대학교 사범대 · 교직과목 생활지도 및 상담 · 2026-2학기 · 7주차</p>
+  <h1>생활지도 및 상담기술</h1>
+  <div class="ov"><p>7주차 교안은 「생활지도 및 상담기술」(35쪽)입니다. 네 가지 주요 이론(정신분석·인간중심·인지·행동)이 학생의 문제를 이해하는 <strong>틀</strong>을 준다면, 이번 주는 <strong>상담적 대화를 잘 진행하기 위한 기본 기술</strong>을 배웁니다. 교수님은 전문가는 이 수업만 한 학기를 들어도 모자라지만 한 시간에 하는 만큼 "꼭 알았으면 좋겠는" 기술만 골랐다고 했습니다<span class="cite">(W7 L2)</span>. 또 이 기술들은 평소 대화에서 이미 쓰는 것이므로 "여러분이 아는 것을 <strong>좀 더 전문적으로 한다</strong>는 시간"으로 이해하라고 했습니다<span class="cite">(W7 L5)</span>.</p>
+<p>수업에서 다룬 기술은 <strong>주의집중하기 · 경청하기 · 구체화(명료화)하기 · 질문하기 · 직면 · 소통을 방해하는 대화법 · 격려하기 · 수용하기</strong>입니다. 교수님은 "크게 집중하는 거, 경청하는 거, 질문하는 거, 구체화하는 거, 수용하는 거 중심"이라고 했고<span class="cite">(W7 L11)</span>, 마지막에는 "대화할 때 <strong>중요하고 기본적인 기술</strong>이라 나누고 싶었다"고 정리했습니다<span class="cite">(W7 L326 <span class="st">★</span>)</span>. 이 기술들은 일상에서도 큰 도움이 된다는 말도 덧붙였습니다<span class="cite">(W7 L8)</span>.</p>
+<p><strong>도입 에피소드: 잘 들어주는 사람.</strong> 교수님은 대학생 때는 말 잘하는 친구(유머 있고 재미있는 친구)가 인기가 많아 좋아 보였지만, 사회생활을 하면서 듣는 것의 중요성을 느꼈다고 했습니다. 예전 학교에서 총장 선거 때 누구인지 몰라 사람들에게 물었더니 하나같이 "좋은 분이다, <strong>잘 들어주고 잘 기억해 준다</strong>"고 했다는 것입니다. 교사는 말을 하는 직업이라 말하기는 쉽고 듣는 것이 더 어려워지므로, 오늘 배우는 것 중 "가장 기본이 되고 가장 어려운 것은 <strong>경청하기</strong>"라고 했습니다<span class="cite">(W7 L17~L26)</span>.</p></div>
+  <div class="flow"><span>주의집중</span><span class="arr">→</span><span>경청</span><span class="arr">→</span><span>구체화·명료화</span><span class="arr">→</span><span>질문</span><span class="arr">→</span><span>직면</span><span class="arr">→</span><span>방해하는 대화</span><span class="arr">→</span><span>격려</span><span class="arr">→</span><span>수용</span></div>
+  <div class="legend">
+    <span class="chip star">★ 교수님이 직접 강조</span>
+    <span class="chip ci2">◎ 길게 설명·예시 많음</span>
+    <span class="chip tip">💡 비유 · 쉬운 설명</span>
+    <span class="chip exm">📌 수업 예시</span>
+    <span class="chip warn">⚠️ 헷갈리는 포인트</span>
+    <span class="chip q">❓ 전사·자료가 불분명한 부분</span>
+  </div>
+</div>
+<section class="topic" id="s1"><h2><span class="num">1</span> 주의집중하기</h2><div class="meta"><span class="tag">[교안 p.2~3]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>주의집중은 교사가 신체적·심리적으로 학생과 함께하는 것이며, 경청의 전제조건이다.</div><p><strong>정의.</strong> 교사가 <strong>신체적·심리적으로 학생과 함께하는 것</strong>입니다. 신체적으로 학생 쪽으로 몸을 향하고, 학생의 얘기에 관심을 갖고 주의를 기울이는 것을 말합니다. <strong>주의집중은 경청의 전제조건</strong>입니다<span class="cite">(W7 L26~L29)</span>.</p>
+<p><strong>의미(효과).</strong></p>
+<ul>
+<li>교사는 학생의 얘기를 <strong>잘 들을 수 있고</strong>, 온전하게 함께한다는 것을 몸으로 보여 줍니다.</li>
+<li>학생은 누군가가 자신에게 집중해 주는 것을 느끼며 스스로 <strong>가치 있고 자기 얘기가 들어줄 만하다</strong>고 느낍니다<span class="cite">(W7 L32)</span>. 교수님은 상담을 받아 본 학생들에게 "어떤 게 효과가 있었나"를 물으면 "잘 들어줬다", "내 문제에 함께 머물러 주는 사람이 있다는 것 자체가 큰 힘이 된다"고 답한다고 했습니다<span class="cite">(W7 L35)</span>.</li>
+<li>학생은 교사를 <strong>신뢰</strong>하고 마음을 더 <strong>개방</strong>해서 처한 문제 상황을 탐색할 수 있게 됩니다<span class="cite">(W7 L38)</span>. 교수님 자신도 학생들이 주의 깊게 들어 주면 강의가 더 신나게 된다고 했습니다.</li>
+<li>교수님은 교사가 상담자 역할을 할 때 <strong>해결사가 아니라, 학생이 스스로 문제를 이해·탐색하고 해결책을 찾도록 같이 가 주는 사람</strong>이라고 했습니다. 전공자도 10년 공부해야 전문가가 될까 말까인데, 그래도 해결해 주는 것이 아니라 내담자가 스스로 찾도록 돕는 것이 역할이라는 것입니다<span class="cite">(W7 L38~L41)</span>.</li>
+<li>예(수업): 학창 시절 선생님이 바빠서 학생을 교무실로 불러 놓고 일하면서 "내가 너한테 뭐 시키려고 불렀더라?" 하면, 옆에서 듣는 학생도 뻘쭘했다는 이야기가 있었습니다. 바쁘더라도 몸을 돌려 주는 것이 신체적 주의집중입니다<span class="cite">(W7 L29~L32)</span>.</li>
+</ul><h3 id="s2">Hill &amp; O&#x27;Brien의 주의집중 기술: ENCOURAGES</h3><div class="eg"><div><b class="l">E</b><b class="n">Eye contact</b>눈 마주치기</div><div><b class="l">N</b><b class="n">Nods</b>고개 끄덕임</div><div><b class="l">C</b><b class="n">Cultural difference</b>문화적 차이 존중</div><div><b class="l">O</b><b class="n">Open stance</b>열린 자세</div><div><b class="l">U</b><b class="n">Uhmm</b>최소한의 격려</div><div><b class="l">R</b><b class="n">Relax</b>편안하고 자연스럽게</div><div><b class="l">A</b><b class="n">Avoid distracting behavior</b>산만한 행동 피하기</div><div><b class="l">G</b><b class="n">Grammatical style</b>학생의 문법 스타일에 맞추기</div><div><b class="l">E</b><b class="n">Ear</b>진정으로 듣기</div><div><b class="l">S</b><b class="n">Space</b>적절한 공간 사용</div></div><p class="cap">ENCOURAGES — encourage는 “격려하다, 북돋우다”라는 뜻 (W7 L41~L44)</p><p>힐과 오브라이언은 신체적으로 어떻게 향할 것인가를 기술로 제시했습니다. 앞 글자를 모으면 <strong>ENCOURAGES</strong>이고, 교수님은 encourage의 뜻이 <strong>"격려하다, 북돋우다"</strong>라며 "주의를 집중해 주면 격려해 주고 북돋아 준다는 말"이라고 했습니다<span class="cite">(W7 L41~L44)</span>. 아래 표의 <strong>수업 설명</strong>은 교수님이 덧붙인 것입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>글자</th>
+<th>기술</th>
+<th>수업 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E</strong></td>
+<td>Eye contact(눈 마주치기)</td>
+<td>교육학에서도 많이 배우는 것</td>
+</tr>
+<tr>
+<td><strong>N</strong></td>
+<td>Nods(고개 끄덕임)</td>
+<td>같이 하고 있다는 걸 몸으로 보여 줌. "내 얘기가 잘 전달되고 있구나"라는 메시지(L47)</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Cultural difference(문화적 차이 존중)</td>
+<td>넓게는 인종·국가, 좁게는 성별, 더 좁게는 개인 간 차이까지 다문화로 볼 수 있음. 서양·동양 문화 차이 예, 교수님이 미국 포닥 때 학생들이 자유롭게 말하지만 가만히 들어 보니 진지한 내용이라기보다 떠오르는 대로 말하는 경우도 있었다는 경험(L47~L56)</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Open stance(열린 자세)</td>
+<td>학생 쪽으로 열린 자세를 유지함</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>Uhmm(최소한의 격려)</td>
+<td>미국에서는 "음음", 우리나라라면 "그래, 그렇구나" 같은 인정하는 추임새(L59)</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Relax(편안하고 자연스럽게)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Avoid distracting behavior(산만한 행동 피하기)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Grammatical style(학생의 문법 스타일에 맞추기)</td>
+<td>세대 차이가 클수록 말하는 방식이 다르므로, 대상에 맞는 스타일로 대화하면 <strong>라포</strong>가 잘 형성됨. 교육실습을 다녀온 학생이 학생들과 세대 차이를 느꼈다는 이야기(L59~L77)</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Ear(진정으로 듣기)</td>
+<td>(교수님이 "year E는…"으로 읽은 부분이며 전사가 불명확함)</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Space(적절한 공간 사용)</td>
+<td>너무 가까이 가면 부담스러움. 학생 쪽으로 가까이 다가가 보며 "자꾸 물러나죠? 부담스럽죠"라고 시범을 보임(L77)</td>
+</tr>
+</tbody>
+</table></div>
+<p>(교안 표기는 'Ear'로 되어 있고, 수업 전사에서 이 부분은 정확히 확인되지 않습니다.)</p></section><section class="topic" id="s3"><h2><span class="num">2</span> 경청하기</h2><div class="meta"><span class="tag">[교안 p.4~13]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>경청은 말뿐 아니라 비언어적 메시지까지 통합해서 듣는 것이다. “가장 기본이 되고 가장 어려운 것은 경청하기.”</div><h3 id="s4">정의</h3><ul>
+<li><strong>Reik(1948)</strong>: 경청은 교사(상담자)의 <strong>"세 번째 귀"</strong>입니다. 학생이 명백하게 말하는 것뿐 아니라 <strong>언어적·비언어적 메시지를 통합</strong>하고, 학생이 무엇을 느끼는지 진정으로 듣는 것입니다<span class="cite">(W7 L80~L83)</span>.</li>
+<li><strong>Egan(1994)</strong>: 내담자가 전달하고자 하는 <strong>언어·비언어, 명확한·불명확한 메시지를 포착하고 이해</strong>하는 것입니다<span class="cite">(W7 L98)</span>.</li>
+<li>주의집중과 경청은 학생에 대한 <strong>관심과 흥미, 학생을 돕고자 하는 마음가짐</strong>을 전달하는 가장 기본적 기술이며, 이로써 학생의 <strong>감정과 생각 표현이 촉진</strong>됩니다<span class="cite">(W7 L98~L101)</span>.</li>
+</ul>
+<p><strong>왜 통합해야 하는가(수업 예시).</strong> 말로만 대화하는 것이 아니라 채팅에서도 이모티콘이 표정을 대신하듯, 대화에는 언어와 비언어가 함께 있습니다. 교수님은 언어와 비언어의 비율이 어느 정도일 것 같냐고 묻고, 학생들이 70:30, 50:50 등으로 대답하자 "연구에 의하면 <strong>비언어가 97%, 언어가 3%</strong>였다"고 소개했습니다. 오래된 연구(1970년대로 기억한다고 함)이며 자료를 따로 가져오지는 않았다고 밝혔습니다<span class="cite">(W7 L86~L92)</span>. 그래서 "말만 듣지 말고, 비언어만 듣는 것도 아니고, <strong>통합</strong>하라"는 것입니다. 예: 표정이 안 좋은 친구에게 "무슨 일 있어?" 하고 물었더니 "아니야, 괜찮아"라고 답하면, 말은 괜찮다지만 표정은 큰일이 있는 것 같아 <strong>언어와 비언어가 따로 놀 수 있다</strong>는 것입니다<span class="cite">(W7 L95)</span>.</p><h3 id="s5">무엇을 들을 것인가 (4가지)<span class="tag">[교안 p.6]</span></h3><ol>
+<li><strong>언어적 메시지</strong></li>
+<li><strong>비언어적 행동</strong>(관찰하고 읽어야 함)</li>
+<li><strong>상황</strong>: 학생이 처한 <strong>사회적 환경 속에서</strong> 학생을 볼 수 있어야 함</li>
+<li><strong>내담자가 언젠가 깨닫고 변화시켜야 할 문제</strong></li>
+</ol>
+<p><strong>상황을 함께 보라는 예(교수님의 가출 학생 이야기).</strong> 교사에게는 훈육과 교육, 교정의 역할이 있어 문제행동을 하는 학생을 지도해야 하지만, 가출하는 학생이 "자기도 잘못하는 건 알고 고치고 싶은데 안 된다"며 진솔하게 찾아왔을 때 교사는 <strong>상담자 역할로 학생의 이야기를 온전히 들어야</strong> 합니다. 이때는 "문제아"라는 <strong>판단은 적어 두고</strong>, 있는 그대로 존중하고 수용하는 자세로 들어야 합니다. 이야기를 들어 보니 가정환경(아버지·알코올 문제 등)이 매우 힘들었고, 처음에는 다루기 어려운 학생으로 보였는데 처한 상황을 보니 행동이 이해되었다는 것입니다<span class="cite">(W7 L101~L107)</span>. 교수님은 오랜 청소년 상담 경험(일진 학생, 우울증, 강박증 학생 등)을 바탕으로 <strong>아동·청소년의 변화는 환경의 변화가 같이 오지 않으면 쉽지 않다</strong>며, 학생을 상황적 맥락 속에서 볼 것을 강조했습니다<span class="cite">(W7 L107~L113)</span>.</p><h3 id="s6">비언어적 메시지<span class="tag">[교안 p.7~10]</span></h3><p>교안은 <strong>시선처리, 입 모양, 얼굴 표정, 고개·어깨 움직임, 팔과 손, 다리와 발, 전체 몸의 자세, 목소리의 높이·빠르기, 기타(복장·두발)</strong>를 제시합니다. 교수님의 설명 예<span class="cite">(W7 L113~L122)</span>:</p>
+<ul>
+<li>시선: 눈을 마주치지 못하고 딴 곳을 보는 학생은 지금 편하지 않은 상황일 수 있음.</li>
+<li>다리와 발, 손: 다리를 떨거나 손을 물어뜯는 것은 긴장의 표현. 교수님도 어릴 때 다리를 떨고 손을 물어뜯는 버릇이 있었는데 중3 때 야간 감독을 하던 국어 선생님에게 들켜 놀란 뒤 고쳐졌다는 경험을 이야기했습니다.</li>
+<li>목소리: 긴장하면 목소리가 커지는 사람도, 오히려 작아지는 사람도 있으며 모두 긴장의 표현. 발표 때 평소보다 빨라지는 것도 같음.</li>
+<li><strong>교안 사례 '원빈'</strong>: 처음 만난 교사에게 깍듯이 인사하고, 옷차림과 머리가 단정하며, 상담 중 몸 움직임이 거의 없고, 가끔 미소를 지으며 조용조용 말하고, 묻는 말에 꼬박꼬박 대답하되 대답 전에 잠깐 침묵하고, 따돌림 상황을 말할 때는 말을 잇기 힘들어하며 얼굴이 빨개졌다. 교수님은 몸 움직임이 거의 없는 것은 긴장, 대답 전 침묵은 "신중하다, 실수하지 않으려 한다, 조심스럽다", 단정한 옷차림은 "경직되어 있거나 틀을 벗어나지 않으려는" 메시지로 읽을 수 있다고 풀어 주었습니다<span class="cite">(W7 L122~L128)</span>.</li>
+</ul><h3 id="s7">언어적 메시지의 3요소<span class="tag">[교안 p.11~13]</span></h3><p>학생이 말하는 <strong>사실·사건</strong>, 그 사건에 대한 <strong>생각</strong>, 그에 따른 <strong>감정(정서)</strong>입니다. 같은 사건이라도 <strong>어떻게 지각하느냐</strong>에 따라 달라지므로 사실만이 아니라 생각과 감정을 함께 들어야 한다고 했습니다<span class="cite">(W7 L128~L131)</span>.</p>
+<div class="ex"><span class="lbl">📌 수업 예시(교통사고).</span> 할머니·이모들과 여행을 가다가 교통사고가 났다는 것은 <strong>사실/사건</strong>입니다. 그런데 이 사건에 대해 어떤 학생은 <strong>우울</strong>하다고 하고 → 물어보니 "다 다쳤는데 나만 안 다쳐서 미안하다, 내가 떼를 써서 사고가 났나" 같은 생각 때문일 수 있고, 어떤 학생은 <strong>공포</strong>스럽다고 하고 → "엄마 없이 혼자 죽을까 봐" 무서웠다고 하며, 어떤 학생은 이모·할머니가 심하게 다쳐서 죽을까 봐 두려울 수 있습니다. 교수님은 "사건은 하나인데 세 가지 경우가 나온다. 사건 자체보다 이 학생이 <strong>어떻게 느끼고 어떻게 생각하는지</strong>가 더 중요하다"고 했고<span class="cite">(W7 L131~L143)</span>, 이를 불교의 "고통은 내가 그것을 어떻게 지각하느냐에서 온다"는 말에 빗대었습니다. 그래서 학생의 <strong>주관적 지각을 생각과 정서로</strong> 이해해야 그 학생의 세계를 이해할 수 있다는 것입니다<span class="cite">(W7 L143~L146)</span>. (교수님은 공감에 대해서는 앞서 배웠다며 넘어갔습니다.)</div><div class="flow"><span><b>사실</b></span><span class="arr">→</span><span><b>생각</b></span><span class="arr">→</span><span><b>감정</b></span></div></section><section class="topic" id="s8"><h2><span class="num">3</span> 구체화(명료화)하기</h2><div class="meta"><span class="tag">[교안 p.14~18]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>구체화는 언어 내용의 정체를 구체적으로 확인하고, 명료화는 전후 문맥을 분명히 하는 것이다.</div><p><strong>왜 필요한가.</strong> 똑같이 "우울하다"고 해도 속마음의 내용은 다릅니다. 어떤 친구는 뜻대로 일이 되지 않아서, 어떤 친구는 기분이 좋지 않아서 우울하다고 합니다<span class="cite">(W7 L146~L149)</span>. 교수님은 내가 전달하려는 의미와 친구가 받아들인 해석이 다른 경험을 떠올려 보라며, "의사소통은 굉장히 어려운 것"이라고 했습니다<span class="cite">(W7 L152~L155)</span>.</p>
+<p><strong>정의.</strong> 학생의 세계를 이해하는 첫 방법은 학생이 표현하는 내용을 <strong>정확히 아는 것</strong>입니다. 학생의 메시지 중 <strong>분명하지 못하고 애매모호해서 혼란을 주는 부분</strong>, <strong>고유한 지각이 반영되어 선뜻 이해하기 어려운 부분</strong>을 <strong>세밀하게 확인</strong>합니다<span class="cite">(W7 L149)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>기술</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>구체화</strong></td>
+<td>학생이 사용하는 <strong>언어 내용의 정체</strong>를 구체적으로 확인하는 기술</td>
+</tr>
+<tr>
+<td><strong>명료화</strong></td>
+<td>학생 메시지의 <strong>전후 문맥</strong>을 분명히 하는 기술</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="cite">(W7 L149~L152)</span></p>
+<div class="ex"><span class="lbl">📌 수업 예시 ① 이혼 사유.</span> "남편과 성격이 맞지 않아 이혼하고 싶어요"에서 성격이 안 맞는다는 것은 큰 개념이어서, 그 안에는 남편 성격이 거칠다, 돈 씀씀이가 마음에 들지 않는다, 처가나 시가를 대하는 태도가 싫다 같은 서로 다른 내용이 있을 수 있습니다. 교수님은 결혼할 때도 성격이 안 맞는다는 것은 알고 결혼하며, 충돌을 협상·조정해 잘 사는 사람도 있다고 했습니다. "기분이 나쁘다"는 말도 너무 이해된다고만 하지 말고 <strong>"무슨 뜻인지 좀 더 구체적으로 얘기해 줄래?"</strong>라고 묻는다고 했습니다<span class="cite">(W7 L155~L161)</span>.</div>
+<div class="ex"><span class="lbl">📌 수업 예시 ② 아파트 사례(교안 상담 사례).</span> 부모가 이혼하려고 별거 중이어서 학생이 아빠·엄마 집을 번갈아 지내고 있고, 부모님이 이혼할 거라는 사실을 아직 알지 못하는 상태에서, 아빠 집에서 지내기를 거부해서 상담실에 왔습니다<span class="cite">(W7 L161)</span>.</div>
+<ul>
+<li>학생은 "<strong>아파트</strong>가 싫다"고 말합니다. 교수님은 '아파트'는 누구나 아는 말이지만 이 맥락에서는 <strong>이 아이만의 고유한 언어 내용</strong>이 들어 있다고 했습니다. "아파트의 어떤 점이 싫으니?"라고 물으니 지역 이야기를 하고, "그 지역에 있는 것이 왜 싫은데?"라고 하니 "안 가봤어요"라고 합니다<span class="cite">(W7 L164~L170)</span>.</li>
+<li>교수님은 이때 "선생님은 거기 몰라요?"라는 반응이 나와도 <strong>침착해야 하고</strong>, 내 이야기를 하거나 "그렇게 얘기하지 말고 왜 싫은지 분명히 얘기해야지"라고 하지 말고 <strong>아이의 이야기를 따라가 보라</strong>고 했습니다<span class="cite">(W7 L167~L173)</span>. 안 가 봤으면 안 가 봤다고 받고, "그런데 너는 뭐가 싫으니?"라고 묻는 식입니다.</li>
+<li>그러자 <strong>학교에서 멀어서</strong> 일찍 일어나 지하철을 타야 한다는 이유가 나왔고, 계속 묻자 <strong>먹을 게 없다</strong>(엄마 집에서는 엄마가 음식을 해 주는데 아빠 집은 아래층 가게 카운터에 돈을 맡겨 놓아 먹고 싶은 것이 없는 것), <strong>잠들기 힘들다</strong>(아빠가 친구를 데려와 게임을 함)는 이유가 나왔습니다<span class="cite">(W7 L176~L188)</span>.</li>
+<li>결국 "<strong>아파트가 싫다</strong>"는 한마디가 <strong>① 학교와 멀다 ② 먹는 것이 불편하다 ③ 잠들기 힘들다</strong>로 풀렸고, 그것이 "내담자의 고유 언어가 '아파트'로 압축되어 나온 것"이라고 교수님은 정리했습니다<span class="cite">(W7 L185~L188)</span>. "굉장히 <strong>인내심</strong>이 필요하다"는 말도 덧붙였습니다<span class="cite">(W7 L179)</span>.</li>
+</ul>
+<p><strong>이 과정의 목적(수업).</strong> 교수님은 내담자가 자기 이야기를 해 줘야 상담자가 이해할 수 있지만, 더 중요한 것은 그 과정에서 <strong>내담자가 자기 자신을 이해</strong>하게 된다는 점이라고 했습니다. 자기를 가장 잘 아는 사람은 자신이지만 이야기가 너무 엉켜 있어서 모르는 것이고, 대화가 그 엉킨 것을 풀어 준다는 것입니다. 논문이나 보고서도 혼자 쓸 때보다 친구와 이야기하며 생각이 더 정리되는 것과 같다고 했습니다<span class="cite">(W7 L188~L200)</span>.</p></section><section class="topic" id="s9"><h2><span class="num">4</span> 질문하기</h2><div class="meta"><span class="tag">[교안 p.19~24]</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>질문은 의도적으로 한다. 목적 5가지, 열린/닫힌과 직접/간접 형태, ‘왜’ 대신 ‘무엇/어떻게’.</div><div class="analogy"><span class="lbl">💡 수업에 나온 비유</span>AI(챗GPT·제미나이)를 쓸 때도 <b>좋은 질문(input)</b>을 해야 원하는 결과를 얻는다 — 내담자가 자기 이야기를 많이 꺼내도록 방향을 이끄는 중요한 기법이 질문이다.<span class="cite">(W7 L200~L209)</span></div><p>교수님은 내담자가 자기 이야기를 많이 꺼내도록 <strong>방향을 이끄는 중요한 기법이 질문</strong>이라고 했습니다<span class="cite">(W7 L200)</span>. AI(챗GPT·제미나이)를 쓸 때도 좋은 질문(input)을 해야 원하는 결과를 얻는다고 비유했고, 직접 비교해 보니 공감이 정확하다고 느꼈지만 사람마다 다를 수 있다는 개인 경험을 덧붙였습니다<span class="cite">(W7 L200~L209)</span>.</p><h3 id="s10">질문의 의도와 목적 (5가지)</h3><p>교수님은 "질문은 <strong>의도적으로</strong> 얻고자 하는 결과를 기대하는 것"이라며, 일상 대화의 질문과 상담의 질문은 <strong>의도</strong>가 다르다고 했습니다<span class="cite">(W7 L209)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <strong>정보 수집</strong></td>
+<td>필요한 정보를 얻기 위해</td>
+</tr>
+<tr>
+<td>② <strong>내면 탐색</strong></td>
+<td>드러내지 못하거나 <strong>인식하지 못하는 생각과 감정</strong>을 질문으로 탐색(아파트 사례)</td>
+</tr>
+<tr>
+<td>③ <strong>정확한 이해</strong></td>
+<td><strong>모호하고 추상적인 진술</strong>을 구체적인 정보와 내면의 표현으로. 예: "기분이 좀 그래" → "그렇다는 게 뭔데?" → "그냥 만나고 싶지 않았어" 같은 다른 표현이 나옴</td>
+</tr>
+<tr>
+<td>④ <strong>대화의 실마리 풀기</strong></td>
+<td>대화가 끊기거나 <strong>침묵이 지나치게 오래</strong> 지속될 때</td>
+</tr>
+<tr>
+<td>⑤ <strong>치료 개입의 수단</strong></td>
+<td>해석·직면을 질문 형태로 전달</td>
+</tr>
+</tbody>
+</table></div>
+<p>교수님은 "조금만 말해도 다 이해한다는 것은 있을 수 없다"며, 정보를 모르면 돕고 싶어도 도울 수 없다고 했습니다<span class="cite">(W7 L212~L215)</span>.</p><h3 id="s11">질문의 형태 (3쌍)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>설명</th>
+<th>수업 예시·설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>열린 질문</strong>(개방)</td>
+<td>이야기를 자유롭게 하도록 함. 학생의 다양한 반응을 보고, 학생 <strong>스스로 탐색</strong>하게 함</td>
+<td>"오늘 학교에서 어땠니?"</td>
+</tr>
+<tr>
+<td><strong>닫힌 질문</strong>(폐쇄)</td>
+<td><strong>예/아니요</strong> 등 구체적이고 제한된 응답. <strong>정보 탐색</strong>에 주로 사용</td>
+<td>"오늘 학교생활 재미있었니?"</td>
+</tr>
+<tr>
+<td><strong>직접 질문</strong></td>
+<td>의문문(물음표) 형태</td>
+<td>"뭐가 싫은 거니?"</td>
+</tr>
+<tr>
+<td><strong>간접 질문</strong></td>
+<td><strong>평서문</strong> 형태. 의미상 질문</td>
+<td>"궁금하네", "…에 대해 이야기해 볼까?", "어떻게 생각하는지 모르겠다"</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="cite">(W7 L218~L236)</span> 열린 질문과 닫힌 질문은 <strong>각각의 역할과 기능</strong>이 있으므로 적절히 활용해야 한다고 했습니다.</p>
+<div class="ex"><span class="lbl">📌 수업 예시(부모 교육).</span> 부모들이 "우리 애는 얘기를 안 해요"라고 하는데 물어보면, 학교에서 돌아온 아이에게 반갑게 "오늘 고생했네, 학교 생활 재밌었어?"라고 했더니 아이가 "네" 하고 방문을 닫고 들어갔다는 식입니다. 엄마는 아이가 오늘 있었던 일을 이야기해 주기를 바랐지만, "재밌었어?"는 <strong>닫힌 질문</strong>이어서 "네"로 끝납니다. "오늘 학교에서 무슨 일 있었는지 얘기해 줄래?", "오늘 학교에서 어땠니?" 같은 열린 질문이 나을 수 있습니다. 교수님은 "어땠니?"는 "뭘 얘기하라는 거지?"라고 느낄 수 있지만 자유롭게 말하라는 의미라고 했습니다<span class="cite">(W7 L221~L230)</span>.</div>
+<p><strong>비자발적 내담자.</strong> 억지로 와 있는 아이에게 "너 지금 어떠니?"라고 열린 질문을 하면 대답하지 않을 수 있습니다. 이때 "누가 가라고 해서 왔니?" 같은 닫힌 질문으로 시작해 "그래도 이유가 있을 거 아니야?" 식으로 대화를 이어갈 수 있다고 했습니다. 자발적인 학생에게는 열린 질문이 자기 생각을 이야기하게 하지만, 비자발적인 학생에게는 달라질 수 있다는 점을 알고 활용하라는 것입니다<span class="cite">(W7 L230~L233)</span>.</p>
+<p><strong>간접 질문을 쓰는 이유.</strong> 직접 질문만 계속 받으면 <strong>질문 공세</strong>를 받는 느낌이 들어 사람이 무의식적으로 <strong>방어</strong>하게 되므로, "나는 궁금하네" 같은 평서문을 섞으면 방어가 내려가 분위기가 자유롭고 편안해진다고 했습니다. 불편한 자리에서 "어디서 오셨어요? 몇 살이에요?" 대신 "무슨 정보가 있는지 궁금하네요"처럼 써 보라고도 했습니다<span class="cite">(W7 L236~L239)</span>.</p>
+<p><strong>'왜' 질문.</strong> 학생의 행동의 <strong>이유·원인·배경</strong>을 알아볼 때 쓰지만, "왜 그랬니?"를 계속 쓰기보다 <strong>"네가 생각하는 이유가 궁금하네. 이유가 뭐니?"</strong>처럼 바꿔 쓰면 좋다고 했습니다<span class="cite">(W7 L242)</span>.</p><div class="cards2"><div class="card g"><b class="t">응답의 자유도 — 열린 vs 닫힌</b><b>열린</b>: 자유롭게 이야기 “오늘 학교에서 어땠니?”<br><b>닫힌</b>: 예/아니요 “오늘 학교생활 재미있었니?”</div><div class="card y"><b class="t">문장 형태 — 직접 vs 간접</b><b>직접</b>: 의문문 “뭐가 싫은 거니?”<br><b>간접</b>: 평서문 “궁금하네”, “…에 대해 이야기해 볼까?”</div></div><p class="cap">두 쌍은 서로 다른 기준이다 (W7 L218~L236)</p><h3 id="s12">효과적인 질문의 고려요소 (5가지)</h3><ol>
+<li><strong>학생에게 초점을 맞춘 열린 질문</strong>: "내가 궁금한 게 아니라 학생의 이야기를 따라가면서" 묻는다.</li>
+<li><strong>한 번에 한 가지</strong>를 간결하고 명확하게: 예를 들어 "엄마가 좋니, 아빠가 좋니?"처럼 두 가지를 같이 묻지 않는다.</li>
+<li><strong>간접 질문</strong>을 적절히 활용한다.</li>
+<li>'왜' 질문보다 <strong>"무엇을/어떻게"</strong> 형식의 <strong>대체 질문</strong>을 활용한다.</li>
+<li>질문한 뒤에는 <strong>학생의 대답에 귀를 기울인다.</strong></li>
+</ol>
+<p><span class="cite">(W7 L245~L248)</span></p></section><section class="topic" id="s13"><h2><span class="num">5</span> 직면</h2><div class="meta"><span class="tag">[교안 p.25~26]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>직면은 공격이 아니라 학생이 모르고 있는 불일치(말–비언어, 말–행동)를 지적해 스스로 검토하게 하는 기법이다.</div><p><strong>정의.</strong> 학생이 <strong>스스로 깨닫지 못하고 있는 불일치나 모순, 부적응적인 사고·반응 양식</strong>을 교사가 <strong>지적</strong>해서 학생이 <strong>검토해 보도록</strong> 하는 기법입니다<span class="cite">(W7 L251)</span>.</p>
+<p><strong>불일치의 유형 2가지.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>내용</th>
+<th>수업 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>말과 비언어적 표현의 불일치</strong></td>
+<td>말은 괜찮다는데 표정은 안 좋음</td>
+<td>앞의 "괜찮아"라고 하지만 표정이 어두운 학생에게, 계속 관찰해 보니 비언어적 메시지가 계속 무슨 일이 있다고 말하고 있다면 "괜찮다고 하는데 표정은 좋지 않아 보여. 무슨 일 있어?"라고 말해 줌. 자기 표정은 잘 모르는데 선생님이 알아주는 것 같아 이야기하게 되기도 함<span class="cite">(W7 L248~L254)</span></td>
+</tr>
+<tr>
+<td><strong>말과 행동의 불일치</strong></td>
+<td>학생이 하는 말과 실제 행동이 다름</td>
+<td>"운동을 열심히 하겠다고 결심했는데 사흘이 지나 안 하고 있네", "자율학습에 매일 참석하기로 했는데 어제 나타나지 않았다". 교수님은 "올해 초에 결심한 것이 지금 잘 이루어지고 있나요?"라고 물으며 작심삼일을 예로 들었습니다<span class="cite">(W7 L254)</span></td>
+</tr>
+</tbody>
+</table></div></section><section class="topic" id="s14"><h2><span class="num">6</span> 소통을 방해하는 대화법</h2><div class="meta"><span class="tag">[교안 p.27]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>명령·경고·비난·가르침·무조건적 칭찬·욕설·회피는 소통을 방해한다.</div><p>교수님은 의사소통을 잘하는 것도 중요하지만 그것을 <strong>방해하는 요소</strong>가 있다며 다음을 읽어 주었습니다<span class="cite">(W7 L257~L260)</span>.</p>
+<ul>
+<li><strong>명령이나 지시</strong></li>
+<li><strong>경고나 협박</strong></li>
+<li><strong>비난이나 비판</strong></li>
+<li><strong>가르치려고 하는 것</strong></li>
+<li><strong>무조건적인 칭찬</strong></li>
+<li><strong>욕설이나 비웃기</strong></li>
+<li>(교안에는 <strong>회피</strong>도 있음)</li>
+</ul>
+<p>교수님은 요즘은 이렇게 소통하는 교사는 거의 없을 것이고 오히려 교권이 침해되는 경우가 많아, 교육청과 교육부에서 대책과 정책이 나오고 있다며 이 부분은 넘어갔습니다<span class="cite">(W7 L260~L263)</span>.</p><div class="flow"><span>명령·지시</span><span class="arr">→</span><span>경고·협박</span><span class="arr">→</span><span>비난·비판</span><span class="arr">→</span><span>가르치려 함</span><span class="arr">→</span><span>무조건적 칭찬</span><span class="arr">→</span><span>욕설·비웃기</span><span class="arr">→</span><span>회피</span></div></section><section class="topic" id="s15"><h2><span class="num">7</span> 격려하기</h2><div class="meta"><span class="tag">[교안 p.28]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>칭찬은 결과에, 격려는 과정(노력·향상·존재 자체)에 초점을 둔다. “교육적 효과는 칭찬보다 격려가 더 좋다.”</div><div class="cards2"><div class="card y"><b class="t">칭찬</b><b>결과</b>에 초점</div><div class="card g"><b class="t">격려</b><b>과정</b>(노력·향상)에 초점<br>“교육적 효과는 칭찬보다 격려가 더 좋다”</div></div><p><strong>칭찬과 격려의 차이(수업).</strong> 교수님은 "교육적 효과는 칭찬보다 격려가 더 좋다"고 했습니다. <strong>칭찬은 결과에 초점</strong>을 두고, <strong>격려는 과정에 초점</strong>을 둔다는 것입니다. 조작적 조건형성에서 보상으로 칭찬을 많이 이야기했지만, 학생의 자존감·자신감·동기·행동 변화에는 격려가 훨씬 효과적이라고 했습니다<span class="cite">(W7 L263~L266)</span>.</p>
+<p><strong>낙담적 교사 vs 격려적 교사 <code>[교안 표]</code>.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>낙담적 교사</th>
+<th>격려적 교사</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비효율적 듣기</td>
+<td><strong>효율적 듣기</strong></td>
+</tr>
+<tr>
+<td>부정적인 것에 초점</td>
+<td><strong>긍정적인 점</strong>에 초점</td>
+</tr>
+<tr>
+<td>경쟁·비교</td>
+<td><strong>협력</strong></td>
+</tr>
+<tr>
+<td>겁주기</td>
+<td><strong>수용하기</strong></td>
+</tr>
+<tr>
+<td>빈정거림·당황시키기</td>
+<td><strong>유머와 희망</strong></td>
+</tr>
+<tr>
+<td>창피 주기</td>
+<td><strong>고무하기</strong></td>
+</tr>
+<tr>
+<td>잘한 일만 인정</td>
+<td><strong>노력과 향상 인정</strong></td>
+</tr>
+<tr>
+<td>감정에 관심 없음</td>
+<td><strong>감정에 관심</strong></td>
+</tr>
+<tr>
+<td>성과에만 가치</td>
+<td><strong>존재 자체에 가치</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>교수님은 이 가운데 "효율적으로 듣고, 긍정적인 점에 초점을 맞추고, 협력하고, <strong>잘한 일만이 아니라 노력과 향상</strong>을 인정하고, <strong>존재 자체에 가치</strong>를 둔다"를 읽어 주었습니다<span class="cite">(W7 L269)</span>.</p></section><section class="topic" id="s16"><h2><span class="num">8</span> 수용하기</h2><div class="meta"><span class="tag">[교안 p.29~35]</span><span class="chip star">★ 수업에서 강조</span></div><div class="summary"><span class="lbl">한 줄 요약</span>★ 수용은 평가·판단 없이 있는 그대로 받아들이는 것이며, 인간의 성장과 변화를 위한 핵심 조건이다 (인간중심 이론과 연결).</div><div class="flow cards"><span>수용선(수용의 그릇) 확인</span><span class="arr">→</span><span>경험·감정·생각을 모두 수용</span><span class="arr">→</span><span>끝까지 듣기</span><span class="arr">→</span><span>평가 기준 접기</span><span class="arr">→</span><span>교사 자신의 감정도 수용</span></div><p class="cap">수용을 위한 조건 5가지 (교안 p.30) — 자세한 설명은 아래 본문</p><p><strong>정의.</strong> 한 인간으로 존중하기 때문에 학생의 <strong>감정, 생각, 행동을 평가하거나 판단하지 않은 상태에서 있는 그대로 받아들이는 것</strong>입니다. 이는 <strong>인간의 성장과 변화를 위한 핵심 조건</strong>이며, 교수님은 "우리 그때 <strong>인간중심적 상담이론</strong>에서 배웠다"고 연결했습니다<span class="cite">(W7 L272, W4 인간중심 상담에서 배운 내용과 연결)</span>. 상대의 생각과 느낌을 수용하고 존중해 줄 때 <strong>인간은 스스로 자신을 수용</strong>하게 됩니다<span class="cite">(W7 L272)</span>.</p>
+<p><strong>수용을 위한 조건 5가지 <code>[교안 p.30]</code>.</strong></p>
+<ol>
+<li><strong>자신의 수용선(수용의 그릇)을 확인한다.</strong> 교수님은 "내 수용의 그릇이 이만큼이면 이만큼밖에 수용이 안 된다"고 했습니다. 이것은 오랫동안 유지되는 <strong>성격적 특성</strong>이기도 하지만, 그때그때의 <strong>상태</strong>(예: 감기 등 몸이 안 좋을 때)에 따라 일시적으로 좁아질 수도 있으므로 현재 나의 수용선이 어디까지인지 알 필요가 있다고 했습니다<span class="cite">(W7 L272~L278)</span>.</li>
+<li><strong>학생의 경험·감정·생각을 모두 수용</strong>해 본다(무조건적으로).</li>
+<li><strong>학생의 말을 끝까지 듣는다.</strong></li>
+<li><strong>교사 자신의 평가 기준을 잠시 접어 둔다.</strong> 교수님은 사람은 평가하고 판단하지 않는다고 하지만 가끔, 꼭 그래야 할 상황이 아닌데도 인간은 노력을 최소화하려는 경향 때문에 나도 모르게 평가·판단이 나오기도 하므로 학생을 상담하고 지도할 때는 <strong>잠시 기준을 내려놓을 필요</strong>가 있다고 했습니다<span class="cite">(W7 L278~L281)</span>.</li>
+<li><strong>학생에 대한 분노·좌절·의심 등 교사 자신의 감정도 수용</strong>한다. 교수님은 교권 침해를 당하면 교사도 감정이 좋지 않은데, "교사니까 항상 안정되고 좋은 감정만 가져야 한다"는 것도 옳지 않다고 했습니다. 로저스에서 배운 세 가지 중 <strong>진실성</strong>과 연결해, 학생과의 상호작용에서 일어나는 내 감정도 수용하라는 것이며, <strong>수용하라는 것은 반드시 그 감정을 행동으로 표현하라는 뜻은 아니고</strong>, 지금 이런 감정이 일어나고 있구나 하고 <strong>알아차림</strong>을 하라는 것입니다<span class="cite">(W7 L281~L284)</span>.</li>
+</ol>
+<p><strong>교사가 수용하면.</strong> 학생은 <strong>존중받고 있다는 느낌</strong>이 들고 → 경험이나 감정을 <strong>자유롭게 표현</strong>할 수 있고 → 이것이 계속되면 <strong>의사소통이 원활</strong>해집니다<span class="cite">(W7 L293)</span>.</p><h3 id="s17">수업 예시 ① 교장 선생님과 발을 끌던 아이<span class="tag">[교안 사례]</span></h3><p>초등학교 5학년 학생들이 선생님을 따라 복도를 걸어가는데, 한 아이가 뒤처져서 한쪽 발을 찍찍 끌며 걸었습니다. 옆을 지나던 교장 선생님이 "얘, 너는 왜 그렇게 <strong>맨날</strong> 복도에서 신발을 찍찍 끌며 걷니?"라고 했습니다. 아이는 강하게 반발하며 "<strong>선생님, 저는 맨날이 아니에요. 오늘만이에요. 발이 너무 아파서요</strong>"라고 했습니다. 교장 선생님은 "그랬구나. <strong>내가 실수했네. 오늘만 그런 걸 내가 너를 억울하게 말했구나. 미안하다</strong>"라고 했습니다. 며칠 뒤 그 학생이 교장실을 노크하고 "교장 선생님께 드릴 말씀이 있어서 왔어요"라며, 그날 야단맞을 각오로 말했는데 교장 선생님이 <strong>인자하게</strong> 말씀해 주셔서 (전사가 불명확하지만, 그날 교장 선생님의 말씀에 대한 고마움을 전하러 왔다는 취지로 보임) 이야기하러 왔다고 합니다. 교수님은 "보통은 '어디서 말대꾸냐'로 갈 수 있는데, '그랬구나, 내가 미안하네'가 <strong>수용</strong>"이라고 했습니다<span class="cite">(W7 L284~L293)</span>.</p><h3 id="s18">수업 예시 ② &quot;엄마는 수민이만 예뻐하잖아&quot;<span class="tag">[교안 사례]</span></h3><p>자녀가 "엄마는 나보다 수민이를 더 예뻐하잖아"라고 했을 때, 보통 부모의 반응은 <strong>"내가 언제 수민이만 예뻐했다고 그러니"</strong>입니다. 교수님은 부모는 "나는 차별하지 않아"라고 말하는 것이지만, 아이는 자기가 느낀 것을 쳐 내 버린 것이라 <strong>자기 이야기가 수용되지 않아 더 억울하고 화가 난다</strong>고 했습니다<span class="cite">(W7 L293~L296)</span>. 그래서 학생 몇 명에게 수용적인 엄마의 말로 바꿔 보게 했고, 교수님 자신의 정리는 이렇습니다<span class="cite">(W7 L320~L323)</span>.</p>
+<ul>
+<li>수용적 반응의 핵심: <strong>"그래, 너는 엄마가 수민이를 더 예뻐하는 것처럼 보였구나. 그렇게 보였다면 미안하네."</strong></li>
+<li>교수님은 이것이 "엄마는 아니지만 <strong>상대방은 그렇게 볼 수 있다</strong>는 것, 상대의 <strong>지각</strong>을 인정하는 것"이며, 나를 방어(defense)하는 것이 아니라 상대가 지각한 것을 <strong>그 자체로 이해</strong>하는 것이라고 설명했습니다.</li>
+</ul></section><section class="topic" id="s19"><h2><span class="num">•</span> 마무리(수업 말미) ?</h2><div class="meta"><span class="chip star">★ 수업에서 강조</span></div><div class="summary"><span class="lbl">한 줄 요약</span>수업 말미 정리: 중요하고 기본적인 기술. 다음 주 중간고사는 조별 활동, 상담 사례 발표 안내 (기말고사 범위·형식에 대한 말은 아님).</div><p>교수님은 수업을 마치면서 "여러분들이 대화를 할 때 <strong>중요하고 기본적인 기술</strong>이라고 생각해서 나누고 싶었다"고 했습니다<span class="cite">(W7 L326 <span class="st">★</span>)</span>. 그리고 다음 주는 <strong>중간고사인데 중간고사는 조별 활동</strong>이라고 했던 대로, 그 시간을 어떻게 활용할지는 각 조가 결정하되 작업하는 시간으로 활용하면 좋겠다고 했고<span class="cite">(W7 L326)</span>, <strong>다다음 주부터 시작되는 수업의 '상담 사례 발표'</strong>에 어려움이 있으면 언제든 얘기하라고 했습니다<span class="cite">(W7 L329)</span>. 이는 <strong>시험·평가와 관련된 직접 언급이 있는 부분</strong>이지만 <strong>기말고사의 범위·형식에 대한 말은 아닙니다.</strong></p></section><section class="topic cmp" id="s20"><h2><span class="num">≠</span> 비교 · 기술별 한눈 비교</h2><div class="summary"><span class="lbl">한 줄 요약</span>기술별로 핵심과 한 줄 포인트를 나란히 놓고 비교한다.</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>핵심</th>
+<th>한 줄 포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주의집중</td>
+<td>신체적·심리적으로 함께하기</td>
+<td>경청의 <strong>전제조건</strong>, ENCOURAGES</td>
+</tr>
+<tr>
+<td>경청</td>
+<td>세 번째 귀, 언어·비언어 <strong>통합</strong></td>
+<td>사실·생각·감정 / 상황까지</td>
+</tr>
+<tr>
+<td>구체화</td>
+<td>언어 내용의 <strong>정체</strong> 확인</td>
+<td>아파트 사례</td>
+</tr>
+<tr>
+<td>명료화</td>
+<td><strong>전후 문맥</strong>을 분명히</td>
+<td>구체화와 짝 개념</td>
+</tr>
+<tr>
+<td>질문</td>
+<td>의도적 질문, 열린/닫힌·직접/간접</td>
+<td>'왜' 대신 '무엇/어떻게'</td>
+</tr>
+<tr>
+<td>직면</td>
+<td>불일치·모순 <strong>지적</strong></td>
+<td>말–표정, 말–행동</td>
+</tr>
+<tr>
+<td>격려</td>
+<td><strong>과정</strong>·노력·존재 자체</td>
+<td>칭찬은 결과</td>
+</tr>
+<tr>
+<td>수용</td>
+<td><strong>평가·판단 없이</strong> 받아들임</td>
+<td>성장·변화의 핵심 조건(로저스)</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic warn" id="s21"><h2><span class="num">!</span> 헷갈리는 점</h2><div class="summary"><span class="lbl">한 줄 요약</span>비슷해서 헷갈리는 개념을 짝지어 한 번 더 구분해 두는 곳이야.</div><div class="warnlist"><ul>
+<li><strong>구체화 vs 명료화</strong>: 구체화는 <strong>언어 내용의 정체</strong>(예: 아파트가 뭐가 싫은지)를 구체적으로 확인, 명료화는 <strong>전후 문맥</strong>을 분명히 하는 것입니다.</li>
+<li><strong>열린/닫힌 질문 vs 직접/간접 질문</strong>: 열린/닫힌은 <strong>응답의 자유도</strong>(자유롭게 vs 예·아니요), 직접/간접은 <strong>문장 형태</strong>(의문문 vs 평서문)입니다. 둘은 다른 기준입니다.</li>
+<li><strong>칭찬 vs 격려</strong>: 칭찬은 <strong>결과</strong>, 격려는 <strong>과정</strong>(노력·향상)에 초점(수업 설명). 교안의 '낙담적 vs 격려적 교사' 표와 함께 기억합니다.</li>
+<li><strong>직면</strong>은 공격이 아니라 <strong>불일치(모순)를 지적해 스스로 검토</strong>하게 하는 기법입니다. 유형은 <strong>말–비언어</strong>, <strong>말–행동</strong> 두 가지입니다.</li>
+<li><strong>수용 ≠ 행동으로 표현</strong>: 교사 자신의 감정도 수용하되 반드시 행동으로 드러내라는 뜻은 아닙니다(알아차림).</li>
+<li><strong>교안에 있으나 수업에서 따로 설명하지 않은 것</strong>: 교안 사례 중 '현빈'(사실·생각·감정 구분)은 수업 전사에 나오지 않고(교수님은 교통사고 예로 설명), 공감은 "앞에서 배웠으니 넘어간다"고 했습니다.</li>
+<li><strong>수업에서 말했으나 교안에 없는 것</strong>: 비언어 97% 연구 수치, 칭찬 vs 격려(결과 vs 과정) 설명, 가출 학생 예, 비자발적 내담자 예.</li>
+</ul></div></section><section class="topic recap" id="s22"><h2><span class="num">✓</span> 한눈에 정리</h2><div class="summary"><span class="lbl">한 줄 요약</span>이번 주 내용을 시험 전에 훑어볼 수 있게 줄여 둔 목록이야.</div><div class="recap"><ul>
+<li><strong>주의집중</strong>: 신체적·심리적으로 함께하기. 경청의 전제조건. 학생은 가치 있다고 느끼고 신뢰·개방. <strong>ENCOURAGES</strong>(Eye, Nods, Cultural difference, Open stance, Uhmm, Relax, Avoid, Grammatical style, Ear, Space).</li>
+<li><strong>경청</strong>: 세 번째 귀(Reik), 언어·비언어 통합(Egan). 교안 p.5에는 "들어주는 사람이 곧 이해하는 사람이다(아프리카 속담)"가 있습니다. 들을 것 4(언어/비언어/상황/내담자가 깨달아야 할 문제). 언어적 메시지 = <strong>사실·생각·감정</strong>.</li>
+<li><strong>구체화/명료화</strong>: 구체화=언어 내용의 정체, 명료화=전후 문맥. 아파트 사례(멀다·먹을 게 없다·잠들기 힘들다).</li>
+<li><strong>질문</strong>: 목적 5(정보 수집·내면 탐색·정확한 이해·대화 실마리·치료 개입). 열린/닫힌, 직접/간접, '왜' → '무엇/어떻게'. 효과적 질문 5.</li>
+<li><strong>직면</strong>: 불일치 2유형(말–비언어, 말–행동).</li>
+<li><strong>방해</strong>: 명령·지시, 경고·협박, 비난·비판, 가르침, 무조건 칭찬, 욕설·비웃기, 회피.</li>
+<li><strong>격려</strong>: 칭찬(결과) vs 격려(과정). 낙담적 vs 격려적 교사.</li>
+<li><strong>수용</strong>: 평가·판단 없이 있는 그대로. 로저스의 핵심 조건. 수용 조건 5(수용선 확인·모두 수용·끝까지 듣기·평가 기준 접기·교사 자신의 감정도 수용).</li>
+<li><span class="st">★</span> 직접 강조: "대화에서 중요하고 기본적인 기술"(L326). 시험 관련: 중간고사=조별 활동, 상담 사례 발표(L326, L329).</li>
+</ul></div></section><section class="topic memo" id="s23"><details class="more"><summary>교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</summary><div class="inner"><p>7주차의 주의집중·경청·질문·구체화·직면 등은 책 목차의 <strong>5장 「상담의 기본 기법」 계열</strong>과 대응하는 것으로 보입니다. 다만 책 목차에는 <strong>반영·해석·침묵</strong> 등의 기법이 있으나 교안에는 없고(수업에서 다루지 않음), 책의 6~9장(상담 과정·진단·심리검사·학교상담 등 이후 장)에 해당하는 내용은 수업 자료에 없습니다. 본문은 확인하지 못했으므로 목차 수준의 대응입니다.</p></div></details></section>
+<nav class="pager" aria-label="이전·다음"><a class="pn" href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html">← W6 행동주의 치료</a><a class="pn mid" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음</a><span></span></nav>
+<p class="foot">근거: 교안(PDF)과 수업 녹음 스크립트. 교수님 용어·워딩을 살렸고, 새로 덧붙인 비유는 <b>‘이해를 돕는 비유(보충)’</b>로 따로 표시했습니다. 교재(이장호·정남운·조성호, 2011)는 목차 수준으로만 대조했습니다.</p>
+</main>
+</div>
+<script>(function(){
+ var toc=document.getElementById('toc'), tb=document.getElementById('tocToggle');
+ if(tb){tb.addEventListener('click',function(){var o=toc.classList.toggle('open');tb.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1100){toc.classList.remove('open');tb.setAttribute('aria-expanded','false');}});}
+ var cb=document.getElementById('citeToggle');
+ try{if(localStorage.getItem('gjsd-nocite')==='1'){document.body.classList.add('nocite');}}catch(e){}
+ function syncCite(){var n=document.body.classList.contains('nocite');cb.textContent=n?'출처 보이기':'출처 숨기기';cb.setAttribute('aria-pressed',n?'true':'false');}
+ if(cb){syncCite();cb.addEventListener('click',function(){document.body.classList.toggle('nocite');try{localStorage.setItem('gjsd-nocite',document.body.classList.contains('nocite')?'1':'0');}catch(e){}syncCite();});}
+ var links=[].slice.call(document.querySelectorAll('.toc ol:not(.wk) a'));
+ var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+ var ids=Object.keys(map).map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function onScroll(){var cur=null,y=window.scrollY+90;ids.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)cur=el.id;});
+  links.forEach(function(a){a.classList.remove('active');});if(cur&&map[cur])map[cur].classList.add('active');}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>

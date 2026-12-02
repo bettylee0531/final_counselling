@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>생활지도 및 상담 · W3 교사의 역할·연계기관과 정신분석적 상담이론(1)</title>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#1c2330; --muted:#5a6270; --line:#e2dacd;
+  --green:#1a5c44; --green2:#247556; --green-soft:#e8f4ee;
+  --navy:#1f3a68; --navy-soft:#eef3fa;
+  --gold:#8a6a12; --gold-bg:#fff6d4; --coral:#a32018; --coral-bg:#fff1ee;
+  --good:#1d7a43; --bad:#c0392b;
+  --shadow:0 1px 2px rgba(28,35,48,.06),0 8px 24px rgba(28,35,48,.06);
+  --radius:14px; --topbar-h:56px;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16.5px;line-height:1.72;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(ellipse at top,rgba(36,117,86,.06),transparent 50%),linear-gradient(180deg,#f7f3eb 0%,var(--bg) 200px);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green)}
+button{font-family:inherit}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:100}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--topbar-h);padding:0 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:14.5px;color:var(--green);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeknav{display:none;gap:4px;align-items:center}
+.weeknav a{text-decoration:none;font-weight:700;font-size:13px;color:var(--navy);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px}
+.weeknav a:hover{background:var(--green-soft)}
+.weeknav a.cur{background:var(--green);color:#fff;border-color:var(--green)}
+.weeknav a.qlink{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:4px}
+.tbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.tbtn[aria-expanded="true"]{background:var(--green-soft);border-color:#b7d8c8}
+.layout{display:block;max-width:1160px;margin:0 auto}
+.toc{display:none;position:fixed;top:var(--topbar-h);left:0;right:0;z-index:35;background:var(--paper);border-bottom:1px solid var(--line);max-height:calc(100vh - var(--topbar-h));overflow:auto;padding:10px 14px 16px;box-shadow:var(--shadow)}
+.toc.open{display:block}
+.toc h2{margin:10px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--green-soft)}
+.toc a.active{background:var(--green);color:#fff;font-weight:700}
+.toc ol.wk a.cur{background:var(--navy-soft);font-weight:700;color:var(--navy)}
+.toc ol.wk b{color:var(--green)}
+.toc a.qa{margin-top:6px;background:var(--navy);color:#fff;font-weight:700;text-align:center}
+main{min-width:0;padding:18px 14px 80px;max-width:860px;margin:0 auto}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero .eyebrow{color:var(--green);font-weight:700;font-size:13px;margin:0 0 4px}
+.hero h1{margin:0 0 12px;font-size:1.6rem;line-height:1.3;letter-spacing:-.03em;color:var(--navy)}
+.ov p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;word-break:keep-all}
+.chip.star{border-color:#f0c0ba;background:var(--coral-bg);color:var(--coral);font-weight:700}
+.chip.ci2{border-color:#cfd8ea;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.chip.tip{border-color:#e4d08a;background:var(--gold-bg);color:var(--gold);font-weight:700}
+.chip.exm{border-color:#b7d8c8;background:var(--green-soft);color:var(--green);font-weight:700}
+.chip.warn{border-color:#f0c0ba;background:#fff;color:var(--bad)}
+.chip.q{border-color:#c5c9d1;background:#f3f4f6;color:#444}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 4px}
+.flow span{background:var(--navy-soft);border:1px solid #c9d6ea;padding:5px 11px;border-radius:999px;font-weight:700;font-size:14px;color:var(--navy);text-align:center}
+.flow .arr{background:none;border:0;color:var(--green);padding:0 1px}
+.flow.cards span{border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.6px;line-height:1.45;flex:1 1 92px}
+.flow.cards span b+br{display:none}
+.flow.cards span b{display:block;color:var(--green);font-size:14.5px}
+.flow.cards .arr{flex:0 0 auto}
+section.topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+section.topic>h2{margin:0 -20px 12px;padding:12px 20px;background:var(--green);color:#fff;font-size:1.13rem;line-height:1.4;letter-spacing:-.02em;border-radius:13px 13px 0 0}
+section.topic>h2 .num{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:0 9px;margin-right:6px;font-size:.9em}
+section.cmp>h2{background:var(--navy)}
+section.warn>h2{background:#a8541a}
+section.recap>h2{background:var(--gold);}
+section.memo{padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;color:var(--muted);background:#f3efe5;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.summary{background:var(--gold-bg);border-left:5px solid #d4a017;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px}
+.summary .lbl{font-weight:800;color:var(--gold);margin-right:8px}
+.summary.mini{padding:7px 12px;margin:0 0 10px;font-size:15px}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px;line-height:1.45}
+h3 .chip{margin-left:6px;vertical-align:2px}
+h4{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:4px 0 12px;padding-left:1.3em}
+li{margin:4px 0}
+strong{color:#14304f}
+.st{color:var(--coral);font-weight:800}.ci{color:var(--navy);font-weight:800}
+.cite{font-size:12.5px;color:#8b93a1;white-space:nowrap}
+.cite.long{white-space:normal}
+body.nocite .cite{display:none}
+.ex,.tipbox,.analogy,.unclear,.warnbox{border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{background:var(--green-soft);border-left:5px solid var(--green2)}
+.ex .lbl,.tipbox .lbl,.analogy .lbl,.warnbox .lbl{font-weight:800;margin-right:6px;display:inline-block}
+.ex .lbl{color:var(--green)}
+.tipbox{background:var(--navy-soft);border-left:5px solid var(--navy)}
+.tipbox .lbl{color:var(--navy)}
+.analogy{background:var(--gold-bg);border:1.5px dashed #d4a017}
+.analogy .lbl{color:var(--gold)}
+.analogy.sup{background:#fdf6ff;border-color:#b58ad0}
+.analogy.sup .lbl{color:#6b3a8a}
+.warnbox{background:#fff6f0;border-left:5px solid #d97706}
+.unclear{background:#f4f4f5;border:1.5px dashed #9aa0a8;font-size:14.8px}
+.unclear .lbl{font-weight:800;margin-right:6px;color:#555}
+.table-wrap{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.8px;min-width:300px}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:center;font-weight:700}
+td{border:1px solid #d5dbe6;padding:7px 9px;vertical-align:top;background:#fff}
+tbody tr:nth-child(even) td{background:#f6f8fb}
+td:first-child{min-width:5.5em}
+section.cmp td:first-child,td:first-child strong{color:var(--navy)}
+.warnlist ul{list-style:none;padding:0;margin:0}
+.warnlist li{background:#fff6f0;border-left:5px solid #d97706;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0}
+.recap ul{padding-left:1.1em}
+.recap li::marker{color:var(--gold)}
+details.more{margin:0;border-radius:var(--radius);background:#fbfaf6;border:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:700;padding:11px 18px;color:var(--navy);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ ";color:var(--green)}
+details.more[open]>summary::before{content:"▾ "}
+details.more .inner{padding:0 18px 12px;font-size:15px;color:#3a4352}
+.fig{margin:12px 0 6px;padding:10px 6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig figcaption,.cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 8px 8px}
+svg text{font-family:var(--font);fill:#1c2330}
+svg .tw{fill:#fff}.tb{font-weight:700}.ts{font-size:12px;fill:#5a6270}.tn{fill:#1f3a68}.tg{fill:#1a5c44}.tr{fill:#a32018}
+svg .bn{fill:#eef3fa;stroke:#9db4d8;stroke-width:1.5}
+svg .bg{fill:#e8f4ee;stroke:#7fb89c;stroke-width:1.5}
+svg .by{fill:#fff6d4;stroke:#d4a017;stroke-width:1.5}
+svg .br{fill:#fff1ee;stroke:#e29b93;stroke-width:1.5}
+svg .bw{fill:#fff;stroke:#c3cfe0;stroke-width:1.5}
+svg .bdn{fill:#1f3a68;stroke:none}svg .bdg{fill:#1a5c44;stroke:none}svg .bdr{fill:#a32018;stroke:none}svg .bdy{fill:#8a6a12;stroke:none}
+svg .ln{stroke:#1f3a68;stroke-width:2;fill:none}svg .lg{stroke:#1a5c44;stroke-width:2;fill:none}svg .lr{stroke:#a32018;stroke-width:2;fill:none}
+svg .dash{stroke-dasharray:6 5}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:var(--navy-soft);border:1px solid #d4deee;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.card b.t{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;margin:-2px -2px 8px;font-size:14.5px}
+.card.g{background:var(--green-soft);border-color:#b7d8c8}.card.g b.t{background:var(--green)}
+.card.y{background:var(--gold-bg);border-color:#e4d08a}.card.y b.t{background:var(--gold)}
+.card.r{background:var(--coral-bg);border-color:#f0c0ba}.card.r b.t{background:var(--coral)}
+.grid22{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:12px 0;font-size:14.3px}
+.grid22 .hd{background:var(--navy);color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.grid22 .lab{background:#e9eef6;padding:8px;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.grid22 .cell{padding:10px;border-radius:8px;border:1px solid var(--line)}
+.grid22 .cell b{display:block;margin-bottom:2px}
+.grid22 .c1{background:#eaf7ef;border-color:#b7e0c4}.grid22 .c2{background:#fdeeee;border-color:#f0c0ba}
+.grid22 .c3{background:#eef3fa;border-color:#c9d6ea}.grid22 .c4{background:#fff6d4;border-color:#e4d08a}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.eg div{border:1px solid #d4deee;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:13.8px;line-height:1.5}
+.eg div b.l{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;background:var(--green);color:#fff;border-radius:50%;margin-right:5px;font-size:.95em}
+.eg div b.n{display:block;margin:2px 0 2px;color:var(--navy)}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:stretch;margin:26px 0 12px;flex-wrap:wrap}
+.pn{flex:1 1 180px;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;color:var(--navy);box-shadow:var(--shadow)}
+.pn.r{text-align:right}.pn.mid{text-align:center;background:var(--navy);color:#fff;border-color:var(--navy)}
+.pn:hover{filter:brightness(.97)}
+.foot{font-size:12.8px;color:var(--muted);text-align:center;margin:10px 6px}
+@media (min-width:760px){.weeknav{display:flex}}
+@media (min-width:1100px){
+  .layout{display:flex;align-items:flex-start;gap:8px}
+  .toc{display:block;position:sticky;top:calc(var(--topbar-h) + 12px);left:auto;right:auto;flex:0 0 250px;width:250px;max-height:calc(100vh - var(--topbar-h) - 24px);margin:12px 0 0 6px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;z-index:1}
+  .tocbtn{display:none}
+  main{flex:1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .hero{padding:18px 16px 14px}.hero h1{font-size:1.35rem}
+  section.topic{padding:6px 14px 16px}section.topic>h2{margin:0 -14px 10px;padding:10px 14px;font-size:1.05rem}
+  .cards2,.cards3{grid-template-columns:1fr}
+  .grid22{font-size:13.2px}
+  .tbtn{padding:6px 9px}
+}
+@media print{.topbar,.toc,.pager{display:none}body{background:#fff}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f3a68"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a5c44"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a32018"/></marker>
+</defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="brand"><b>생활지도 및 상담 · W3 공부 페이지</b><span>교사의 역할·연계기관과 정신분석적 상담이론(1)</span></div>
+  <nav class="weeknav" aria-label="주차 이동"><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html">W2</a><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html" class="cur" aria-current="page">W3</a><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html">W4</a><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html">W5</a><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html">W6</a><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html">W7</a><a class="qlink" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">문제 풀기</a></nav>
+  <button type="button" class="tbtn" id="citeToggle" aria-pressed="false" title="본문 속 (W5 L128) 같은 스크립트 줄 번호 표시를 켜고 끕니다">출처 숨기기</button>
+  <button type="button" class="tbtn tocbtn" id="tocToggle" aria-expanded="false" aria-controls="toc">목차</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="목차">
+  <h2>이 주차 목차</h2>
+  <ol><li><a href="#overview">한눈에 보기</a></li><li><a href="#s1">1. 교사의 역할</a></li><li><a href="#s2">2. 생활지도 역량</a></li><li><a href="#s6">3. 교사의 생활지도 및 상담 내용: 4C</a></li><li><a href="#s7">4. 학교상담을 위한 연계기관</a></li><li><a href="#s8">5. 정신분석 이론의 위치: 이론의 지형</a></li><li><a href="#s9">6. 기본견해: 정신결정론과 무의식</a></li><li><a href="#s11">7. 인간의 의식구조</a></li><li><a href="#s12">8. 성격의 삼원구조: 원초아·자아·초자아</a></li><li><a href="#s13">9. 성격의 발달과정</a></li><li><a href="#s14">비교 · 이론의 두 줄기와 프로이트 vs 에릭슨</a></li><li><a href="#s15">헷갈리는 점</a></li><li><a href="#s16">한눈에 정리</a></li><li><a href="#s17">교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</a></li></ol>
+  <h2>다른 주차</h2>
+  <ol class="wk"><li><a href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html"><b>W2</b> 학교상담·생활지도의 이해</a></li><li><a href="W3_%EA%B5%90%EC%82%AC%EC%9D%98%EC%97%AD%ED%95%A0_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D1.html" class="cur"><b>W3</b> 교사의 역할 · 정신분석(1)</a></li><li><a href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html"><b>W4</b> 정신분석(2) · 인간중심</a></li><li><a href="W5_%EC%9D%B8%EC%A7%80%EC%A3%BC%EC%9D%98_%EC%97%98%EB%A6%AC%EC%8A%A4%EC%99%80%EB%B2%A1.html"><b>W5</b> 인지주의(엘리스·벡)</a></li><li><a href="W6_%ED%96%89%EB%8F%99%EC%A3%BC%EC%9D%98%EC%B9%98%EB%A3%8C.html"><b>W6</b> 행동주의 치료</a></li><li><a href="W7_%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%99%80%EC%83%81%EB%8B%B4%EA%B8%B0%EC%88%A0.html"><b>W7</b> 생활지도 및 상담기술</a></li><li><a class="qa" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음 (W2~W7 전체)</a></li></ol>
+</nav>
+<main id="content">
+<div class="hero" id="overview">
+  <p class="eyebrow">건국대학교 사범대 · 교직과목 생활지도 및 상담 · 2026-2학기 · 3주차</p>
+  <h1>교사의 역할·연계기관과 정신분석적 상담이론(1)</h1>
+  <div class="ov"><p>3주차 수업은 두 부분입니다. <strong>앞부분(L5~L153)</strong>은 2주차 교안의 뒷부분인 <strong>p.12~p.21(교사의 역할, 생활지도 및 상담 역량, 4C, 학교상담 연계기관)</strong>을 설명했습니다. <strong>뒷부분(L164~)</strong>부터는 3주차 교안 「정신분석적 상담이론」(9쪽)에 들어가 이론의 지형, 정신결정론, 무의식과 의식구조, 삼원구조, 성격 발달(구강기~)을 다뤘습니다. 발달과정의 나머지, 불안, 방어기제, 상담 방법은 4주차 수업에서 이어집니다.</p>
+<div class="unclear"><span class="lbl">❓ 참고</span>
+<p><strong>시험 관련 언급 후보(확정 아님).</strong> 수업 시작에서 교수님이 강의 자료 공유 요청을 언급하며 "강의 끝나면 사실 이게 크게 신보는 데 도움은 되지는 않을 거예요. 그냥 개념, 요약 이런 식으로 해 와가지고"라고 했습니다<span class="cite">(W3 L5)</span>. '신보는'이 '시험 보는'인지는 전사만으로 확정할 수 없습니다.</p>
+</div></div>
+  <div class="flow"><span>교사의 역할 6가지</span><span class="arr">→</span><span>생활지도 역량 3가지</span><span class="arr">→</span><span>4C · 연계기관</span><span class="arr">→</span><span>정신결정론 · 무의식</span><span class="arr">→</span><span>의식구조</span><span class="arr">→</span><span>삼원구조</span><span class="arr">→</span><span>발달 5단계</span></div>
+  <div class="legend">
+    <span class="chip star">★ 교수님이 직접 강조</span>
+    <span class="chip ci2">◎ 길게 설명·예시 많음</span>
+    <span class="chip tip">💡 비유 · 쉬운 설명</span>
+    <span class="chip exm">📌 수업 예시</span>
+    <span class="chip warn">⚠️ 헷갈리는 포인트</span>
+    <span class="chip q">❓ 전사·자료가 불분명한 부분</span>
+  </div>
+</div>
+<section class="topic" id="s1"><h2><span class="num">1</span> 교사의 역할</h2><div class="meta"><span class="tag">[W2 교안 p.12]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>교사의 역할은 교수전문가·지도자·관리자·동기촉진자·상담가·모델 6가지이고, 교사는 문제를 가장 빨리 발견하는 게이트키퍼다.</div><p>교수님은 교사가 지식 전달 이외에 다양한 역할을 가진다는 것을 학생들도 이미 안다고 하며 교안의 <strong>교사의 역할 6가지</strong>를 설명했습니다<span class="cite">(W3 L11~L29)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>역할</th>
+<th>수업 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>교수 전문가</strong></td>
+<td>교과 지식을 가르치는 기본적 역할</td>
+</tr>
+<tr>
+<td><strong>모델</strong></td>
+<td>학생들이 "좋은 교사상"을 떠올리면 누구나 닮고 싶은 교사가 있듯이, 학생은 교사의 모습을 보며 꿈을 꿉니다. 공식적으로 "교사는 모델"이라고 정해진 것은 아니지만 모델로서의 역할을 하므로 연예인·공인처럼 더 엄격한 도덕적 잣대를 받는다고 했습니다<span class="cite">(W3 L14)</span>.</td>
+</tr>
+<tr>
+<td><strong>지도자</strong></td>
+<td>학급과 학생들을 이끄는 리더십</td>
+</tr>
+<tr>
+<td><strong>관리자</strong></td>
+<td>학생들을 관리하는 역할</td>
+</tr>
+<tr>
+<td><strong>동기촉진자</strong></td>
+<td>교수님은 자신이 지도학생(외국인 학생)에게 "논문 쓰는 게 너무 무서워요"라는 말을 듣고 좌절한 마음을 다독이며 "이 과정에 큰 의미가 있다"고 동기를 올려준 경험을 예로 들었습니다. 교사도 학생이 넘어지고 꺾일 때 동기를 북돋워 다시 생기를 넣어 주어야 한다는 설명입니다<span class="cite">(W3 L17~L20)</span>.</td>
+</tr>
+<tr>
+<td><strong>상담가</strong></td>
+<td>학생에게 심리적으로 도움을 주어야 하는 순간이 많습니다. 교수님은 연구에 따르면 학생의 문제·부적응을 <strong>가장 빨리 발견하는 사람이 교사</strong>이며, 그래서 교사를 <strong>게이트키퍼</strong>라고 부른다고 했습니다. 교사가 먼저 발견해서 부모에게 알리고 전문가에게 의뢰하는 것이 가장 중요한 역할입니다<span class="cite">(W3 L23~L26)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>교수님은 이런 다양한 역할을 알아야 하는 이유로 자신의 경험을 들었습니다. 상담자라는 정체성으로 훈련받고 취직했더니 공문 작성 같은 다른 역할이 들어와 <strong>역할에 대한 혼란</strong>을 겪었다는 것입니다<span class="cite">(W3 L29)</span>.</p></section><section class="topic" id="s2"><h2><span class="num">2</span> 생활지도 역량</h2><div class="meta"><span class="tag">[W2 교안 p.13~14]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>생활지도 역량은 자기자각·자기성찰, 공감능력, 관찰력(호기심) 세 가지이고, ★ 나를 아는 것이 가장 중요하다.</div><p>교안은 담임교사의 생활지도 및 상담 역량을 <strong>세 가지</strong>로 제시합니다: <strong>① 자기자각(self-awareness)과 자기성찰(introspection), ② 공감능력(empathy), ③ 관찰력(observation)</strong>.</p><h3 id="s3">① 자기자각과 자기성찰<span class="chip star">★ 수업에서 강조</span></h3><p>교수님은 "제일 첫 출발은 뭐다? 나를 아는 … 소크라테스 '너 자신을 알라' 이러잖아요. <strong>정말 중요합니다</strong>"라고 했습니다<span class="cite">(W3 L38 <span class="st">★</span>)</span>. 이유로 든 것은 다음과 같습니다.</p>
+<ul>
+<li>자기 정신건강과 <strong>좋은 관계</strong>(배우자·가족 관계 포함)를 맺는 데 필요합니다. 의사소통·대인관계 스킬도 중요하지만 출발은 자기를 아는 것입니다<span class="cite">(W3 L35~L41)</span>.</li>
+<li><strong>진로 선택</strong>에도 필요합니다. 월급이나 경제적 안락함만 볼 게 아니라 나의 생활습관·성향이 맞아야 합니다. 예: 내 안의 욕구는 돈을 많이 벌고 싶지만, 금융업에 가보니 엄청난 스트레스와 체력적 극기를 요구해 돈은 벌어도 삶이 피폐해질 수 있고, 조용하고 내성적인 사람이 영업을 하며 외향성을 개발해야 하면 쉽지 않습니다<span class="cite">(W3 L44~L47)</span>.</li>
+<li><strong>교사·상담자 자신의 한계 때문</strong>입니다. 교사가 가르치고 지도하는 면만 있으면 학생의 나약함이 이해되지 않을 수 있고, 나의 나약함이 이해를 방해할 수도 있습니다. 그래서 상담자는 자기 이해와 자기 성찰을 먼저 해야 하고, 상담자가 되려면 <strong>교육 분석</strong>이라는 이름으로 자신이 어떤 사람인지 치료를 받기도 한다고 했습니다<span class="cite">(W3 L50)</span>.</li>
+<li>예: 내가 아버지에 대한 분노가 극에 달해 있고 아직 해결되지 않았는데, 학생이 도와달라고 오면 <strong>역전이</strong>가 일어날 수 있고, 그러면 학생이 도움을 받으러 왔다가 또 다른 상처를 받을 수 있다고 했습니다<span class="cite">(W3 L53)</span>. 역전이는 W4에서 다시 나옵니다.</li>
+</ul><h3 id="s4">② 공감능력</h3><p>교수님은 공감을 "상대방이 느끼는 걸 그대로 느껴야 되는" 것과 연결지었습니다<span class="cite">(W3 L56)</span>. 동정과 공감의 차이와 호상 예시는 W2 장에 있습니다. 이 주차에서는 교수님이 <strong>상대의 입장을 이해하는 폭을 넓히는 것</strong>을 강조했고, 그 예로 가난 속에서 열심히 공부한 부모가 풍요로운데도 공부하지 않는 자녀를 이해하지 못해 싸우고 관계가 깨지는 상황을 들었습니다. 그래서 "이해의 폭, 경험의 폭을 넓혀서" 이해해야 한다고 했습니다<span class="cite">(W3 L107)</span>.</p><h3 id="s5">③ 관찰력 (호기심)</h3><p>교수님은 교사가 게이트키퍼 역할을 하려면 먼저 <strong>관찰</strong>을 해야 하고, 호기심이 있어야 관찰할 수 있다고 했습니다. "호기심이 있으면 이것도 궁금하고 저것도 궁금해서 서로 이야기를 나누다 보면 이해의 폭이 굉장히 넓어질 수 있다"는 설명입니다<span class="cite">(W3 L110~L113)</span>. 교수님은 이 역량 중 "제일 강조하는 게 호기심을 가져라"는 취지로 말했습니다.</p>
+<p><strong>사례(관찰 → 연계).</strong> 교수님이 든 사례는 이렇습니다. 학생이 안 보이는 곳을 긁어 상처가 생긴 것을 교사가 우연히 발견합니다. "별거 아니에요, 긁혔어요"라고 하지만 상처가 하나, 둘, 셋이 되면 단순한 것이 아닐 수 있으므로 환경적 측면의 보호와 예방이 필요하다고 감지합니다. 집에 알리고 학교에서도 지켜보겠다고 하되, 심각성이 생각보다 크고 내가 감당할 수 없다고 판단되면 <strong>위센터 등 상담자에게 연계</strong>합니다<span class="cite">(W3 L116~L122)</span>. 교수님은 "역량과 한계를 벗어나는 것까지는 여러분에게 요구하지 않는다"고 했습니다. 그렇다고 손을 놓는 게 아니라 <strong>연계</strong>하는 것이 교사의 역할입니다<span class="cite">(W3 L113)</span>.</p></section><section class="topic" id="s6"><h2><span class="num">3</span> 교사의 생활지도 및 상담 내용: 4C</h2><div class="meta"><span class="tag">[W2 교안 p.15]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>교사가 하는 생활지도·상담의 내용은 4C(Counseling·Consulting·Coordination·Classroom Instruction)다.</div><p>교안은 교사의 생활지도 및 상담 내용을 네 가지 <strong>C</strong>로 정리합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>4C</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Counseling</strong></td>
+<td>상담</td>
+</tr>
+<tr>
+<td><strong>Consulting</strong></td>
+<td>자문</td>
+</tr>
+<tr>
+<td><strong>Coordination</strong></td>
+<td>조정</td>
+</tr>
+<tr>
+<td><strong>Classroom Instruction</strong></td>
+<td>교실수업</td>
+</tr>
+</tbody>
+</table></div>
+<p>수업에서는 이 슬라이드를 "이와 같은 내용이 있다는 것만 보시라"고 가볍게 넘어갔습니다<span class="cite">(W3 L113)</span>.</p></section><section class="topic" id="s7"><h2><span class="num">4</span> 학교상담을 위한 연계기관</h2><div class="meta"><span class="tag">[W2 교안 p.16~21]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>교사가 혼자 다루기 어려운 문제는 청소년상담복지센터·Wee 클래스·정신건강증진센터 등 연계기관과 전문상담교사로 연결한다.</div><p>교수님은 연계기관을 소개하는 이유를 "제가 학교 현장을 나가거나 이런 기관들이 있다는 것을 알려 드리기 위해서"라고 하면서, 이 기관들에 학생을 연계할 수 있다는 점을 강조했습니다<span class="cite">(W3 L122~L149)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>기관</th>
+<th>교안·수업 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>한국청소년상담복지개발원</strong></td>
+<td>여성가족부 산하 공공기관. 전국 400여 개 청소년상담복지센터와 학교 밖 청소년 지원센터(꿈드림)를 총괄하는 <strong>중앙기관</strong>. 책·정책·상담 자료가 많아 문제 영역별 발표 자료를 얻기 좋다고 했습니다<span class="cite">(W3 L128~L134)</span>.</td>
+</tr>
+<tr>
+<td><strong>청소년상담복지센터</strong></td>
+<td>시·도, 시·군·구 단위의 지역사회 센터(예: 광진구, 서초구). 건전한 청소년 육성·보호를 위해 상담, 긴급구조, 자활지원, 교육, 연구를 합니다. 지역사회 청소년 통합지원체계의 중심입니다.</td>
+</tr>
+<tr>
+<td><strong>청소년지원센터 꿈드림</strong></td>
+<td><strong>학교 밖 청소년</strong>을 대상으로 상담지원, 직업체험, 취업지원을 합니다.</td>
+</tr>
+<tr>
+<td><strong>Wee 프로젝트</strong></td>
+<td>학교(<strong>Wee 클래스</strong>) – 지역교육청(<strong>Wee 센터</strong>) – 시·도교육청(<strong>Wee 스쿨</strong>)의 다중 통합지원 서비스망입니다. 교수님: 위클래스는 학교 안에 있어 전문상담교사에게 수시로 드나들며 바로 접근할 수 있고, 위센터는 교육청 단위의 더 큰 기관으로 학교 요청 시 상담 업무 지원도 합니다. <strong>위스쿨</strong>은 학사 일정을 맞추면서 치유와 교육을 함께 받을 수 있는 곳이지만 시·도교육청 차원에서 설치하는 것으로 "그렇게 많이 활성화되어 있지는 않아서" 위센터 수준으로 많이 연계하게 될 것이라고 했습니다<span class="cite">(W3 L137~L140)</span>.</td>
+</tr>
+<tr>
+<td><strong>그 밖의 기관</strong></td>
+<td>정신건강증진센터(보건소 내에도 있음), 사설 상담기관, 학교 내 복지팀<span class="cite">(W3 L125)</span>. 교안은 연계기관 유형으로 Wee 센터, 사설 청소년상담기관, 청소년복지센터, 정신건강증진센터를 제시합니다.</td>
+</tr>
+<tr>
+<td><strong>전문상담교사</strong></td>
+<td>지역교육청 상담실과 학교 현장에서 학생의 정신건강·복지(인성교육)를 담당하고, 개인·집단 상담으로 학교 부적응과 일탈을 예방합니다. <strong>학력 또는 경력에 따라 1급·2급</strong>이 있습니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>전문상담교사가 되는 길(수업).</strong> 교육부가 인정한 대학에 전문상담교사 양성 프로그램이 있고, 2급이 되려면 교사 자격증과 상담 전공이 필요합니다. 사범대를 나와 상담 자격이 없다면 교육대학원에서 상담을 공부해 2급으로 임용될 수 있고, <strong>2급 정교사 자격증과 교사 경력 3년</strong>이 있으면 1급 전문상담교사 과정에 지원할 자격이 된다고 했습니다. 공립은 임용고시를 봐야 합니다<span class="cite">(W3 L143~L149)</span>.</p>
+<div class="unclear"><span class="lbl">❓ 참고</span>
+<p>교안 p.19의 센터 개소 수(204개소/225개소 등)는 텍스트 추출이 뒤섞여 어느 기관의 숫자인지 확정하지 못했습니다. 교수님도 "200개가 넘어요. 그때만 해도 225개인데 지금은 아마 더 많을 것"이라고만 했습니다<span class="cite">(W3 L134)</span>. Wee 수치(교안: Wee 클래스 6,357개소, Wee 센터 196개소, Wee 스쿨 13개소)는 수업에서 거의 다루지 않았습니다.</p>
+</div></section><section class="topic" id="s8"><h2><span class="num">5</span> 정신분석 이론의 위치: 이론의 지형</h2><div class="meta"><span class="tag">[W3 교안 p.1]</span><span class="chip star">★ 수업에서 강조</span></div><div class="summary"><span class="lbl">한 줄 요약</span>이론은 ‘사람을 이해하는 틀’이다. 정신분석 → 인간중심 → 인지 → 행동 순으로 4개를 배우고, 정신분석은 임상에서 나온 이론의 시초다.</div><p>3주차 교안 제목은 「프로이트의 정신분석상담이론」입니다. 교수님은 이론으로 들어가며 다음을 말했습니다.</p>
+<ul>
+<li>"정신분석 이론은 <strong>되게 중요한 이론</strong>이어서 자세히 설명을 하다 보면 밀릴 수 있으니까 … 우리는 <strong>4개의 이론</strong>을 공부할 거예요. 4주 안에는 다 4개를 볼 거다"<span class="cite">(W3 L164 <span class="st">★</span>)</span>.</li>
+<li><strong>이론이란</strong> "사람을 이해하는 틀"입니다. "왜 저렇게 문제가 됐을까? 설명해 주는 틀을 제공해 준다"<span class="cite">(W3 L164)</span>.</li>
+<li><strong>이론 순서</strong>: 실러버스에 정신분석 → 인간중심 → 인지치료 → 행동주의 순으로 공부한다고 되어 있다고 했습니다<span class="cite">(W3 L167 <span class="st">★</span>)</span>.</li>
+<li><strong>이론의 두 줄기</strong>: 하나는 <strong>임상 현장</strong>에서 환자를 치료한 경험을 이론화한 것이고, 다른 하나는 <strong>동물 실험실</strong>에서 인간의 행동을 설명하는 이론입니다. 임상에서 나온 이론들의 시초가 정신분석이고, 행동주의는 동물 실험실에서 나온 이론입니다<span class="cite">(W3 L170 <span class="st">★</span>)</span>.</li>
+<li>정신분석은 인지치료·인간중심 등 <strong>다양한 이론의 뿌리</strong>이고, 그만큼 다른 이론들의 공격을 많이 받았다고 했습니다. 예를 들어 벡은 프로이트의 이론을 공부하면서 인지치료를 만들었습니다<span class="cite">(W3 L173~L179)</span>. 프로이트는 <strong>과거를 강조</strong>하는데 이후 이론들은 그렇지 않은 점이 다릅니다<span class="cite">(W3 L182)</span>.</li>
+</ul><div class="flow"><span><b>정신분석</b></span><span class="arr">→</span><span><b>인간중심</b></span><span class="arr">→</span><span><b>인지치료</b></span><span class="arr">→</span><span><b>행동주의</b></span></div><div class="cards2"><div class="card g"><b class="t">임상 현장에서 나온 이론</b>환자를 치료한 경험을 이론화. 시초는 정신분석(→ 인간중심·인지 등)</div><div class="card y"><b class="t">동물 실험실에서 나온 이론</b>인간의 행동을 설명하는 이론 = 행동주의</div></div><p class="cap">실러버스 순서와 이론의 두 줄기 (W3 L164~L170 ★)</p></section><section class="topic" id="s9"><h2><span class="num">6</span> 기본견해: 정신결정론과 무의식</h2><div class="meta"><span class="tag">[W3 교안 p.2]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>프로이트의 기본견해는 정신결정론(정신현상에는 원인이 있고 그 원인은 과거)과 ‘인간은 무의식적 존재’이다.</div><div class="cards2"><div class="card g"><b class="t">정신결정론</b>정신현상에는 <b>원인</b>이 있다 → 그 원인은 <b>과거</b>(중요한 사람, 특히 주 양육자와의 어린 시절 경험)</div><div class="card g"><b class="t">무의식적 존재</b>알고 있는 세계보다 <b>모르는 세계</b>의 영향을 더 많이 받는다</div></div><p>교안은 프로이트의 인간관을 두 가지로 제시합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>개념</th>
+<th>교안</th>
+<th>수업 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정신결정론</strong></td>
+<td>모든 정신적 현상의 결과에는 <strong>원인</strong>이 있다.</td>
+<td>신체를 뺀 모든 정신현상(마음·인지 등)에는 원인이 있습니다. 농담이나 실수 같은 일상의 정신현상에도 원인이 있고, 프로이트는 그 원인이 <strong>과거(중요한 사람, 특히 주 양육자와의 어린 시절 경험)</strong>에서 온다고 봤습니다<span class="cite">(W3 L203~L209, W4 L2)</span>.</td>
+</tr>
+<tr>
+<td><strong>무의식</strong></td>
+<td>인간은 <strong>무의식적 존재</strong>이다.</td>
+<td>무의식에 쌓인 경험이 현재에 영향을 미칩니다. 교수님: "무의식은 아는 것이 아니라 <strong>모르는 것, 의식에 없는 것</strong>"이고, 알고 있는 세계보다 모르는 세계의 영향을 많이 받으므로 인간은 무의식적 존재라고 한다고 했습니다<span class="cite">(W3 L227, L239)</span>.</td>
+</tr>
+</tbody>
+</table></div><h3 id="s10">수업 사례: 3살 때 동생의 죽음 (W3 L209~L227, W4 L125~L140)</h3><p>교수님은 정신결정론과 무의식을 이해시키려고 <strong>가상의 사례</strong>("이건 가상이에요")를 길게 들었습니다.</p>
+<ol>
+<li>한 부인이 상담을 받으러 와서 "남편이 싸우면 그냥 집을 나가버린다, 회피하고 단절하고 자기 감정을 잘 얘기하지 않는다"고 호소합니다.</li>
+<li>남편의 첫 기억을 물으니, 3살 때 한 살 남짓 동생이 아파서 죽었고, 부모님이 엄청 슬피 울었다는 것입니다.</li>
+<li>3살 아이는 죽음의 의미를 잘 모르고, 믿고 의지하는 부모가 이성을 놓을 정도로 우는 모습을 보며 <strong>공포와 불안</strong>을 느낍니다. 그 아이는 멍하니 있었습니다. 교수님은 "자기까지 울면 슬퍼하는 부모님에게 부담이 된다고 느껴서 정신적으로 마비가 됐을 수 있다"고 해석했습니다<span class="cite">(W4 L134)</span>.</li>
+<li>너무 두렵고 불안한 순간이므로 의식하지 않으려 하고, 그것이 <strong>의식 밑, 즉 무의식에 쌓입니다</strong><span class="cite">(W3 L227)</span>.</li>
+<li>어른이 된 남편은 부부 사이에 갈등이 생기면 불안해지고 정신적 상태가 무너지는 것을 피하려고 <strong>대항하거나 해결하기보다 혼자 조용히 들어가 버리는</strong> 행동 패턴을 보이고, 그래서 크고 작은 오해와 갈등이 생깁니다<span class="cite">(W4 L134~L140)</span>. 교수님은 "어린 시절의 영향이다"라고 정리했습니다.</li>
+</ol>
+<p>교수님은 이 사례가 정신분석에서 <strong>첫 기억</strong>을 중요하게 탐색하는 이유<span class="cite">(W4 L122~L125)</span>를 보여준다고 했습니다.</p></section><section class="topic" id="s11"><h2><span class="num">7</span> 인간의 의식구조</h2><div class="meta"><span class="tag">[W3 교안 p.3]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>마음은 의식·전의식·무의식으로 나뉘고, 치료의 핵심은 무의식을 의식화하는 것이다.</div><figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="교안 p.3의 그림은 바다 위에 떠 있는 섬(빙산) 모양 — 의식 · 전의식 · 무의식 (W3 L230~L272)"><rect x="0" y="108" width="640" height="222" fill="#dbe8f6"/><line x1="0" y1="108" x2="640" y2="108" stroke="#5b86b8" stroke-width="2" stroke-dasharray="7 5"/><polygon points="300,34 346,108 254,108" fill="#fff" stroke="#8aa0c0" stroke-width="2"/><polygon points="254,108 346,108 436,172 470,240 400,312 250,302 186,236 212,166" fill="#b9d0ec" stroke="#6f93c4" stroke-width="2"/><polygon points="253,108 347,108 360,140 240,140" fill="#8fb2e0" fill-opacity=".75"/><text x="300" y="90" text-anchor="middle" class="tb tn" font-size="14"><tspan x="300" dy="0">의식</tspan></text><text x="300" y="128" text-anchor="middle" class="tb tn" font-size="13"><tspan x="300" dy="0">전의식</tspan></text><text x="318" y="226" text-anchor="middle" class="tb tn" font-size="19"><tspan x="318" dy="0">무의식</tspan></text><text x="318" y="250" text-anchor="middle" class="" font-size="13"><tspan x="318" dy="0">알 수 없는 영역</tspan></text><text x="318" y="270" text-anchor="middle" class="ts" font-size="12.5"><tspan x="318" dy="0">“무한한 자원의 보고”</tspan></text><text x="168" y="56" text-anchor="end" class="tb" font-size="13"><tspan x="168" dy="0">바다 위 = 의식</tspan></text><text x="168" y="76" text-anchor="end" class="" font-size="12.5"><tspan x="168" dy="0">우리가 알고 있는 영역</tspan></text><line x1="176" y1="66" x2="262" y2="96" class="ln" marker-end="url(#ah)"/><text x="204" y="134" text-anchor="end" class="tb" font-size="13"><tspan x="204" dy="0">경계 = 전의식</tspan></text><text x="204" y="154" text-anchor="end" class="" font-size="12.5"><tspan x="204" dy="0">조금만 노력하면</tspan><tspan x="204" dy="15">알 수 있는 영역</tspan><tspan x="204" dy="15">(설단 현상)</tspan></text><line x1="210" y1="140" x2="246" y2="130" class="ln" marker-end="url(#ah)"/><text x="488" y="214" text-anchor="start" class="tb" font-size="13"><tspan x="488" dy="0">바다 속 = 무의식</tspan></text><text x="488" y="234" text-anchor="start" class="" font-size="12.5"><tspan x="488" dy="0">방대하지만 알 수 없다</tspan><tspan x="488" dy="15">“파도 파도 나온다”</tspan></text><line x1="484" y1="224" x2="452" y2="224" class="ln" marker-end="url(#ah)"/></svg><figcaption>교안 p.3의 그림은 바다 위에 떠 있는 섬(빙산) 모양 — 의식 · 전의식 · 무의식 (W3 L230~L272)</figcaption></figure><div class="analogy"><span class="lbl">💡 수업에 나온 비유</span>교수님은 “이 그림 바다 같고 바다에 떠 있는 섬 같죠?”라며 설명했다. 알고 있는 세계(바다 위)보다 <b>모르는 세계(바다 속)</b>가 훨씬 크고, 프로이트는 우리가 그 모르는 세계의 영향을 많이 받는다고 봤다. 설단 현상(알 것 같은데 떠오르지 않는 것)이 전의식의 예다.<span class="cite">(W3 L230~L239)</span></div><p>교안의 그림은 바다 위에 떠 있는 빙산 모양입니다. 교수님은 "이 그림 바다 같고 바다에 떠 있는 섬 같죠?"라며 설명했습니다<span class="cite">(W3 L230~L236)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>교안·수업 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>의식</strong></td>
+<td>바다 위. 우리가 <strong>알고 있는</strong> 영역.</td>
+</tr>
+<tr>
+<td><strong>전의식</strong></td>
+<td>경계. <strong>조금만 노력하면 알 수 있는</strong> 영역. 교수님은 <strong>설단 현상</strong>(알 것 같은데 떠오르지 않을 때)을 예로 들었습니다<span class="cite">(W3 L239)</span>.</td>
+</tr>
+<tr>
+<td><strong>무의식</strong></td>
+<td>바다 속. "무한한 자원의 보고"처럼 방대하지만 <strong>알 수 없는</strong> 영역. 교수님: 왜 무한이냐 하면 "알 수가 없으니까, 하지만 없진 않고 작지도 않다. 파도 파도 나온다"<span class="cite">(W3 L233)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>프로이트는 우리가 알고 있는 세계보다 모르는 세계의 영향을 많이 받는다고 봤습니다. 따라서 <strong>치료의 핵심은 무의식을 의식화하는 것</strong>, 즉 무엇이 나에게 영향을 미치는지 밝혀내는 것입니다<span class="cite">(W3 L266 <span class="st">★</span>)</span>. 수업에서 교수님은 자유연상이 바로 무의식을 의식화하기 위한 방법이라고 예고했습니다<span class="cite">(W3 L266)</span>. 인간이 방어하거나 의식하기 싫어하는 경험이 무의식이라는 저장고에 쌓인다는 설명도 했습니다<span class="cite">(W3 L257~L272)</span>.</p></section><section class="topic" id="s12"><h2><span class="num">8</span> 성격의 삼원구조: 원초아·자아·초자아</h2><div class="meta"><span class="tag">[W3 교안 p.4]</span><span class="chip ci2">◎ 길게 설명</span></div><div class="summary"><span class="lbl">한 줄 요약</span>성격은 원초아(쾌락의 원리) · 자아(현실의 원리) · 초자아(도덕·양심의 원리)로 이루어지고, 자아가 둘을 조절한다.</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구조</th>
+<th>원리</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>원초아 (Id)</strong></td>
+<td><strong>쾌락의 원리</strong></td>
+<td>타고난 본능. 학습으로 생기지 않습니다. 배고픔, 화장실이 마려우면 가야 하는 것 같은 기본 욕구들. 교수님은 "원초아가 쾌락의 원리만 있으면…"이라며 쾌락을 얻고 불쾌를 피하려는 면을 설명했습니다<span class="cite">(W3 L275~L290)</span>.</td>
+</tr>
+<tr>
+<td><strong>자아 (Ego)</strong></td>
+<td><strong>현실의 원리</strong></td>
+<td>원초아와 초자아를 조절하며, 현실적으로 가능한지 판단합니다.</td>
+</tr>
+<tr>
+<td><strong>초자아 (Superego)</strong></td>
+<td><strong>도덕·양심의 원리</strong></td>
+<td>규범·법·도덕. 원초아의 본능을 눌러 줍니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>수업 예시 <span class="cite">(W3 L290~L299, W4 L86)</span>.</strong> 배가 고파서 먹고 싶은데 돈이 없습니다. 원초아는 "훔쳐 먹자", 초자아는 "그건 범죄야, 안 돼"라고 합니다. 이 둘이 싸울 때 자아가 "싸우지 마. <strong>가영이한테 돈 빌려서 먹으면 되잖아</strong>" 하고 둘 다 만족시키는 방법을 찾습니다. 그래서 건강한 자아가 있으면 안정된 상태를 유지할 수 있습니다.</p>
+<p>자아와 초자아는 태어날 때부터 있는 것이 아니라 <strong>자라면서 발달</strong>합니다. 교수님은 초자아가 항문기부터 발달하기 시작한다고 했습니다<span class="cite">(W4 L8~L11)</span>. 또 W4에서 <strong>ego(자아)와 self(자기)는 다른 개념</strong>이라고 짚었습니다<span class="cite">(W4 L83)</span>.</p><figure class="fig"><svg viewBox="0 0 640 310" role="img" aria-label="수업 예시: 배고픈데 돈이 없을 때의 세 구조 (W3 L290~L299, W4 L86)"><rect x="14" y="16" width="250" height="96" rx="10" class="br" /><text x="139" y="44" text-anchor="middle" class="tb tr" font-size="17"><tspan x="139" dy="0">원초아 (Id)</tspan></text><text x="139" y="66" text-anchor="middle" class="ts" font-size="12.5"><tspan x="139" dy="0">쾌락의 원리 · 타고난 본능</tspan></text><text x="139" y="92" text-anchor="middle" class="tb" font-size="15"><tspan x="139" dy="0">“훔쳐 먹자”</tspan></text><rect x="376" y="16" width="250" height="96" rx="10" class="bn" /><text x="501" y="44" text-anchor="middle" class="tb tn" font-size="17"><tspan x="501" dy="0">초자아 (Superego)</tspan></text><text x="501" y="66" text-anchor="middle" class="ts" font-size="12.5"><tspan x="501" dy="0">도덕·양심의 원리 · 규범·법</tspan></text><text x="501" y="92" text-anchor="middle" class="tb" font-size="15"><tspan x="501" dy="0">“그건 범죄야, 안 돼”</tspan></text><line x1="268" y1="64" x2="372" y2="64" class="lr" marker-end="url(#ahr)" marker-start="url(#ahr)"/><text x="320" y="54" text-anchor="middle" class="tr tb" font-size="13"><tspan x="320" dy="0">갈등</tspan></text><rect x="150" y="196" width="340" height="96" rx="10" class="bg" /><text x="320" y="224" text-anchor="middle" class="tb tg" font-size="17"><tspan x="320" dy="0">자아 (Ego)</tspan></text><text x="320" y="246" text-anchor="middle" class="ts" font-size="12.5"><tspan x="320" dy="0">현실의 원리 · 둘을 조절, 현실적으로 가능한지 판단</tspan></text><text x="320" y="272" text-anchor="middle" class="tb" font-size="14.5"><tspan x="320" dy="0">“가영이한테 돈 빌려서 먹으면 되잖아”</tspan></text><line x1="230" y1="194" x2="150" y2="114" class="lg" marker-end="url(#ahg)"/><line x1="410" y1="194" x2="490" y2="114" class="lg" marker-end="url(#ahg)"/><text x="320" y="170" text-anchor="middle" class="tg tb" font-size="13"><tspan x="320" dy="0">조절</tspan></text></svg><figcaption>수업 예시: 배고픈데 돈이 없을 때의 세 구조 (W3 L290~L299, W4 L86)</figcaption></figure><div class="analogy sup"><span class="lbl">💡 이해를 돕는 비유 (보충 · 수업에 나오지 않은 설명)</span>자동차로 생각하면, 원초아는 <b>액셀</b>(가고 싶은 힘), 초자아는 <b>브레이크</b>(안 돼, 멈춰), 자아는 둘을 조절해 길에 맞게 달리는 <b>운전자</b>다. 운전자가 건강해야 안정된 상태를 유지한다는 수업 설명과 맞닿는다.</div></section><section class="topic" id="s13"><h2><span class="num">9</span> 성격의 발달과정</h2><div class="meta"><span class="tag">[W3 교안 p.5]</span></div><div class="summary"><span class="lbl">한 줄 요약</span>성격은 구강기 → 항문기 → 남근기 → 잠복기 → 성기기로 발달하며, 핵심 원인은 주 양육자와의 상호작용 경험이다.</div><div class="flow cards"><span><b>구강기</b><br>0~1세 · 원초아 본능</span><span class="arr">→</span><span><b>항문기</b><br>통제력 · 초자아 시작</span><span class="arr">→</span><span><b>남근기</b><br>성 정체감</span><span class="arr">→</span><span><b>잠복기</b><br>학교 · 사회화</span><span class="arr">→</span><span><b>성기기</b><br>사춘기 · 중고등</span></div><p>교안은 프로이트의 성격 발달을 <strong>구강기 → 항문기 → 남근기 → 잠복기 → 성기기(생식기)</strong> 다섯 단계로 제시합니다. 교수님은 발달 과정에서 원초아·자아·초자아 사이에 끊임없이 갈등이 일어나고, 그 갈등으로 생긴 <strong>불안이 안정으로 해결되면 건강한 성격이 발달</strong>하고, 그렇지 않으면 문제가 형성될 수 있다고 설명했습니다<span class="cite">(W3 L302)</span>. 이 과정의 경험은 <strong>무의식에 쌓여</strong> 증상이 생기는지 건강하게 발달하는지에 영향을 미칩니다<span class="cite">(W3 L314)</span>.</p>
+<p><strong>성격이 완성되는 시기: 프로이트 vs 에릭슨.</strong> 프로이트는 성격이 어린 시절에 형성되고 <strong>18세 전후(청소년기, 중고등학교 시기)에 거의 완성</strong>된다고 봤습니다. 교수님은 40~60대 분들에게 "사람은 변할까요?" 물으면 "안 변한다"고 답할 것이라는 예를 들고, 이에 반해 <strong>에릭슨</strong>은 평생에 걸친 심리사회적 발달을 이야기한다고 했습니다<span class="cite">(W3 L305)</span>. 교수님 자신은 "안 변한다"는 절망적인 명제까지는 아니지만 어린 시절의 경험(무엇을 먹었는지, 어떤 상호작용을 했는지)이 성인이 되어서도 많은 영향을 미친다는 경험적 부분은 있다고 했습니다<span class="cite">(W3 L308)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>교안·수업 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>구강기</strong> (0~1세)</td>
+<td>원초아 본능이 중심. 배고프면 젖을 찾고 마음대로 합니다. 교수님은 갓 태어나 아무것도 할 수 없는 아이가 세상과 만나는 방식이라고 했습니다<span class="cite">(W3 L317~L344)</span>.</td>
+</tr>
+<tr>
+<td><strong>항문기</strong></td>
+<td>배변 훈련 등 <strong>통제력</strong>이 요구되고 자기 조절이 발달합니다. 규범이 들어오면서 초자아가 처음 발달합니다. 지나치게 엄격한 부모의 훈련은 <strong>결벽적·완벽주의적·강박적</strong> 성격(must, should)으로 이어질 수 있습니다<span class="cite">(W3 L368~L395, W4 L11)</span>.</td>
+</tr>
+<tr>
+<td><strong>남근기</strong></td>
+<td><strong>성 정체감</strong>이 형성되는 시기. 주 양육자와의 경험이 영향을 줍니다. 교수님은 이때의 경험이 이후 성격에 영향을 미친다고 설명했습니다<span class="cite">(W3 L407, W4 L14~L20)</span>.</td>
+</tr>
+<tr>
+<td><strong>잠복기</strong></td>
+<td>학교 시기. 규범을 배우고 성적 관심이 수면 아래로 가며 <strong>사회화·또래 관계</strong>가 중요해집니다<span class="cite">(W4 L41~L47)</span>.</td>
+</tr>
+<tr>
+<td><strong>성기기</strong></td>
+<td><strong>사춘기(중·고등학교 시기)</strong>. 신체가 폭발적으로 성장하고 호르몬이 변하며 외모와 이성에 관심이 커집니다<span class="cite">(W4 L59~L68)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>성격 발달의 핵심 원인은 <strong>주 양육자와의 상호작용 경험</strong>입니다.</p></section><section class="topic cmp" id="s14"><h2><span class="num">≠</span> 비교 · 이론의 두 줄기와 프로이트 vs 에릭슨</h2><div class="summary"><span class="lbl">한 줄 요약</span>이론은 임상 현장 vs 동물 실험실 두 줄기이고, 프로이트는 18세 전후에 성격이 완성된다고 본 반면 에릭슨은 평생 발달을 말한다.</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>임상 현장에서 나온 이론</td>
+<td>정신분석(시초), 인지치료, 인간중심 등</td>
+</tr>
+<tr>
+<td>동물 실험실에서 나온 이론</td>
+<td>행동주의</td>
+</tr>
+<tr>
+<td>프로이트</td>
+<td>성격은 어린 시절에 만들어져 18세 전후에 거의 완성</td>
+</tr>
+<tr>
+<td>에릭슨</td>
+<td>평생 발달</td>
+</tr>
+</tbody>
+</table></div></section><section class="topic warn" id="s15"><h2><span class="num">!</span> 헷갈리는 점</h2><div class="summary"><span class="lbl">한 줄 요약</span>비슷해서 헷갈리는 개념을 짝지어 한 번 더 구분해 두는 곳이야.</div><div class="warnlist"><ul>
+<li><strong>의식 / 전의식 / 무의식</strong>: 의식은 아는 것, 전의식은 조금만 노력하면 아는 것(설단현상), 무의식은 알 수 없는 것입니다.</li>
+<li><strong>원초아 / 자아 / 초자아</strong>: 쾌락 / 현실 / 도덕·양심의 원리. 초자아는 원초아를 누르고, 자아는 둘을 조절합니다.</li>
+<li><strong>ego(자아) / self(자기)</strong>: 서로 다른 개념입니다<span class="cite">(W4 L83)</span>.</li>
+<li><strong>정신결정론</strong>: 정신현상에는 <strong>원인</strong>이 있고 그 원인은 <strong>과거(주 양육자와의 어린 시절 경험)</strong>에 있다는 뜻입니다. 5주차의 <strong>인지결정론</strong>(감정·행동은 인지에서 나온다)과 이름이 비슷하지만 다른 이야기입니다.</li>
+</ul></div></section><section class="topic recap" id="s16"><h2><span class="num">✓</span> 한눈에 정리</h2><div class="summary"><span class="lbl">한 줄 요약</span>이번 주 내용을 시험 전에 훑어볼 수 있게 줄여 둔 목록이야.</div><div class="recap"><ul>
+<li>교사의 역할 6가지: 교수전문가, 지도자, 관리자, 동기촉진자, 상담가, 모델. 교사는 문제를 가장 빨리 발견하는 <strong>게이트키퍼</strong>.</li>
+<li>생활지도 역량 3가지: 자기자각·자기성찰, 공감능력, 관찰력(호기심). <span class="st">★</span> 나를 아는 것이 가장 중요.</li>
+<li>4C: Counseling, Consulting, Coordination, Classroom Instruction.</li>
+<li>연계: 한국청소년상담복지개발원, 청소년상담복지센터, 꿈드림, Wee 클래스·센터·스쿨, 정신건강증진센터, 전문상담교사(1·2급).</li>
+<li>이론 4개: 정신분석 → 인간중심 → 인지 → 행동. <span class="st">★</span> 정신분석은 "되게 중요한 이론". 임상 vs 동물 실험실.</li>
+<li>정신결정론(원인은 과거), 무의식, 의식·전의식·무의식, 치료 핵심 = 무의식의 <strong>의식화</strong>.</li>
+<li>삼원구조: 원초아(쾌락)·자아(현실)·초자아(도덕). 발달 5단계: 구강기→항문기→남근기→잠복기→성기기. 프로이트는 18세 전후 완성, 에릭슨은 평생 발달.</li>
+</ul></div></section><section class="topic memo" id="s17"><details class="more"><summary>교재 메모 (이장호·정남운·조성호, 2011 — 목차 수준)</summary><div class="inner"><p>정신결정론·무의식(p.2)과 삼원구조(p.4)는 책 2장 목차(‘기본 관점: 정신적 결정론, 무의식’, ‘성격의 구성 요소’)와 대응합니다(책 표기 ‘정신적 결정론’, 교안 ‘정신결정론’). 의식·전의식·무의식(p.3)은 목차만으로 확인할 수 없고, 발달단계(p.5)는 2장 목차에 항목이 보이지 않습니다. 교사 역할·4C·연계기관은 책 목차에 대응 절이 없습니다.</p></div></details></section>
+<nav class="pager" aria-label="이전·다음"><a class="pn" href="W2_%ED%95%99%EA%B5%90%EC%83%81%EB%8B%B4%EA%B3%BC%EC%83%9D%ED%99%9C%EC%A7%80%EB%8F%84%EC%9D%98%EC%9D%B4%ED%95%B4.html">← W2 학교상담·생활지도의 이해</a><a class="pn mid" href="%EB%AC%B8%EC%A0%9C%EB%AA%A8%EC%9D%8C.html">📝 문제모음</a><a class="pn r" href="W4_%EC%A0%95%EC%8B%A0%EB%B6%84%EC%84%9D2_%EC%9D%B8%EA%B0%84%EC%A4%91%EC%8B%AC.html">W4 정신분석(2) · 인간중심 →</a></nav>
+<p class="foot">근거: 교안(PDF)과 수업 녹음 스크립트. 교수님 용어·워딩을 살렸고, 새로 덧붙인 비유는 <b>‘이해를 돕는 비유(보충)’</b>로 따로 표시했습니다. 교재(이장호·정남운·조성호, 2011)는 목차 수준으로만 대조했습니다.</p>
+</main>
+</div>
+<script>(function(){
+ var toc=document.getElementById('toc'), tb=document.getElementById('tocToggle');
+ if(tb){tb.addEventListener('click',function(){var o=toc.classList.toggle('open');tb.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1100){toc.classList.remove('open');tb.setAttribute('aria-expanded','false');}});}
+ var cb=document.getElementById('citeToggle');
+ try{if(localStorage.getItem('gjsd-nocite')==='1'){document.body.classList.add('nocite');}}catch(e){}
+ function syncCite(){var n=document.body.classList.contains('nocite');cb.textContent=n?'출처 보이기':'출처 숨기기';cb.setAttribute('aria-pressed',n?'true':'false');}
+ if(cb){syncCite();cb.addEventListener('click',function(){document.body.classList.toggle('nocite');try{localStorage.setItem('gjsd-nocite',document.body.classList.contains('nocite')?'1':'0');}catch(e){}syncCite();});}
+ var links=[].slice.call(document.querySelectorAll('.toc ol:not(.wk) a'));
+ var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+ var ids=Object.keys(map).map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function onScroll(){var cur=null,y=window.scrollY+90;ids.forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<=y)cur=el.id;});
+  links.forEach(function(a){a.classList.remove('active');});if(cur&&map[cur])map[cur].classList.add('active');}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>
